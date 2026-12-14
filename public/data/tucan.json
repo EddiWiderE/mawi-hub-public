@@ -1,0 +1,90 @@
+{
+  "_hinweis": "Automatisch von den öffentlichen Seiten der TU Darmstadt (ohne Login). Prüfungstermine stehen nur in TUCaN.",
+  "aktualisiert": "2026-12-14T09:00:31.283Z",
+  "quelle": [
+    "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp",
+    "https://www.tu-darmstadt.de/semesterbeitrag"
+  ],
+  "semester": [
+    {
+      "name": "WiSe 2026/27",
+      "beginn": "2026-10-01",
+      "vlBeginn": "2026-10-12",
+      "vlEnde": "2027-02-12",
+      "ende": "2027-03-31",
+      "pause": {
+        "von": "2026-12-21",
+        "bis": "2027-01-08"
+      }
+    },
+    {
+      "name": "SoSe 2027",
+      "beginn": "2027-04-01",
+      "vlBeginn": "2027-04-12",
+      "vlEnde": "2027-07-16",
+      "ende": "2027-09-30"
+    }
+  ],
+  "fristen": [
+    {
+      "id": "tu-vl-ende-2027-02-12",
+      "art": "semester",
+      "titel": "Letzter Vorlesungstag WiSe 2026/27",
+      "von": "2027-02-12",
+      "bis": "2027-02-12",
+      "quelle": "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp"
+    },
+    {
+      "id": "tu-vv-2027-03-01",
+      "art": "semester",
+      "titel": "Vorlesungsverzeichnis in TUCaN freigeschaltet",
+      "von": "2027-03-01",
+      "bis": "2027-03-01",
+      "hinweis": "Ab diesem Tag ist die Anmeldung zu Modulen und Lehrveranstaltungen offen.",
+      "quelle": "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp"
+    },
+    {
+      "id": "tu-rm-2027-03-15",
+      "art": "rueckmeldung",
+      "titel": "Rückmeldung für SoSe 2027",
+      "von": "2027-01-15",
+      "bis": "2027-03-15",
+      "hinweis": "Semesterbeitrag überweisen (Verwendungszweck: Matrikelnummer). Bank und TU brauchen 5–10 Tage.",
+      "quelle": "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp"
+    },
+    {
+      "id": "tu-rm-nach-2027-03-31",
+      "art": "nachfrist",
+      "titel": "Nachfrist Rückmeldung für SoSe 2027",
+      "von": "2027-03-16",
+      "bis": "2027-03-31",
+      "hinweis": "Nur mit 30 € Säumnisgebühr – danach ist keine Rückmeldung mehr möglich.",
+      "quelle": "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp"
+    },
+    {
+      "id": "tu-vl-start-2027-04-12",
+      "art": "semester",
+      "titel": "Vorlesungsbeginn SoSe 2027",
+      "von": "2027-04-12",
+      "bis": "2027-04-12",
+      "quelle": "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp"
+    },
+    {
+      "id": "tu-vl-ende-2027-07-16",
+      "art": "semester",
+      "titel": "Letzter Vorlesungstag SoSe 2027",
+      "von": "2027-07-16",
+      "bis": "2027-07-16",
+      "quelle": "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp"
+    },
+    {
+      "id": "tu-vl-start-2027-10-11",
+      "art": "semester",
+      "titel": "Vorlesungsbeginn WiSe 2027/28",
+      "von": "2027-10-11",
+      "bis": "2027-10-11",
+      "quelle": "https://www.tu-darmstadt.de/studieren/studierende_tu/semestermine/index.de.jsp"
+    }
+  ],
+  "hinweise": []
+}

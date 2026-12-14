@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Versetzungs-Labor · Mawi Hub</title>
+<!--
+  MaWi Hub · Simulation „Versetzungs-Labor“ (MaWi III · VL6–8 · Ü7–9)
+  Vorgeschlagene Route: /mw3/versetzungen
+  Modi (über #hash direkt ansteuerbar): #burgers, #schubfestigkeit, #spannungsfeld, #wechselwirkung, #peach-koehler, #frank, #shockley
+  Eigenständige Datei: Design (Liquid Glass), Logik und Farben sind komplett enthalten.
+  Für die Einbindung: Header-Link „← Lernen“ zeigt auf /lernen; Fonts werden von Google Fonts geladen
+  (auf der Seite bereits vorhanden – Link kann dann entfallen).
+-->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* ===== MaWi Hub · Liquid Glass Simulation Base ===== */
+:root{
+  --bg:#050506; --bg-2:#0b0b0d;
+  --text:#f4f4f6; --muted:#9b9ba6; --faint:#5d5d68;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --radius:20px;
+  /* Werkzeugpalette – wird pro Seite überschrieben */
+  --a1:#5c9de2; --a2:#9085e9; --a3:#4cc48a; --a4:#e9b949; --a5:#f07a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb,var(--a1) 18%,transparent), transparent 60%),
+    radial-gradient(900px 520px at -10% 30%, color-mix(in srgb,var(--a2) 13%,transparent), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, color-mix(in srgb,var(--a3) 9%,transparent), transparent 60%),
+    linear-gradient(var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* feines Raster */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);
+}
+.wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 22px 40px}
+
+/* ---------- Liquid Glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 40%,rgba(255,255,255,.04));
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 20px 50px -20px rgba(0,0,0,.7),
+    0 2px 6px rgba(0,0,0,.35);
+}
+.glass::after{ /* Lichtkante */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 28%,transparent 72%,rgba(255,255,255,.05));
+  mix-blend-mode:screen;opacity:.7;
+}
+
+/* ---------- Header ---------- */
+header.top{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(140deg,var(--a1),var(--a2));color:#0a0a0b;box-shadow:0 0 22px -4px var(--a1)}
+.titles h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.titles .sub{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+header.top .spacer{flex:1}
+.chip{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted);background:rgba(255,255,255,.03)}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);transition:.2s}
+a.back:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+
+/* ---------- Modus-Leiste ---------- */
+.modebar{display:flex;gap:4px;padding:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.modebar::-webkit-scrollbar{display:none}
+.modebar button{
+  position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+  font:500 13px var(--sans);padding:9px 16px;border-radius:14px;cursor:pointer;transition:color .25s;white-space:nowrap
+}
+.modebar button:hover{color:var(--text)}
+.modebar button.on{color:#fff}
+.modebar .pill{
+  position:absolute;z-index:1;top:5px;bottom:5px;border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 55%,transparent),color-mix(in srgb,var(--a2) 40%,transparent));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 22px -6px var(--a1);
+  transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);
+}
+.modebar .num{font-family:var(--mono);font-size:10px;opacity:.55;margin-right:6px}
+
+/* ---------- Layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:1fr}}
+.stage{padding:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:min(66vh,620px);border-radius:14px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.035),rgba(0,0,0,.25));touch-action:none}
+.stage.tall canvas{height:min(74vh,700px)}
+.readout{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px}
+.kv{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.kv b{color:var(--text);font-weight:500}
+.kv.hl{border-color:color-mix(in srgb,var(--a1) 60%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.kv.hl b{color:#fff}
+.hint{font-size:12px;color:var(--faint);padding:6px 6px 0}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px}
+.panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px;font-family:var(--mono)}
+.ctrl{margin-bottom:14px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:7px}
+.ctrl .lab span:last-child{font-family:var(--mono);font-size:12px;color:var(--a1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--a1) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#d8d8e0);border:0;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 4px color-mix(in srgb,var(--a1) 25%,transparent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f1f1f5;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+select{width:100%;font:13px var(--sans);color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:12px;padding:9px 12px;outline:none;cursor:pointer}
+select option{background:#141416}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:500 12.5px var(--sans);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  border-radius:11px;padding:7px 12px;cursor:pointer;transition:.2s}
+.seg button:hover,.btn:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.seg button.on{color:#fff;border-color:color-mix(in srgb,var(--a1) 70%,transparent);background:color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.primary{color:#0a0a0b;border:0;background:linear-gradient(150deg,var(--a1),color-mix(in srgb,var(--a1) 60%,var(--a2)));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -6px var(--a1)}
+.btn.primary:hover{filter:brightness(1.1);color:#000}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer;user-select:none}
+.tog input{display:none}
+.tog .sw{width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.25s;border:1px solid var(--line-strong)}
+.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#e9e9ee;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tog input:checked+.sw{background:color-mix(in srgb,var(--a1) 70%,transparent)}
+.tog input:checked+.sw::after{left:18px}
+
+.info{font-size:13.5px;line-height:1.6;color:#d6d6de}
+.info p{margin-bottom:9px}
+.info b{color:#fff;font-weight:600}
+.info .f{display:block;font-family:var(--mono);font-size:12.5px;padding:9px 12px;margin:8px 0;border-radius:12px;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:#fff;overflow-x:auto;white-space:nowrap}
+.info .tip{font-size:12.5px;color:var(--muted);border-left:2px solid var(--a1);padding-left:10px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.colorbar{height:10px;border-radius:99px;margin:6px 0 4px}
+.cbl{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+
+/* Dynamische Listen */
+.listbox h3{margin-top:6px}
+.item{border:1px solid var(--line-strong);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.item .ctrl{margin-bottom:10px}
+.itemhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:8px}
+.itemhd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;box-shadow:0 0 8px currentColor}
+.itemhd .x{border:0;background:rgba(255,255,255,.06);color:var(--muted);width:24px;height:24px;border-radius:8px;cursor:pointer;font-size:12px}
+.itemhd .x:hover{background:rgba(255,93,93,.25);color:#fff}
+.addrow{display:flex;align-items:center;gap:10px}
+.btn.add{border-style:dashed;flex:1}
+.btn.add:disabled{opacity:.35;cursor:default}
+.cnt{font:11px var(--mono);color:var(--muted)}
+.item.collapsed .ctrl{display:none}
+.item.collapsed{padding-bottom:2px}
+.itemhd span::after{content:" ▾";color:var(--faint);font-weight:400}
+.item.collapsed .itemhd span::after{content:" ▸"}
+@media (min-width:981px){.stage{position:sticky;top:14px}}
+
+:root{--a1:#5c9de2;--a2:#9085e9;--a3:#4cc48a;--a4:#e9b949;--a5:#ef6a4c;}
+</style>
+<!-- Mawi Hub: Handy-Breite und Einbettung (doppelte Kopf-/Modusleiste im Hub ausblenden) -->
+<script>if (window.top !== window.self) document.documentElement.classList.add('eingebettet');</script>
+<style id="mawi-anpassung">
+.main > *, header.top .titles { min-width: 0; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 640px) {
+  header.top { flex-wrap: wrap; gap: 8px 12px; }
+  header.top .spacer { display: none; }
+  header.top .titles { flex: 1 1 60%; }
+  .stage canvas { height: min(58vh, 520px); }
+  .stage.tall canvas { height: min(64vh, 560px); }
+}
+html.eingebettet header.top, html.eingebettet .modebar { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== MaWi Hub · Simulations-Kern (H) ===== */
+const H = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fmt = (x, d = 2) => {
+    if (!isFinite(x)) return '–';
+    const a = Math.abs(x);
+    if (a !== 0 && (a < 1e-3 || a >= 1e5)) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(d) + '·10' + sup(e); }
+    return x.toFixed(d).replace('.', ',');
+  };
+  const sub = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c] ?? c).join('');
+  const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? (c === '-' ? '⁻' : c)).join('');
+
+  // ---------- Farben ----------
+  const hex2rgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const ramp = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], f))).join(',')})`;
+  };
+  const rampRGB = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]); return a.map((v, k) => lerp(v, b[k], f));
+  };
+  // Spannungsskala: Druck (blau) – 0 (dunkel/neutral) – Zug (rot)
+  const STRESS = ['#2a3cff', '#00b2ff', '#24e08e', '#ffd93b', '#ff3b3b']; // Jet-Skala wie im Mohr-Konstruktor
+  const stress = ramp(STRESS); const stressRGB = rampRGB(STRESS);
+  const heat = ramp(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const heatRGB = rampRGB(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const alpha = (c, a) => { if (c.startsWith('#')) { const [r, g, b] = hex2rgb(c); return `rgba(${r},${g},${b},${a})`; } return c.replace('rgb(', 'rgba(').replace(')', `,${a})`); };
+
+  // ---------- Canvas ----------
+  function canvas(cv, onResize) {
+    const ctx = cv.getContext('2d'); const g = { cv, ctx, w: 0, h: 0, dpr: 1 };
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); g.dpr = Math.min(2, window.devicePixelRatio || 1);
+      g.w = r.width; g.h = r.height; cv.width = Math.round(r.width * g.dpr); cv.height = Math.round(r.height * g.dpr);
+      ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0); onResize && onResize();
+    };
+    new ResizeObserver(fit).observe(cv); fit(); return g;
+  }
+
+  // Koordinatensystem in Rechteck {x,y,w,h}
+  function plot(ctx, r, o) {
+    const X = x => r.x + (x - o.x0) / (o.x1 - o.x0) * r.w;
+    const Y = y => r.y + r.h - (y - o.y0) / (o.y1 - o.y0) * r.h;
+    const IX = px => o.x0 + (px - r.x) / r.w * (o.x1 - o.x0);
+    const IY = py => o.y0 + (r.y + r.h - py) / r.h * (o.y1 - o.y0);
+    const p = { X, Y, IX, IY, r, o };
+    p.axes = (opt = {}) => {
+      ctx.save(); ctx.font = '11px ' + css('--mono');
+      const tick = (a, b, n) => { const s = niceStep((b - a) / n); const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(10)); return out; };
+      const xt = opt.xticks || tick(o.x0, o.x1, opt.nx || 8), yt = opt.yticks || tick(o.y0, o.y1, opt.ny || 6);
+      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1;
+      if (opt.grid !== false) {
+        xt.forEach(v => { ctx.beginPath(); ctx.moveTo(X(v), r.y); ctx.lineTo(X(v), r.y + r.h); ctx.stroke(); });
+        yt.forEach(v => { ctx.beginPath(); ctx.moveTo(r.x, Y(v)); ctx.lineTo(r.x + r.w, Y(v)); ctx.stroke(); });
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      const ax = clamp(0, o.y0, o.y1), ay = clamp(0, o.x0, o.x1);
+      const yAxisX = opt.frame ? r.x : X(ay), xAxisY = opt.frame ? r.y + r.h : Y(ax);
+      ctx.beginPath(); ctx.moveTo(r.x, xAxisY); ctx.lineTo(r.x + r.w, xAxisY); ctx.moveTo(yAxisX, r.y); ctx.lineTo(yAxisX, r.y + r.h); ctx.stroke();
+      ctx.fillStyle = '#7d7d88'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const fx = opt.fx || (v => fmtTick(v)), fy = opt.fy || (v => fmtTick(v));
+      xt.forEach(v => { if (Math.abs(X(v) - yAxisX) > 3 || opt.frame) ctx.fillText(fx(v), X(v), xAxisY + 5); });
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      yt.forEach(v => { if (Math.abs(Y(v) - xAxisY) > 3 || opt.frame) ctx.fillText(fy(v), yAxisX - 6, Y(v)); });
+      ctx.fillStyle = '#b5b5c0'; ctx.font = '12px ' + css('--sans');
+      // x-Beschriftung: unter den Tick-Zahlen, wenn die Achse unten liegt, sonst rechts über der Achse mit Hintergrund
+      if (opt.xl) { ctx.textAlign = 'right'; if (xAxisY >= r.y + r.h - 2) { ctx.textBaseline = 'top'; ctx.fillText(opt.xl, r.x + r.w, xAxisY + 19); }
+        else { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.xl).width; ctx.fillStyle = 'rgba(6,9,20,.75)'; ctx.fillRect(r.x + r.w - tw - 4, xAxisY - 22, tw + 6, 16); ctx.fillStyle = '#b5b5c0'; ctx.fillText(opt.xl, r.x + r.w, xAxisY - 7); } }
+      // y-Beschriftung: über dem Diagramm, damit sie nie mit Kurven oder Legenden kollidiert
+      if (opt.yl) { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.yl).width; const lx = Math.min(yAxisX - 4, r.x + r.w - tw); ctx.textAlign = 'left'; ctx.fillText(opt.yl, Math.max(2, lx), r.y - 5); }
+      ctx.restore(); return p;
+    };
+    p.line = (f, col, lw = 2, n = 400, dash) => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const x = o.x0 + (o.x1 - o.x0) * i / n; const y = f(x);
+        if (!isFinite(y) || y > o.y1 + (o.y1 - o.y0) * 3 || y < o.y0 - (o.y1 - o.y0) * 3) { pen = false; continue; }
+        pen ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); pen = true; }
+      ctx.stroke(); ctx.restore(); return p;
+    };
+    p.pts = (arr, col, lw = 2, dash) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+      arr.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); ctx.restore(); return p; };
+    p.clip = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); fn(); ctx.restore(); return p; };
+    return p;
+  }
+  function niceStep(raw) { const e = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+  function fmtTick(v) { if (v === 0) return '0'; const a = Math.abs(v); if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e', 'e'); return (+v.toPrecision(4)).toString().replace('.', ','); }
+
+  // ---------- Zeichenhilfen ----------
+  function arrow(ctx, x1, y1, x2, y2, col, lw = 2, head = 9) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 1) return;
+    const hh = Math.min(head, L * .45);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hh * .8, y2 - Math.sin(a) * hh * .8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - hh * Math.cos(a - .38), y2 - hh * Math.sin(a - .38)); ctx.lineTo(x2 - hh * Math.cos(a + .38), y2 - hh * Math.sin(a + .38)); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function text(ctx, s, x, y, o = {}) {
+    ctx.save(); ctx.font = `${o.w || 500} ${o.size || 12}px ${o.mono ? css('--mono') : css('--sans')}`; ctx.fillStyle = o.col || '#e6e6ee';
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.bg) { const m = ctx.measureText(s); const pw = m.width + 10, ph = (o.size || 12) + 8; let bx = x - (o.align === 'center' ? pw / 2 : o.align === 'right' ? pw - 5 : 5);
+      ctx.fillStyle = o.bg; roundRect(ctx, bx, y - ph / 2, pw, ph, 6); ctx.fill(); ctx.fillStyle = o.col || '#e6e6ee'; }
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function ball(ctx, x, y, r, col, a = 1) {
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,' + (.85 * a) + ')'); g.addColorStop(.25, alpha(col, a)); g.addColorStop(1, alpha(darken(col, .45), a));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  function darken(c, f) { const [r, g, b] = c.startsWith('#') ? hex2rgb(c) : c.match(/\d+/g).map(Number); return `rgb(${Math.round(r * (1 - f))},${Math.round(g * (1 - f))},${Math.round(b * (1 - f))})`; }
+
+  // 3D-Hilfe: Rotation + Perspektive
+  function cam(yaw, pitch, scale, cx, cy, dist = 6) {
+    const cy_ = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return ([x, y, z]) => {
+      let X = cy_ * x + sy * z, Z = -sy * x + cy_ * z; let Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+      const f = dist / (dist + Z); return { x: cx + X * scale * f, y: cy - Y * scale * f, z: Z, f };
+    };
+  }
+  function orbit(cv, st, redraw) { // Ziehen zum Drehen
+    let d = null;
+    cv.addEventListener('pointerdown', e => { if (!st.orbit) return; d = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!d) return; st.yaw = d.yaw + (e.clientX - d.x) * .01; st.pitch = clamp(d.pitch + (e.clientY - d.y) * .01, -1.5, 1.5); redraw(); });
+    cv.addEventListener('pointerup', () => d = null);
+  }
+
+  // ---------- App ----------
+  function app(cfg) {
+    document.title = cfg.title + ' · Mawi Hub';
+    const root = $('#app');
+    root.innerHTML = `
+      <header class="top glass"><div class="logo">${cfg.logo || 'Mw'}</div>
+        <div class="titles"><h1>${cfg.title}</h1><div class="sub">${cfg.sub || ''}</div></div>
+        <div class="spacer"></div><span class="chip">${cfg.course}</span><a class="back" href="${cfg.back || '/lernen'}">← Lernen</a></header>
+      <nav class="modebar glass"><div class="pill"></div></nav>
+      <div class="main"><section class="stage glass ${cfg.tall ? 'tall' : ''}"><canvas></canvas><div class="readout"></div><div class="hint"></div></section>
+        <aside class="side"><div class="panel glass"><h3>Steuerung</h3><div class="ctrls"></div></div>
+          <div class="panel glass"><h3>Was passiert hier?</h3><div class="info"></div></div></aside></div>`;
+    const bar = $('.modebar', root), pill = $('.pill', bar), ctrls = $('.ctrls', root), info = $('.info', root), ro = $('.readout', root), hint = $('.hint', root);
+    const cv = $('canvas', root);
+    const A = { mode: null, S: {}, t: 0, cv, root };
+    const g = canvas(cv, () => A.draw && A.draw());
+    A.g = g;
+    A.readout = (items) => { ro.innerHTML = items.map(([k, v, hl]) => `<span class="kv ${hl ? 'hl' : ''}">${k} <b>${v}</b></span>`).join(''); };
+    A.draw = () => { if (!A.mode) return; const { ctx, w, h } = g; ctx.clearRect(0, 0, w, h); A.mode.draw(ctx, w, h, A.S, A); };
+    const ui = {
+      slider(key, label, min, max, step, val, f = v => fmt(v, 2)) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${label}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min, max, step, value: val });
+        d.append(l, inp); ctrls.append(d); A.S[key] = +val;
+        const upd = () => { A.S[key] = +inp.value; l.lastChild.textContent = f(+inp.value); inp.style.setProperty('--p', ((inp.value - min) / (max - min) * 100) + '%'); };
+        inp.addEventListener('input', () => { upd(); A.mode.change && A.mode.change(key, A.S, A); A.draw(); }); upd();
+        return { set(v) { inp.value = v; upd(); }, el: d };
+      },
+      seg(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); if (label) d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('div', 'seg'); d.append(s); ctrls.append(d); A.S[key] = val;
+        opts.forEach(([v, t]) => { const b = el('button', v === val ? 'on' : '', t); b.onclick = () => { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); A.S[key] = v; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; s.append(b); });
+        return d;
+      },
+      select(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('select'); opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = val; d.append(s); ctrls.append(d); A.S[key] = val;
+        s.onchange = () => { A.S[key] = s.value; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return s;
+      },
+      toggle(key, label, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('label', 'ctrl tog', `<span>${label}</span><input type="checkbox" ${val ? 'checked' : ''}><span class="sw"></span>`); ctrls.append(d); A.S[key] = val;
+        d.querySelector('input').onchange = e => { A.S[key] = e.target.checked; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return d;
+      },
+      buttons(list) { const d = el('div', 'ctrl btnrow'); list.forEach(([t, fn, cls]) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = () => { fn(A.S, A); A.draw(); }; d.append(b); }); ctrls.append(d); return d; },
+      html(h) { const d = el('div', 'ctrl', h); ctrls.append(d); return d; },
+      // Dynamische Liste: Einträge mit eigenen Reglern, „＋“ zum Hinzufügen, „✕“ zum Entfernen
+      list(key, o) {
+        const box = el('div', 'ctrl listbox'); ctrls.append(box);
+        if (!(cfg.keep && Array.isArray(A.S[key]))) A.S[key] = (o.init || []).map(x => ({ ...x }));
+        const arr = () => A.S[key];
+        const render = () => {
+          box.innerHTML = o.title ? `<h3>${o.title}</h3>` : '';
+          arr().forEach((it, i) => {
+            const card = el('div', 'item' + ((it._open === false || (it._open == null && i < arr().length - 1 && arr().length > 4)) ? ' collapsed' : '')); const hd = el('div', 'itemhd', `<span><i style="background:${(o.colors || [])[i % ((o.colors || []).length || 1)] || 'var(--a1)'}"></i>${o.label(i, it)}</span>`);
+            if (arr().length > (o.min ?? 0)) { const x = el('button', 'x', '✕'); x.title = 'Entfernen'; x.onclick = () => { arr().splice(i, 1); render(); A.draw(); }; hd.append(x); }
+            hd.firstChild.style.cursor = 'pointer'; hd.firstChild.title = 'Auf-/Zuklappen'; hd.firstChild.onclick = () => { it._open = card.classList.contains('collapsed'); card.classList.toggle('collapsed'); };
+            card.append(hd);
+            o.fields.forEach(([k, lab, mn, mx, st, f]) => { if (mn === 'select') { const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${lab}</span><span></span>`)); const sel = el('select'); mx.forEach(([v, t]) => sel.append(new Option(t, v))); sel.value = it[k]; sel.onchange = () => { it[k] = sel.value; render(); A.draw(); }; d.append(sel); card.append(d); return; } const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${lab}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min: mn, max: mx, step: st, value: it[k] });
+              const upd = () => { it[k] = +inp.value; l.lastChild.textContent = (f || (v => fmt(v, 2)))(+inp.value); inp.style.setProperty('--p', ((inp.value - mn) / (mx - mn) * 100) + '%'); };
+              inp.addEventListener('input', () => { upd(); A.draw(); }); upd(); d.append(l, inp); card.append(d); });
+            box.append(card);
+          });
+          const add = el('button', 'btn add', `＋ ${o.add}`); add.disabled = arr().length >= o.max; add.onclick = () => { arr().push(o.make(arr().length, arr())); render(); A.draw(); };
+          const cnt = el('span', 'cnt', `${arr().length} / ${o.max}`); const row = el('div', 'addrow'); row.append(add, cnt); box.append(row);
+        };
+        render(); return { render };
+      },
+      heading(t) { const d = el('h3', '', t); d.style.marginTop = '18px'; ctrls.append(d); return d; },
+    };
+    A.ui = ui;
+    function setMode(i) {
+      const m = cfg.modes[i]; A.mode = m; if (!cfg.keep) A.S = {}; A.t = 0; ctrls.innerHTML = ''; ro.innerHTML = ''; hint.textContent = m.hint || '';
+      info.innerHTML = m.info || ''; bar.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+      const b = bar.querySelectorAll('button')[i]; pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+      if (!cfg.keep || A.S.yaw == null) { A.S.yaw = .6; A.S.pitch = .35; } A.S.orbit = !!m.orbit;
+      m.setup && m.setup(ui, A.S, A); A.draw();
+      try { history.replaceState(null, '', '#' + m.id); } catch (e) { }
+    }
+    cfg.modes.forEach((m, i) => { const b = el('button', '', `<span class="num">${String(i + 1).padStart(2, '0')}</span>${m.name}${m.link ? ' ↗' : ''}`); b.onclick = () => m.link ? (location.href = m.link) : setMode(i); bar.append(b); });
+    // Zeiger
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    ['pointerdown', 'pointermove', 'pointerup', 'pointerleave'].forEach(t => cv.addEventListener(t, e => { if (A.mode && A.mode.pointer) { const [x, y] = pos(e); if (A.mode.pointer(t.replace('pointer', ''), x, y, A.S, A, e) !== false) A.draw(); } }));
+    orbit(cv, new Proxy({}, { get: (_, k) => A.S[k], set: (_, k, v) => (A.S[k] = v, true) }), () => A.draw());
+    // Animation
+    let last = performance.now();
+    // Safari lässt Animationsframes in Rahmen/Stromsparmodus aus: dann nach 100 ms trotzdem weiter (Mawi Hub)
+    const bild = f => { let ok = false; const id = requestAnimationFrame(t => { ok = true; f(t); }); setTimeout(() => { if (!ok) { cancelAnimationFrame(id); f(performance.now()); } }, 100); };
+    const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (A.mode && A.mode.tick && !document.hidden) { if (A.mode.tick(dt, A.S, A) !== false) A.draw(); } bild(loop); };
+    bild(loop);
+    let start = cfg.modes.findIndex(m => '#' + m.id === location.hash && !m.link); if (start < 0) start = cfg.modes.findIndex(m => !m.link);
+    { let los = false; const go = () => { if (!los) { los = true; setMode(start); } }; requestAnimationFrame(go); setTimeout(go, 50); } // Start auch ohne Frame (Safari)
+    window.addEventListener('resize', () => { const b = bar.querySelector('button.on'); if (b) { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; } });
+    return A;
+  }
+
+  // Zufall mit Seed
+  function rng(seed = 1) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  const gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // erf
+  function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return s * y; }
+  const erfc = x => 1 - erf(x);
+
+  return { sub, $, el, css, clamp, lerp, fmt, sup, ramp, rampRGB, stress, stressRGB, STRESS, heat, heatRGB, alpha, darken, canvas, plot, arrow, text, roundRect, ball, cam, app, rng, gauss, erf, erfc };
+})();
+
+</script>
+<script>
+/*@ {"title":"Versetzungs-Labor","course":"MaWi III · VL6–8 · Ü7–9","route":"/mw3/versetzungen","palette":{"a1":"#5c9de2","a2":"#9085e9","a3":"#4cc48a","a4":"#e9b949","a5":"#ef6a4c"}} @*/
+const C = { b: '#e9b949', line: '#9085e9', real: '#5c9de2', ok: '#4cc48a', bad: '#ef6a4c', atom: '#8fb3e0', atom2: '#c9b6ff' };
+const MAT = {
+  Cu: { G: 48, a: .3615, nu: .34, tauExp: .6, gSF: 45, s: 'kfz' },
+  Al: { G: 26, a: .405, nu: .35, tauExp: .8, gSF: 166, s: 'kfz' },
+  Ni: { G: 76, a: .352, nu: .31, tauExp: 5.8, gSF: 125, s: 'kfz' },
+  Ag: { G: 30, a: .409, nu: .37, tauExp: .6, gSF: 16, s: 'kfz' },
+  Au: { G: 27, a: .408, nu: .44, tauExp: .9, gSF: 32, s: 'kfz' },
+  'α-Fe': { G: 82, a: .2866, nu: .29, tauExp: 28, gSF: null, s: 'krz' },
+};
+const bOf = m => m.s === 'kfz' ? m.a / Math.SQRT2 : m.a * Math.sqrt(3) / 2;
+
+/* ---------- Gitter mit Stufen- bzw. Schraubenversetzung ---------- */
+function edgeLattice(nu = .3, withDisl = true, NX = 8, NY = 6) {
+  const at = [];
+  for (let i = -NX; i <= NX; i++) for (let j = -NY; j < NY; j++) {
+    const x = i, y = j + .5; let ux = 0, uy = 0;
+    if (withDisl) { const r2 = x * x + y * y, th = Math.atan2(y, x);
+      ux = (th + x * y / (2 * (1 - nu) * r2)) / (2 * Math.PI);
+      uy = -((1 - 2 * nu) / (4 * (1 - nu)) * Math.log(r2) + (x * x - y * y) / (4 * (1 - nu) * r2)) / (2 * Math.PI); }
+    at.push([x + ux, y + uy]);
+  }
+  return at;
+}
+function screwLattice(withDisl = true, N = 4, K = 6) {
+  const at = [];
+  for (let i = -N; i < N; i++) for (let j = -N; j < N; j++) for (let k = 0; k < K; k++) {
+    const x = i + .5, y = j + .5; const uz = withDisl ? Math.atan2(y, x) / (2 * Math.PI) : 0; at.push([x, y, k + uz]);
+  }
+  return at;
+}
+const nearest = (at, p) => { let best = 0, bd = 1e9; at.forEach((q, i) => { const d = q.reduce((s, v, k) => s + (v - p[k]) ** 2, 0); if (d < bd) { bd = d; best = i; } }); return best; };
+// Weg aus Schrittfolge (Richtungsvektoren), jeweils nächstes Atom
+function walk(at, start, dirs) { const path = [start]; let cur = start; dirs.forEach(d => { const p = at[cur].map((v, k) => v + d[k]); cur = nearest(at, p); path.push(cur); }); return path; }
+
+/* ---------- Spannungsfeld ---------- */
+function sigma(comp, type, x, y, nu) { // in Einheiten G·b/(2π), Abstand in b
+  const r2 = x * x + y * y; if (r2 < .02) return NaN; const D = 1 / (1 - nu);
+  if (type === 'edge') switch (comp) {
+    case 'sxx': return -D * y * (3 * x * x + y * y) / (r2 * r2);
+    case 'syy': return D * y * (x * x - y * y) / (r2 * r2);
+    case 'sxy': return D * x * (x * x - y * y) / (r2 * r2);
+    case 'szz': return -2 * D * nu * y / r2;
+    case 'p': return 2 / 3 * D * (1 + nu) * y / r2;
+    default: return 0;
+  }
+  switch (comp) { case 'sxz': return -y / r2; case 'syz': return x / r2; default: return 0; }
+}
+function fieldImage(ctx, w, h, fn, scale, k, cx = w / 2, cy = h / 2) { // scale: px pro b
+  const s = 3, W = Math.ceil(w / s), Hh = Math.ceil(h / s); const img = ctx.createImageData(W, Hh);
+  for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) {
+    const x = (i * s - cx) / scale, y = -(j * s - cy) / scale; let v = fn(x, y);
+    const t = isNaN(v) ? .5 : .5 + .5 * Math.tanh(v * k); const c = H.stressRGB(t); const o = 4 * (j * W + i);
+    img.data[o] = c[0]; img.data[o + 1] = c[1]; img.data[o + 2] = c[2]; img.data[o + 3] = 255;
+  }
+  const off = document.createElement('canvas'); off.width = W; off.height = Hh; off.getContext('2d').putImageData(img, 0, 0);
+  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.globalAlpha = .92; ctx.drawImage(off, 0, 0, W * s, Hh * s); ctx.restore();
+}
+function perp(ctx, x, y, s = 14, col = '#fff', neg = false) { // ⊥-Symbol
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath();
+  const d = neg ? -1 : 1; ctx.moveTo(x - s, y); ctx.lineTo(x + s, y); ctx.moveTo(x, y); ctx.lineTo(x, y - s * 1.3 * d); ctx.stroke(); ctx.restore();
+}
+const stressLegend = (lo, hi) => `<div class="colorbar" style="background:linear-gradient(90deg,${H.STRESS.join(',')})"></div><div class="cbl"><span>${lo}</span><span>0</span><span>${hi}</span></div>`;
+
+/* ---------- 3D-Pfeil ---------- */
+function arrow3(ctx, P, a, b, col, lw = 3) { const p = P(a), q = P(b); H.arrow(ctx, p.x, p.y, q.x, q.y, col, lw, 12); }
+function cube3(ctx, P, o = [-1, -1, -1], s = 2, col = 'rgba(255,255,255,.18)') {
+  const v = []; for (let i = 0; i < 8; i++) v.push([o[0] + s * (i & 1), o[1] + s * (i >> 1 & 1), o[2] + s * (i >> 2 & 1)]);
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1; [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => { const p = P(v[a]), q = P(v[b]); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }); ctx.restore();
+}
+function axes3(ctx, P, L = 1.4) { [['x', [L, 0, 0], '#ef6a4c'], ['y', [0, L, 0], '#4cc48a'], ['z', [0, 0, L], '#5c9de2']].forEach(([n, v, c]) => { const o = P([0, 0, 0]), q = P(v); ctx.save(); ctx.globalAlpha = .55; H.arrow(ctx, o.x, o.y, q.x, q.y, c, 1.5, 7); ctx.restore(); H.text(ctx, n, q.x + 6, q.y, { col: c, mono: true }); }); }
+const vfmt = v => '[' + v.map(x => H.fmt(x, 2)).join('; ') + ']';
+const mi = v => '[' + v.map(x => x < 0 ? Math.abs(x) + '̅' : '' + x).join('') + ']';
+
+const R6 = 1 / 6, R3 = 1 / 3;
+const REACT = [
+  { name: 'Shockley-Aufspaltung ½[1̅10] → ⅙[2̅11] + ⅙[1̅21̅]', lat: 'kfz', n: 1, v: [{ f: .5, c: [-1, 1, 0] }, { f: R6, c: [-2, 1, 1] }, { f: R6, c: [-1, 2, -1] }], note: 'Aufspaltung auf (111), Stapelfehler dazwischen' },
+  { name: 'Zwei Perfekte: ½[110] + ½[01̅1] → ½[101]', lat: 'kfz', n: 2, v: [{ f: .5, c: [1, 1, 0] }, { f: .5, c: [0, -1, 1] }, { f: .5, c: [1, 0, 1] }], note: 'Netzwerkbildung, Knoten' },
+  { name: 'Lomer: ½[101̅] + ½[011] → ½[110]', lat: 'kfz', n: 2, v: [{ f: .5, c: [1, 0, -1] }, { f: .5, c: [0, 1, 1] }, { f: .5, c: [1, 1, 0] }], note: 'Ebenen (111), (1̅1̅1); Linie [11̅0], b ⊥ Linie, Gleitebene (001) → sessil' },
+  { name: 'Lomer-Cottrell: ⅙[21̅1̅] + ⅙[1̅21] → ⅙[110]', lat: 'kfz', n: 2, v: [{ f: R6, c: [2, -1, -1] }, { f: R6, c: [-1, 2, 1] }, { f: R6, c: [1, 1, 0] }], note: 'führende Partialen treffen sich: Stair-Rod, sessiler Lock' },
+  { name: 'Frank: ½[110] → ⅓[111] + ⅙[112̅]', lat: 'kfz', n: 1, v: [{ f: .5, c: [1, 1, 0] }, { f: R3, c: [1, 1, 1] }, { f: R6, c: [1, 1, -2] }], note: 'Frank-Teilversetzung ⊥ (111), sessil' },
+  { name: 'Ungünstig: ½[101] → ½[110] + ½[01̅1]', lat: 'kfz', n: 1, v: [{ f: .5, c: [1, 0, 1] }, { f: .5, c: [1, 1, 0] }, { f: .5, c: [0, -1, 1] }], note: 'Energie steigt, läuft nicht ab' },
+  { name: 'krz: ½[111] + ½[1̅1̅1] → [001]', lat: 'krz', n: 2, v: [{ f: .5, c: [1, 1, 1] }, { f: .5, c: [-1, -1, 1] }, { f: 1, c: [0, 0, 1] }], note: 'a⟨100⟩-Knoten im krz-Gitter' },
+];
+/* ===================================================================== */
+H.app({
+  title: 'Versetzungs-Labor', sub: 'Burgers-Vektor · Spannungsfeld · Kräfte · Reaktionen', course: 'MaWi III', logo: '⊥',
+  modes: [
+    /* -------------------- 1 Burgers-Umlauf -------------------- */
+    {
+      id: 'burgers', name: 'Burgers-Umlauf',
+      info: `<p>Der <b>Burgers-Umlauf</b> geht von Atom zu Atom um die Versetzungslinie herum. Konvention <b>FS/RH</b>: Im <b>Realkristall</b> ist der Umlauf geschlossen. Dieselbe Schrittfolge im <b>Idealkristall</b> schließt nicht.</p>
+        <span class="f">b = Vektor vom Ende F zum Start S (im Idealkristall)</span>
+        <p><b>Stufe:</b> b ⊥ Linie ξ, eingeschobene Halbebene. <b>Schraube:</b> b ∥ ξ, die Netzebenen bilden eine Wendeltreppe.</p>
+        <p class="tip">Verschiebe den Umlauf so, dass er den Kern nicht umschließt: Dann schließt er auch im Idealkristall, b = 0.</p>`,
+      hint: 'Klick ins linke Bild setzt den Startpunkt (Stufe). Bei der Schraube: Ziehen dreht die Ansicht.',
+      setup(ui, S, A) {
+        ui.seg('type', 'Versetzungstyp', [['edge', 'Stufe'], ['screw', 'Schraube']], 'edge');
+        ui.slider('W', 'Breite des Umlaufs (Atome)', 2, 7, 1, 4, v => v);
+        ui.slider('Hh', 'Höhe des Umlaufs (Atome)', 2, 6, 1, 4, v => v);
+        ui.buttons([['▶ Abspielen', S => { S.step = 0; S.play = true; }, 'primary'], ['Schritt +1', S => { S.play = false; S.step = Math.min(S.step + 1, S.total); }], ['Alles', S => { S.play = false; S.step = S.total; }]]);
+        S.sx = -2; S.sy = -2; S.step = 0; S.play = true; S.acc = 0; this.change(null, S, A);
+      },
+      change(k, S) {
+        S.orbit = S.type === 'screw';
+        if (k === 'type' || !S.lat) { S.lat = edgeLattice(); S.ide = edgeLattice(.3, false); S.lat3 = screwLattice(); S.ide3 = screwLattice(false); }
+        if (k) { S.step = 0; S.play = true; }
+        const W = S.W, Hh = S.Hh;
+        if (S.type === 'edge') {
+          const s0 = nearest(S.lat, [S.sx, S.sy]); const s1 = nearest(S.ide, S.ide[s0]);
+          let dirs = [...Array(W)].map(() => [1, 0]).concat([...Array(Hh)].map(() => [0, 1]));
+          const pre = walk(S.lat, s0, dirs); let cur = pre.at(-1), nL = 0; // links laufen bis über dem Start
+          while (nL < W + 3) { const nx = nearest(S.lat, [S.lat[cur][0] - 1, S.lat[cur][1]]); if (Math.abs(S.lat[cur][0] - S.lat[s0][0]) < .5) break; cur = nx; nL++; }
+          dirs = dirs.concat([...Array(nL)].map(() => [-1, 0])).concat([...Array(Hh)].map(() => [0, -1]));
+          S.dirs = dirs; S.pathR = walk(S.lat, s0, dirs); S.pathI = walk(S.ide, s1, dirs); S.total = dirs.length;
+        } else {
+          const s0 = nearest(S.lat3, [-W / 2 + .5, -Hh / 2 + .5, 2]);
+          let dirs = [...Array(W)].map(() => [1, 0, 0]).concat([...Array(Hh)].map(() => [0, 1, 0]), [...Array(W)].map(() => [-1, 0, 0]), [...Array(Hh)].map(() => [0, -1, 0]));
+          const pre = walk(S.lat3, s0, dirs); const dz = Math.round(S.lat3[s0][2] - S.lat3[pre.at(-1)][2]);
+          if (dz) dirs.push([0, 0, dz]);
+          S.dirs = dirs; S.pathR = walk(S.lat3, s0, dirs); S.pathI = walk(S.ide3, nearest(S.ide3, [S.ide3[s0][0], S.ide3[s0][1], Math.round(S.lat3[s0][2])]), dirs); S.total = dirs.length;
+        }
+      },
+      pointer(t, x, y, S, A) {
+        if (t !== 'down' || S.type !== 'edge') return false; const { w, h } = A.g; const sc = Math.min(w / 2 / 17.5, h / 14);
+        const cx = w / 4; if (x > w / 2) return false; S.sx = (x - cx) / sc; S.sy = -(y - h / 2) / sc; this.change(null, S, A); S.step = 0; S.play = true;
+      },
+      tick(dt, S) { if (!S.play) return false; S.acc += dt; if (S.acc > .22) { S.acc = 0; S.step++; if (S.step >= S.total) { S.step = S.total; S.play = false; } return true; } return false; },
+      draw(ctx, w, h, S, A) {
+        if (S.type === 'edge') {
+          const sc = Math.min(w / 2 / 17.5, h / 14);
+          [[S.lat, S.pathR, w / 4, 'Realkristall (mit Versetzung)'], [S.ide, S.pathI, 3 * w / 4, 'Idealkristall']].forEach(([at, path, cx, lab], pi) => {
+            const P = p => [cx + p[0] * sc, h / 2 - p[1] * sc];
+            ctx.save(); ctx.beginPath(); ctx.rect(cx - w / 4 + 6, 0, w / 2 - 12, h); ctx.clip();
+            // Netzebenen andeuten
+            ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = 1;
+            at.forEach(p => { const [x, y] = P(p); ctx.beginPath(); ctx.arc(x, y, sc * .3, 0, 7); ctx.stroke(); });
+            at.forEach(p => { const [x, y] = P(p); H.ball(ctx, x, y, sc * .22, pi ? C.atom2 : C.atom, .85); });
+            if (!pi) perp(ctx, cx, h / 2, sc * .5, C.b);
+            // Pfad
+            const n = Math.min(S.step, path.length - 1); ctx.strokeStyle = pi ? C.line : C.real; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.beginPath();
+            for (let i = 0; i <= n; i++) { const [x, y] = P(at[path[i]]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+            const [sx, sy] = P(at[path[0]]); H.text(ctx, 'S', sx - 10, sy + 12, { w: 700, col: '#fff' }); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(sx, sy, 5, 0, 7); ctx.fill();
+            const [ex, ey] = P(at[path[n]]); ctx.fillStyle = pi ? C.line : C.real; ctx.beginPath(); ctx.arc(ex, ey, 6, 0, 7); ctx.fill();
+            if (n === path.length - 1) { H.text(ctx, 'F', ex + 6, ey - 12, { w: 700, col: '#fff' });
+              const d = Math.hypot(sx - ex, sy - ey); if (pi && d > 2) H.arrow(ctx, ex, ey, sx, sy, C.b, 4, 12); }
+            ctx.restore();
+            H.text(ctx, lab, cx, 22, { align: 'center', col: '#b5b5c0', size: 13 });
+          });
+          ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.beginPath(); ctx.moveTo(w / 2, 20); ctx.lineTo(w / 2, h - 20); ctx.stroke();
+          const done = S.step >= S.total; const bI = S.ide[S.pathI[0]].map((v, k) => v - S.ide[S.pathI.at(-1)][k]);
+          const closedR = S.pathR[0] === S.pathR.at(-1);
+          A.readout([['Schritte', S.step + ' / ' + S.total], ['Realkristall', closedR ? 'geschlossen' : 'offen'], ['b (FS/RH)', done ? vfmt(bI.map(Math.round)) + ' · a' : '…', done], ['Typ', Math.hypot(...bI) > .5 ? 'b ⊥ ξ → Stufe' : 'b = 0 → kein Kern umschlossen']]);
+        } else {
+          const sc = Math.min(w, h) / 13;
+          [[S.lat3, S.pathR, -w / 4.3, 'Realkristall'], [S.ide3, S.pathI, w / 4.3, 'Idealkristall']].forEach(([at, path, off, lab], pi) => {
+            const P = H.cam(S.yaw, S.pitch, sc, w / 2 + off, h / 2 + 10, 14); const T = p => P([p[0], p[2] - 2.5, p[1]]);
+            const pts = at.map((p, i) => ({ i, q: T(p) })).sort((a, b) => b.q.z - a.q.z);
+            pts.forEach(({ i, q }) => H.ball(ctx, q.x, q.y, sc * .16 * q.f, pi ? C.atom2 : C.atom, .55));
+            if (!pi) { const a = T([0, 0, -1]), b = T([0, 0, 7]); ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = C.b; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); ctx.restore(); H.text(ctx, 'ξ', b.x + 8, b.y, { col: C.b, w: 700, size: 14 }); }
+            const n = Math.min(S.step, path.length - 1); ctx.strokeStyle = pi ? C.line : C.real; ctx.lineWidth = 3.5; ctx.beginPath();
+            for (let i = 0; i <= n; i++) { const q = T(at[path[i]]); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); } ctx.stroke();
+            const s = T(at[path[0]]), e = T(at[path[n]]); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s.x, s.y, 5, 0, 7); ctx.fill(); H.text(ctx, 'S', s.x - 14, s.y, { w: 700 });
+            if (n === path.length - 1 && pi && Math.hypot(s.x - e.x, s.y - e.y) > 3) H.arrow(ctx, e.x, e.y, s.x, s.y, C.b, 4, 12);
+            H.text(ctx, lab, w / 2 + off, 22, { align: 'center', col: '#b5b5c0', size: 13 });
+          });
+          const done = S.step >= S.total; const bI = S.ide3[S.pathI[0]].map((v, k) => v - S.ide3[S.pathI.at(-1)][k]);
+          A.readout([['Schritte', S.step + ' / ' + S.total], ['b (FS/RH)', done ? vfmt(bI.map(Math.round)) + ' · a' : '…', done], ['Typ', 'b ∥ ξ → Schraube']]);
+        }
+      }
+    },
+    /* -------------------- 2 Theoretische Schubfestigkeit -------------------- */
+    {
+      id: 'schubfestigkeit', name: 'Theoret. Schubfestigkeit',
+      info: `<p>Schert man zwei Atomlagen <b>starr</b> gegeneinander (Frenkel), wiederholt sich die Spannung mit der Periode b:</p>
+        <span class="f">τ(x) = τ_th · sin(2πx / b)</span>
+        <p>Für kleine x muss das Hookesche Gesetz τ = G·x/a gelten. Daraus folgt</p>
+        <span class="f">τ_th = G·b / (2π·a) ≈ G / 2π</span>
+        <p>Gemessene kritische Schubspannungen von Einkristallen liegen um den Faktor 10³ bis 10⁴ darunter. Der Grund sind <b>Versetzungen</b>: Sie bewegen sich Atom für Atom, nicht die ganze Ebene auf einmal.</p>`,
+      setup(ui, S) {
+        ui.select('mat', 'Werkstoff', Object.keys(MAT).map(k => [k, k]), 'Cu');
+        ui.slider('x', 'Verschiebung x / b', 0, 1, .01, .15, v => H.fmt(v, 2));
+        ui.slider('ab', 'Ebenenabstand a / b', .6, 1.5, .01, .82, v => H.fmt(v, 2));
+        ui.toggle('anim', 'Automatisch scheren', false);
+      },
+      tick(dt, S) { if (!S.anim) return false; S.x = (S.x + dt * .18) % 1; return true; },
+      draw(ctx, w, h, S, A) {
+        const m = MAT[S.mat], tth = m.G * 1000 / (2 * Math.PI * S.ab); // MPa
+        // oben: Atomreihen
+        const top = h * .42, sp = Math.min(46, w / 16), r = sp * .42, rows = 4;
+        const cx = w / 2, baseY = top * .55 + rows * sp * .45;
+        for (let row = 0; row < rows; row++) {
+          const upper = row >= rows / 2, y = baseY - row * sp * S.ab * .95, shift = upper ? S.x * sp : 0;
+          for (let i = -9; i <= 9; i++) { const x = cx + i * sp + shift + (row % 2 ? 0 : 0); if (x < 20 || x > w - 20) continue; H.ball(ctx, x, y, r, upper ? C.atom2 : C.atom, .95); }
+        }
+        const yMid = baseY - (rows / 2 - .5) * sp * S.ab * .95; ctx.save(); ctx.setLineDash([5, 6]); ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.beginPath(); ctx.moveTo(30, yMid); ctx.lineTo(w - 30, yMid); ctx.stroke(); ctx.restore();
+        H.arrow(ctx, w - 150, baseY - (rows - 1) * sp * S.ab * .95 - r - 14, w - 60, baseY - (rows - 1) * sp * S.ab * .95 - r - 14, C.b, 3); H.text(ctx, 'τ', w - 165, baseY - (rows - 1) * sp * S.ab * .95 - r - 14, { col: C.b, w: 700, size: 15 });
+        H.arrow(ctx, 150, baseY + r + 14, 60, baseY + r + 14, C.b, 3);
+        // unten: Kurve
+        const R = { x: 70, y: top + 30, w: w - 110, h: h - top - 70 };
+        const p = H.plot(ctx, R, { x0: 0, x1: 1, y0: -1.25, y1: 1.25 }).axes({ xl: 'x / b', yl: 'τ / τ_th', nx: 4, ny: 4 });
+        p.clip(() => { p.line(x => Math.sin(2 * Math.PI * x), C.real, 2.5);
+        p.line(x => 2 * Math.PI * x, 'rgba(76,196,138,.8)', 1.5, 200, [5, 5]);
+        p.line(x => (1 - Math.cos(2 * Math.PI * x)) / 2 * .9, 'rgba(144,133,233,.6)', 1.5, 200, [2, 4]); });
+        const yy = Math.sin(2 * Math.PI * S.x); ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(p.X(S.x), p.Y(yy), 7, 0, 7); ctx.fill();
+        H.text(ctx, 'Hooke  τ = G·x/a', p.X(.12), p.Y(1.12), { col: '#4cc48a', size: 11 }); H.text(ctx, 'Energie (qualitativ)', p.X(.42), p.Y(.98), { col: '#9085e9', size: 11 });
+        A.readout([['G', m.G + ' GPa'], ['τ(x)', H.fmt(tth * yy, 0) + ' MPa'], ['τ_th = Gb/2πa', H.fmt(tth / 1000, 2) + ' GPa', true], ['τ_exp (Einkristall)', '≈ ' + m.tauExp + ' MPa'], ['τ_th / τ_exp', '≈ ' + H.fmt(tth / m.tauExp, 0)]]);
+      }
+    },
+    /* -------------------- 3 Spannungsfeld -------------------- */
+    {
+      id: 'spannungsfeld', name: 'Spannungsfeld',
+      info: `<p>Spannungsfeld einer geraden Versetzung (isotrop-elastisch, Linie ∥ z):</p>
+        <span class="f">Stufe: σ_xx = −D·y(3x²+y²)/(x²+y²)²</span>
+        <span class="f">σ_yy = D·y(x²−y²)/(x²+y²)²</span>
+        <span class="f">τ_xy = D·x(x²−y²)/(x²+y²)²,  D = Gb / 2π(1−ν)</span>
+        <span class="f">Schraube: τ_xz = −Gb·y / 2πr²,  τ_yz = Gb·x / 2πr²</span>
+        <p>Oberhalb der Stufenversetzung (Halbebene) herrscht <b>Druck</b>, unterhalb <b>Zug</b>. Die Felder fallen mit 1/r ab.</p>
+        <div id="leg"></div>`,
+      hint: 'Mit der Maus über das Feld fahren: Wert an dieser Stelle (für Kupfer).',
+      setup(ui, S) {
+        ui.seg('type', 'Versetzung', [['edge', 'Stufe'], ['screw', 'Schraube']], 'edge');
+        ui.select('comp', 'Komponente', [['sxx', 'σ_xx'], ['syy', 'σ_yy'], ['sxy', 'τ_xy'], ['szz', 'σ_zz'], ['p', 'hydrostat. Druck p']], 'sxx');
+        ui.slider('nu', 'Querkontraktionszahl ν', 0, .49, .01, .34, v => H.fmt(v, 2));
+        ui.slider('k', 'Kontrast', .5, 20, .1, 4, v => H.fmt(v, 1));
+        ui.slider('zoom', 'Ausschnitt ± (in b)', 3, 30, 1, 10, v => v + ' b');
+        document.getElementById('leg').innerHTML = stressLegend('Druck', 'Zug');
+      },
+      change(k, S, A) {
+        if (k === 'type') { const sel = A.root.querySelector('select'); const opts = S.type === 'edge' ? [['sxx', 'σ_xx'], ['syy', 'σ_yy'], ['sxy', 'τ_xy'], ['szz', 'σ_zz'], ['p', 'hydrostat. Druck p']] : [['sxz', 'τ_xz'], ['syz', 'τ_yz']];
+          sel.innerHTML = ''; opts.forEach(([v, t]) => sel.append(new Option(t, v))); S.comp = opts[0][0]; }
+      },
+      pointer(t, x, y, S) { if (t === 'move') { S.mx = x; S.my = y; } else if (t === 'leave') S.mx = null; },
+      draw(ctx, w, h, S, A) {
+        const scale = Math.min(w, h) / 2 / S.zoom;
+        fieldImage(ctx, w, h, (x, y) => sigma(S.comp, S.type, x, y, S.nu), scale, S.k);
+        ctx.strokeStyle = 'rgba(255,255,255,.12)'; ctx.beginPath(); ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2); ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h); ctx.stroke();
+        if (S.type === 'edge') perp(ctx, w / 2, h / 2, 13, '#fff'); else { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(w / 2, h / 2, 7, 0, 7); ctx.fill(); ctx.fillStyle = '#000'; ctx.beginPath(); ctx.arc(w / 2, h / 2, 2.5, 0, 7); ctx.fill(); }
+        H.text(ctx, S.type === 'edge' ? 'Gleitebene' : '', w - 12, h / 2 - 12, { align: 'right', col: '#ddd', size: 11 });
+        const m = MAT.Cu, bnm = bOf(m), unit = m.G * 1000 / (2 * Math.PI); // MPa · (b/r)
+        const items = [['Komponente', S.comp.replace('s', 'σ_').replace('σ_p', 'p')], ['Skala', 'G·b/2π · 1/r']];
+        if (S.mx != null) { const x = (S.mx - w / 2) / scale, y = -(S.my - h / 2) / scale; const v = sigma(S.comp, S.type, x, y, S.nu);
+          items.push(['Ort', `x=${H.fmt(x * bnm, 2)} nm, y=${H.fmt(y * bnm, 2)} nm`], ['Wert (Cu)', H.fmt(v * unit, 0) + ' MPa', true]);
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(S.mx, S.my, 6, 0, 7); ctx.stroke(); }
+        A.readout(items);
+      }
+    },
+    /* -------------------- 4 Wechselwirkung -------------------- */
+    {
+      id: 'wechselwirkung', name: 'Kraft zwischen Versetzungen',
+      info: `<p>Zwei parallele Stufenversetzungen auf parallelen Gleitebenen im Abstand h. Die Gleitkraft auf Versetzung 2 kommt aus τ_xy von Versetzung 1:</p>
+        <span class="f">F_x = ± Gb² / 2π(1−ν) · x(x²−h²) / (x²+h²)²</span>
+        <p><b>Gleiches Vorzeichen:</b> x = 0 ist stabil. Die Versetzungen stapeln sich übereinander zur <b>Versetzungswand</b> (Kleinwinkelkorngrenze, Polygonisation).</p>
+        <p><b>Entgegengesetzt:</b> x = ±h ist stabil, ein <b>Versetzungsdipol</b> unter 45°.</p>`,
+      hint: 'Versetzung 2 mit der Maus ziehen, dann „Loslassen“ und zusehen, wohin sie gleitet.',
+      setup(ui, S) {
+        ui.seg('sgn', 'Vorzeichen', [[1, 'gleich ⊥ ⊥'], [-1, 'entgegengesetzt ⊥ ⊤']], 1);
+        ui.slider('xh', 'Position x / h', -3, 3, .01, .6, v => H.fmt(v, 2));
+        ui.toggle('field', 'τ_xy-Feld von Versetzung 1 zeigen', true);
+        ui.buttons([['▶ Loslassen', S => S.run = true, 'primary'], ['Stopp', S => S.run = false]]);
+        S.run = false;
+      },
+      pointer(t, x, y, S, A) { const { w, h } = A.g; const sc = Math.min(w / 8, (h * .55) / 3); if (t === 'down') { S.drag = true; S.run = false; } if (t === 'up' || t === 'leave') S.drag = false;
+        if (S.drag) S.xh = H.clamp((x - w / 2) / sc, -3, 3); },
+      tick(dt, S) { if (!S.run) return false; const u = S.xh, F = S.sgn * u * (u * u - 1) / (u * u + 1) ** 2; S.xh = H.clamp(u + F * dt * 3, -3, 3); if (Math.abs(F) < 1e-3) S.run = false; return true; },
+      draw(ctx, w, h, S, A) {
+        const top = h * .55, sc = Math.min(w / 8, top / 3), y1 = top * .5 + sc * .5, y2 = y1 - sc; // h = 1 Einheit
+        if (S.field) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, w, top); ctx.clip(); fieldImage(ctx, w, top, (x, y) => sigma('sxy', 'edge', x, y, .3), sc, 1.2, w / 2, y1); ctx.restore(); }
+        ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.setLineDash([6, 6]); [y1, y2].forEach(y => { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }); ctx.setLineDash([]);
+        perp(ctx, w / 2, y1, 14, '#fff'); H.text(ctx, '1', w / 2 + 18, y1 + 12, { col: '#fff', w: 700 });
+        const x2 = w / 2 + S.xh * sc; perp(ctx, x2, y2, 14, C.b, S.sgn < 0); H.text(ctx, '2', x2 + 18, y2 + 12, { col: C.b, w: 700 });
+        const u = S.xh, F = S.sgn * u * (u * u - 1) / (u * u + 1) ** 2; H.arrow(ctx, x2, y2 - 30, x2 + F * sc * 2.2, y2 - 30, F > 0 ? '#4cc48a' : '#ef6a4c', 3.5, 11);
+        H.text(ctx, 'h', w / 2 - 14, (y1 + y2) / 2, { col: '#bbb' });
+        // Kurve
+        const R = { x: 60, y: top + 20, w: w - 90, h: h - top - 45 };
+        const p = H.plot(ctx, R, { x0: -3, x1: 3, y0: -.45, y1: .45 }).axes({ xl: 'x / h', yl: 'F_x · 2π(1−ν)h / Gb²', ny: 4 });
+        ctx.fillStyle = 'rgba(76,196,138,.07)'; p.line(x => S.sgn * x * (x * x - 1) / (x * x + 1) ** 2, C.real, 2.5);
+        const eq = S.sgn > 0 ? [[0, 1], [-1, 0], [1, 0]] : [[0, 0], [-1, 1], [1, 1]];
+        eq.forEach(([x, st]) => { ctx.fillStyle = st ? '#4cc48a' : '#ef6a4c'; ctx.beginPath(); ctx.arc(p.X(x), p.Y(0), 6, 0, 7); ctx.fill(); });
+        ctx.fillStyle = C.b; ctx.beginPath(); ctx.arc(p.X(u), p.Y(F), 6, 0, 7); ctx.fill();
+        H.text(ctx, '● stabil', R.x + R.w - 150, R.y + 8, { col: '#4cc48a', size: 11 }); H.text(ctx, '● instabil', R.x + R.w - 80, R.y + 8, { col: '#ef6a4c', size: 11 });
+        A.readout([['x / h', H.fmt(u, 2)], ['F_x (normiert)', H.fmt(F, 3), true], ['Richtung', Math.abs(F) < .005 ? 'Gleichgewicht' : F > 0 ? '→ +x' : '← −x'], ['Stabil bei', S.sgn > 0 ? 'x = 0 (Wand)' : 'x = ±h (Dipol, 45°)']]);
+      }
+    },
+    /* -------------------- 5 Peach-Koehler -------------------- */
+    {
+      id: 'peach-koehler', name: 'Peach-Koehler', orbit: true,
+      info: `<p>Kraft pro Länge auf eine Versetzung im Spannungsfeld σ:</p>
+        <span class="f">F = (σ · b) × ξ</span>
+        <p>Zerlegt in die <b>Gleitkomponente</b> (in der Gleitebene mit Normale n ∥ b × ξ, senkrecht zur Linie) und die <b>Kletterkomponente</b> (entlang n).</p>
+        <span class="f">F_gleit = τ_RSS · b    F_klett ∝ Normalspannung</span>
+        <p class="tip">Bei einer Schraubenversetzung (b ∥ ξ) gibt es keine eindeutige Gleitebene. Sie kann quergleiten.</p>`,
+      hint: 'Ziehen dreht die Ansicht. Pfeile: b gelb, ξ violett, F grün.',
+      setup(ui, S) {
+        const V = [['1,0,0', '[100]'], ['0,1,0', '[010]'], ['0,0,1', '[001]'], ['1,1,0', '[110]/√2'], ['1,-1,0', '[11̅0]/√2'], ['1,0,1', '[101]/√2'], ['0,1,1', '[011]/√2']];
+        ui.select('bv', 'Burgers-Vektor b (Richtung)', V, '1,0,0'); ui.select('xv', 'Linienrichtung ξ', V, '0,0,1');
+        ui.heading('Spannungstensor (MPa)');
+        [['sxx', 'σ_xx', 0], ['syy', 'σ_yy', 0], ['szz', 'σ_zz', 0], ['txy', 'τ_xy', 50], ['tyz', 'τ_yz', 0], ['txz', 'τ_xz', 0]].forEach(([k, l, v]) => ui.slider(k, l, -100, 100, 1, v, v => v + ' MPa'));
+        ui.slider('bn', '|b| (nm)', .2, .3, .001, .256, v => H.fmt(v, 3));
+      },
+      draw(ctx, w, h, S, A) {
+        const nrm = v => { const L = Math.hypot(...v); return v.map(x => x / L); };
+        const b = nrm(S.bv.split(',').map(Number)), xi = nrm(S.xv.split(',').map(Number));
+        const sg = [[S.sxx, S.txy, S.txz], [S.txy, S.syy, S.tyz], [S.txz, S.tyz, S.szz]];
+        const sb = sg.map(r => r[0] * b[0] + r[1] * b[1] + r[2] * b[2]).map(v => v * S.bn); // MPa·nm = 1e-3 N/m
+        const cr = (a, c) => [a[1] * c[2] - a[2] * c[1], a[2] * c[0] - a[0] * c[2], a[0] * c[1] - a[1] * c[0]]; const dot = (a, c) => a[0] * c[0] + a[1] * c[1] + a[2] * c[2];
+        const F = cr(sb, xi); const nn = cr(b, xi); const screw = Math.hypot(...nn) < 1e-6; const n = screw ? [0, 0, 0] : nrm(nn); const gdir = screw ? [0, 0, 0] : cr(xi, n);
+        const Fg = dot(F, gdir), Fc = dot(F, n);
+        const P0 = H.cam(S.yaw, S.pitch, Math.min(w, h) / 4.2, w / 2, h / 2, 7); const P = v => P0([v[0], v[2], v[1]]); // z nach oben
+        cube3(ctx, P); axes3(ctx, v => P(v.map(x => x * 1.15)));
+        if (!screw) { // Gleitebene als Fläche
+          const u1 = xi.map(x => x * 1.3), u2 = gdir.map(x => x * 1.3); const q = [[1, 1], [1, -1], [-1, -1], [-1, 1]].map(([s, t]) => P(u1.map((x, k) => s * x + t * u2[k])));
+          ctx.fillStyle = 'rgba(92,157,226,.13)'; ctx.strokeStyle = 'rgba(92,157,226,.5)'; ctx.beginPath(); q.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.closePath(); ctx.fill(); ctx.stroke();
+        }
+        const la = P(xi.map(x => -1.6)), lb = P(xi.map(x => x * 1.6)); const l0 = P(xi.map(x => -x * 1.6)); ctx.save(); ctx.strokeStyle = C.line; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(l0.x, l0.y); ctx.lineTo(lb.x, lb.y); ctx.stroke(); ctx.restore();
+        arrow3(ctx, P, [0, 0, 0], xi.map(x => x * 1.6), C.line, 3); const lt = P(xi.map(x => x * 1.75)); H.text(ctx, 'ξ', lt.x, lt.y, { col: C.line, w: 700, size: 15 });
+        arrow3(ctx, P, [0, 0, 0], b.map(x => x * .9), C.b, 4); const bt = P(b.map(x => x)); H.text(ctx, 'b', bt.x + 6, bt.y, { col: C.b, w: 700, size: 15 });
+        const Fm = Math.hypot(...F); if (Fm > 1e-9) { const Lf = .45 + .95 * Math.min(1, Fm / (100 * S.bn)); const Fv = F.map(x => x / Fm * Lf); arrow3(ctx, P, [0, 0, 0], Fv, '#4cc48a', 4.5); const ft = P(Fv.map(x => x * 1.12)); H.text(ctx, 'F', ft.x + 6, ft.y, { col: '#4cc48a', w: 700, size: 15 }); }
+        const ch = screw ? 'Schraube (b ∥ ξ)' : Math.abs(dot(b, xi)) < 1e-6 ? 'Stufe (b ⊥ ξ)' : 'gemischt';
+        A.readout([['Charakter', ch], ['F (mN/m)', vfmt(F)], ['|F|', H.fmt(Math.hypot(...F), 2) + ' mN/m', true], ['F_gleit', screw ? '–' : H.fmt(Fg, 2) + ' mN/m'], ['F_klett', screw ? '–' : H.fmt(Fc, 2) + ' mN/m'], ['Gleitebene n', screw ? 'unbestimmt' : vfmt(n)]]);
+      }
+    },
+    /* -------------------- 6 Frank-Regel -------------------- */
+    {
+      id: 'frank', name: 'Frank-Regel', orbit: true,
+      info: `<p>Eine Versetzungsreaktion b₁ + b₂ → b₃ muss den Burgers-Vektor erhalten. Energetisch günstig ist sie, wenn die Linienenergie (∝ G b²) sinkt:</p>
+        <span class="f">Frank-Regel:  b₁² + b₂²  &gt;  b₃²</span>
+        <p>Die Vektoren werden in der Elementarzelle Kopf an Fuß gezeichnet. Der grüne Pfeil ist die Summe.</p>
+        <p class="tip">Bei ⅓⟨111⟩ (Frank-Teilversetzung) steht b senkrecht auf {111}. Sie ist sessil und kann nur klettern.</p>`,
+      hint: 'Ziehen dreht die Elementarzelle.',
+      setup(ui, S) {
+        ui.select('r', 'Reaktion', REACT.map((r, i) => [i, r.name]), 0);
+      },
+      draw(ctx, w, h, S, A) {
+        const R = REACT[+S.r]; const P0 = H.cam(S.yaw, S.pitch, Math.min(w, h) / 1.9, w / 2, h / 2 + 10, 6); const P = v => P0([v[0] - .5, v[2] - .5, v[1] - .5]);
+        cube3(ctx, P, [0, 0, 0], 1, 'rgba(255,255,255,.22)');
+        const atoms = [];
+        for (let i = 0; i < 8; i++) atoms.push([i & 1, i >> 1 & 1, i >> 2 & 1]);
+        if (R.lat === 'kfz') [[.5, .5, 0], [.5, .5, 1], [.5, 0, .5], [.5, 1, .5], [0, .5, .5], [1, .5, .5]].forEach(a => atoms.push(a)); else atoms.push([.5, .5, .5]);
+        atoms.map(a => ({ a, q: P(a) })).sort((x, y) => y.q.z - x.q.z).forEach(({ q }) => H.ball(ctx, q.x, q.y, 15 * q.f, '#8aa2c8', .5));
+        const v = R.v.map(x => x.c.map(c => c * x.f));
+        const sum = (a, c) => a.map((x, k) => x + c[k]);
+        // Startpunkt so wählen, dass alles in der Zelle liegt
+        const pts = [[0, 0, 0]]; v.slice(0, R.n).forEach(x => pts.push(sum(pts.at(-1), x)));
+        const mn = [0, 1, 2].map(k => Math.min(...pts.map(p => p[k]))); const o = mn.map(x => -x);
+        const tip = (p, s, col, lab) => { const a = P(sum(o, p)), b = P(sum(o, sum(p, s))); H.arrow(ctx, a.x, a.y, b.x, b.y, col, 5, 15); const m = P(sum(o, sum(p, s.map(x => x / 2)))); const nx = -(b.y - a.y), ny = b.x - a.x, nl = Math.hypot(nx, ny) || 1; H.text(ctx, lab, m.x + nx / nl * 18, m.y + ny / nl * 18, { col, w: 700, size: 13, bg: 'rgba(0,0,0,.55)' }); };
+        const cols = ['#5c9de2', '#e9b949', '#ef6a4c'];
+        let p = [0, 0, 0]; v.slice(0, R.n).forEach((x, i) => { tip(p, x, cols[i], (R.n === 1 ? 'b' : 'b' + (i + 1))); p = sum(p, x); });
+        const res = v.slice(R.n).reduce(sum, [0, 0, 0]);
+        const lhs = v.slice(0, R.n).reduce(sum, [0, 0, 0]);
+        if (R.n === 1) { let q = [0, 0, 0]; v.slice(1).forEach((x, i) => { tip(q, x, ['#4cc48a', '#9085e9'][i], 'b' + (i + 2)); q = sum(q, x); }); }
+        else tip([0, 0, 0], res, '#4cc48a', 'b₃');
+        const E = a => a.reduce((s, x) => s + x * x, 0); const El = v.slice(0, R.n).reduce((s, x) => s + E(x), 0), Er = v.slice(R.n).reduce((s, x) => s + E(x), 0);
+        const ok = Math.hypot(...lhs.map((x, k) => x - res[k])) < 1e-9; const fav = El > Er + 1e-9 ? 'günstig ✓' : Math.abs(El - Er) < 1e-9 ? 'neutral (=)' : 'ungünstig ✗';
+        const fstr = x => (x.f === .5 ? '½' : x.f === 1 / 6 ? '⅙' : x.f === 1 / 3 ? '⅓' : '') + mi(x.c);
+        A.readout([['Reaktion', R.v.slice(0, R.n).map(fstr).join(' + ') + ' → ' + R.v.slice(R.n).map(fstr).join(' + ')], ['b-Erhaltung', ok ? 'erfüllt' : 'verletzt!'], ['Σb² vorher', H.fmt(El, 3) + ' a²'], ['Σb² nachher', H.fmt(Er, 3) + ' a²'], ['Frank-Regel', fav, true], ['Hinweis', R.note]]);
+      }
+    },
+    /* -------------------- 7 Shockley-Aufspaltung -------------------- */
+    {
+      id: 'shockley', name: 'Shockley-Partialen',
+      info: `<p>In kfz-Metallen spaltet ½⟨110⟩ in zwei <b>Shockley-Partialversetzungen</b> auf. Ein Atom der oberen {111}-Lage springt nicht über den „Berg“ B→B, sondern durch das „Tal“ B→C→B:</p>
+        <span class="f">½[1̅10] → ⅙[2̅11] + ⅙[1̅21̅]</span>
+        <p>Zwischen den Partialen liegt ein <b>Stapelfehler</b> (…ABCACABC…). Die Abstoßung der Partialen und die Stapelfehlerenergie γ legen die Aufspaltungsweite fest (isotrop, Hull &amp; Bacon):</p>
+        <span class="f">d = G·b_p² / 8πγ · (2−ν)/(1−ν) · (1 − 2ν·cos2β/(2−ν))</span>
+        <p class="tip">Kleines γ (Ag, Messing, Austenit) → breite Aufspaltung → Quergleiten erschwert, planares Gleiten, starke Verfestigung.</p>`,
+      setup(ui, S) {
+        ui.select('mat', 'Werkstoff', Object.keys(MAT).filter(k => MAT[k].gSF).map(k => [k, `${k} (γ ≈ ${MAT[k].gSF} mJ/m²)`]), 'Cu');
+        ui.slider('g', 'Stapelfehlerenergie γ (mJ/m²)', 5, 200, 1, 45, v => v);
+        ui.slider('beta', 'Charakter β (0° Schraube, 90° Stufe)', 0, 90, 1, 90, v => v + '°');
+        ui.toggle('anim', 'Atomsprung animieren', true); S.t = 0;
+      },
+      change(k, S, A) { if (k === 'mat') { S.g = MAT[S.mat].gSF; A.root.querySelectorAll('input[type=range]')[0].value = S.g; A.root.querySelectorAll('input[type=range]')[0].dispatchEvent(new Event('input')); } },
+      tick(dt, S) { if (!S.anim) return false; S.t = (S.t + dt * .35) % 1; return true; },
+      draw(ctx, w, h, S, A) {
+        const m = MAT[S.mat]; const bp = m.a / Math.sqrt(6), b = m.a / Math.SQRT2, nu = m.nu, be = S.beta * Math.PI / 180;
+        const d = m.G * 1e9 * (bp * 1e-9) ** 2 / (8 * Math.PI * S.g * 1e-3) * (2 - nu) / (1 - nu) * (1 - 2 * nu * Math.cos(2 * be) / (2 - nu)) * 1e9;
+        // links: {111}-Lage
+        const L = { x: 20, y: 30, w: w * .46, h: h - 60 }; ctx.save(); ctx.beginPath(); ctx.rect(L.x - 10, L.y - 4, L.w + 20, L.h + 8); ctx.clip(); const s = Math.min(L.w / 7, L.h / 6.5); const ox = L.x + L.w / 2 - s * 1.5, oy = L.y + L.h / 2 + s;
+        const site = (i, j, sh) => [ox + (i + j * .5) * s + sh[0] * s, oy - j * s * Math.sqrt(3) / 2 + sh[1] * s];
+        const A_ = [0, 0], B_ = [.5, Math.sqrt(3) / 6], C_ = [1, Math.sqrt(3) / 3]; // B- und C-Mulden
+        for (let i = -4; i <= 6; i++) for (let j = -3; j <= 4; j++) { const [x, y] = site(i, j, A_); if (x < L.x || x > L.x + L.w || y < L.y || y > L.y + L.h) continue; H.ball(ctx, x, y, s * .4, '#5d74a0', .85); }
+        for (let i = -4; i <= 6; i++) for (let j = -3; j <= 4; j++) { [[B_, 'B', '#e9b949'], [C_, 'C', '#9085e9']].forEach(([sh, l, c]) => { const [x, y] = site(i, j, sh); if (x < L.x || x > L.x + L.w || y < L.y || y > L.y + L.h) return; ctx.fillStyle = H.alpha(c, .95); ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); }); }
+        const p0 = site(0, 0, B_), p2 = site(1, 0, B_), pc = site(0, 0, C_);
+        if (S.anim) { const t = S.t; let q; if (t < .5) { const u = t * 2; q = [H.lerp(p0[0], pc[0], u), H.lerp(p0[1], pc[1], u)]; } else { const u = (t - .5) * 2; q = [H.lerp(pc[0], p2[0], u), H.lerp(pc[1], p2[1], u)]; } H.ball(ctx, q[0], q[1], s * .3, '#f4b860', .9); }
+        H.arrow(ctx, p0[0], p0[1], p2[0], p2[1], '#ef6a4c', 3.5, 12); H.arrow(ctx, p0[0], p0[1], pc[0], pc[1], '#4cc48a', 3.5, 11); H.arrow(ctx, pc[0], pc[1], p2[0], p2[1], '#4cc48a', 3.5, 11);
+        H.text(ctx, '½⟨110⟩', (p0[0] + p2[0]) / 2, p0[1] + 18, { align: 'center', col: '#ef6a4c', size: 12, w: 600 });
+        H.text(ctx, '⅙⟨211⟩', (p0[0] + pc[0]) / 2 - 30, (p0[1] + pc[1]) / 2 - 8, { col: '#4cc48a', size: 12, w: 600 });
+        ctx.restore(); H.text(ctx, '{111}-Lage A  ·  Mulden B (gelb), C (violett)', L.x + 6, L.y - 10, { col: '#b5b5c0', size: 12 });
+        // rechts: aufgespaltene Versetzung
+        const R = { x: w * .52, y: 40, w: w * .45, h: h - 80 }; const pxnm = R.w / 14; const dpx = Math.min(d * pxnm, R.w * .9);
+        const cx = R.x + R.w / 2, cy = R.y + R.h / 2;
+        ctx.fillStyle = 'rgba(233,185,73,.16)'; ctx.fillRect(cx - dpx / 2, R.y + 20, dpx, R.h - 40);
+        ctx.strokeStyle = '#4cc48a'; ctx.lineWidth = 4; [cx - dpx / 2, cx + dpx / 2].forEach(x => { ctx.beginPath(); ctx.moveTo(x, R.y + 20); ctx.lineTo(x, R.y + R.h - 20); ctx.stroke(); });
+        H.text(ctx, 'Stapelfehler', cx, R.y + 34, { align: 'center', col: '#e9b949', size: 12 });
+        H.arrow(ctx, cx - dpx / 2, cy, cx + dpx / 2, cy, '#fff', 1.5, 7); H.arrow(ctx, cx + dpx / 2, cy, cx - dpx / 2, cy, '#fff', 1.5, 7);
+        H.text(ctx, 'd = ' + H.fmt(d, 2) + ' nm', cx, cy - 14, { align: 'center', w: 700, size: 14, bg: 'rgba(0,0,0,.5)' });
+        H.text(ctx, 'Partiale 1', cx - dpx / 2 - 6, R.y + R.h - 6, { align: 'right', col: '#4cc48a', size: 11 }); H.text(ctx, 'Partiale 2', cx + dpx / 2 + 6, R.y + R.h - 6, { align: 'left', col: '#4cc48a', size: 11 });
+        for (let i = 0; i <= 14; i += 2) { const x = R.x + i * pxnm; ctx.fillStyle = '#666'; ctx.fillRect(x, R.y + R.h + 8, 1, 6); H.text(ctx, i + '', x, R.y + R.h + 22, { align: 'center', col: '#777', size: 10, mono: true }); }
+        H.text(ctx, 'nm', R.x + R.w + 6, R.y + R.h + 22, { col: '#777', size: 10 });
+        A.readout([['b', H.fmt(b, 3) + ' nm'], ['b_p = a/√6', H.fmt(bp, 3) + ' nm'], ['Energie b² → 2b_p²', H.fmt(b * b, 4) + ' → ' + H.fmt(2 * bp * bp, 4) + ' nm²'], ['d', H.fmt(d, 2) + ' nm', true], ['d / b', H.fmt(d / b, 1)]]);
+      }
+    },
+  ]
+});
+
+</script>
+</body>
+</html>

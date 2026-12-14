@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohrscher Spannungskreis – Konstruktor</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{
+  --bg:#060914; --tx:#eef2ff; --mut:rgba(226,232,255,.62); --dim:rgba(226,232,255,.38);
+  --gl1:rgba(255,255,255,.13); --gl2:rgba(255,255,255,.035); --edge:rgba(255,255,255,.18);
+  --c0:#2a3cff; --c1:#00b2ff; --c2:#24e08e; --c3:#ffd93b; --c4:#ff3b3b;
+  --jet:linear-gradient(90deg,var(--c0),var(--c1) 25%,var(--c2) 50%,var(--c3) 75%,var(--c4));
+  --amber:#ffb02e; --mint:#43f5c8; --violet:#b9a2ff;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--tx);font-size:15px;line-height:1.5;
+  background:var(--bg);min-height:100vh;overflow-x:hidden;
+}
+/* stress-field backdrop */
+.backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.b1{width:620px;height:620px;left:-160px;top:-140px;background:var(--c0)}
+.b2{width:520px;height:520px;left:28%;top:30%;background:var(--c1);opacity:.32}
+.b3{width:480px;height:480px;right:-120px;top:-100px;background:var(--c4);opacity:.5}
+.b4{width:460px;height:460px;right:12%;bottom:-180px;background:var(--c3);opacity:.28}
+.b5{width:420px;height:420px;left:6%;bottom:-160px;background:var(--c2);opacity:.25}
+.backdrop::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:40px 40px;mask-image:radial-gradient(ellipse at center,#000 30%,transparent 85%)}
+.blob{animation:drift 26s ease-in-out infinite alternate}
+.b2{animation-duration:32s}.b3{animation-duration:22s}.b4{animation-duration:36s}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.12)}}
+@media (prefers-reduced-motion:reduce){.blob{animation:none}}
+
+.sheet{position:relative;z-index:1;max-width:1340px;margin:0 auto;padding:26px 22px 36px}
+
+/* liquid glass */
+.glass{
+  position:relative;border-radius:26px;
+  background:linear-gradient(145deg,var(--gl1),var(--gl2));
+  -webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+  border:1px solid var(--edge);
+  box-shadow:0 24px 60px -12px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.02);
+}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 70% at 12% -10%,rgba(255,255,255,.22),transparent 45%),radial-gradient(80% 50% at 100% 110%,rgba(255,255,255,.07),transparent 60%)}
+.glass>*{position:relative}
+
+header.hero{padding:26px 30px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:2.5px;color:var(--mut);text-transform:uppercase}
+h1{margin:6px 0 0;font-weight:800;font-size:44px;letter-spacing:-1.2px;line-height:1.02}
+h1 .grad{background:var(--jet);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-scale{min-width:260px}
+.scale-bar{height:12px;border-radius:99px;background:var(--jet);box-shadow:0 0 22px rgba(0,178,255,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.scale-lbl{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut);margin-top:6px}
+
+.layout{display:grid;grid-template-columns:350px 1fr;gap:22px;margin-top:22px;align-items:start}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}}
+.stack>*+*{margin-top:22px}
+
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 6px}
+.card-h h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.1px}
+.card-h .no{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim)}
+.card-b{padding:10px 20px 20px}
+
+/* inputs */
+.field{margin-bottom:16px}
+.field label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sym{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:16px}
+.sub{font-size:12px;color:var(--mut)}
+.row{display:flex;gap:12px;align-items:center}
+input[type=number]{
+  width:86px;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--tx);padding:7px 10px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;
+  box-shadow:inset 0 1px 2px rgba(0,0,0,.25);
+}
+input[type=number]:focus{outline:none;border-color:rgba(255,255,255,.5);box-shadow:0 0 0 3px rgba(0,178,255,.25)}
+.unit{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--dim);min-width:26px}
+input[type=range]{flex:1;-webkit-appearance:none;appearance:none;height:24px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--jet);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--jet)}
+input[type=range].neutral::-webkit-slider-runnable-track{background:linear-gradient(90deg,rgba(67,245,200,.25),rgba(67,245,200,.9),rgba(67,245,200,.25))}
+input[type=range].neutral::-moz-range-track{background:linear-gradient(90deg,rgba(67,245,200,.25),rgba(67,245,200,.9),rgba(67,245,200,.25))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,rgba(255,255,255,.75) 45%,rgba(220,230,255,.55));
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 -2px 3px rgba(0,0,0,.12)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:1px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+.hint{font-size:12px;color:var(--dim);margin:0}
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);margin:16px 0}
+button{
+  font-family:Inter,sans-serif;font-size:12.5px;font-weight:500;color:var(--tx);cursor:pointer;
+  padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.2);transition:all .15s;
+}
+button:hover{background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.1));transform:translateY(-1px)}
+button:disabled{opacity:.3;cursor:default;transform:none}
+button.primary{background:linear-gradient(135deg,var(--c1),var(--c0));border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 18px rgba(42,60,255,.45)}
+.presets{display:flex;flex-wrap:wrap;gap:7px}
+
+/* Matrix-Eingabe */
+.ein-kopf{display:flex;justify-content:space-between;align-items:center;margin:-2px 0 14px}
+.mx-wrap{display:flex;align-items:stretch;gap:6px;justify-content:center;margin:4px 0 12px}
+.mx-kl{width:12px;border:2px solid rgba(255,255,255,.55);border-radius:4px}
+.mx-kl.l{border-right:0;border-radius:6px 0 0 6px}.mx-kl.r{border-left:0;border-radius:0 6px 6px 0}
+.mx-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 2px}
+.mx-zelle{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 6px 4px;border-radius:14px;border:1px solid transparent;cursor:text;transition:all .15s}
+.mx-zelle input{width:96px;text-align:center}
+.mx-zelle small{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--mut)}
+.mx-zelle.on{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.06)}
+.mx-zelle.diag small{color:#9fdcff}.mx-zelle.schub small{color:var(--violet)}
+.mx-text{display:flex;gap:8px;margin-bottom:6px}
+.mx-text input{flex:1;min-width:0;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--tx);padding:7px 10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px}
+.mx-text input:focus{outline:none;border-color:rgba(255,255,255,.5)}
+.mx-meld{font-size:12px;margin:2px 0 8px;min-height:1em}
+.mx-meld.warn{color:var(--amber)}.mx-meld.fehler{color:#ff7a7a}.mx-meld.ok{color:var(--mint)}
+.mx-erkl{border-radius:14px;padding:12px 14px;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.55}
+.mx-erkl b{font-weight:600}.mx-erkl .kz{font-family:"JetBrains Mono",monospace;color:#fff}
+.mx-erkl ul{margin:6px 0 0;padding-left:18px}.mx-erkl li{margin:3px 0}
+.mx-inv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-family:"JetBrains Mono",monospace;font-size:12.5px;margin-top:10px;color:var(--mut)}
+.mx-inv b{color:var(--tx);text-align:right;white-space:nowrap}
+
+/* results */
+table.res{width:100%;border-collapse:collapse;font-family:"JetBrains Mono",monospace;font-size:13.5px}
+table.res td{padding:7px 2px;border-bottom:1px solid rgba(255,255,255,.07)}
+table.res td:first-child{color:var(--mut)}
+table.res td.v{text-align:right;font-weight:600}
+table.res tr.gap td{border:0;padding:4px}
+.chip{display:inline-block;width:9px;height:9px;border-radius:50%;margin-left:8px;vertical-align:0;box-shadow:0 0 8px currentColor}
+
+/* graph */
+.seg{display:flex;padding:3px;border-radius:99px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12)}
+.seg button{border:0;box-shadow:none;background:transparent;padding:5px 11px;font-size:12px}
+.seg button.on{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 8px rgba(0,0,0,.3)}
+.graph-wrap{padding:6px 14px 0}
+svg#graph{width:100%;height:auto;display:block;border-radius:18px;background:radial-gradient(ellipse at 50% 45%,rgba(20,30,60,.55),rgba(4,7,16,.75));border:1px solid rgba(255,255,255,.08)}
+.cbar{padding:12px 20px 16px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--mut)}
+.cbar-track{position:relative;height:10px;border-radius:99px;background:var(--jet);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.cbar-mk{position:absolute;top:-5px;width:2px;height:20px;background:#fff;border-radius:2px;box-shadow:0 0 6px #fff}
+.cbar-mk span{position:absolute;top:21px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--tx);font-size:11px}
+.cbar-zero{position:absolute;top:-3px;left:50%;width:1px;height:16px;background:rgba(0,0,0,.55)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 20px 4px;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:3px;vertical-align:3px;margin-right:7px}
+
+.stepbar{display:none;margin:4px 14px 14px;padding:12px 14px;border-radius:18px;align-items:center;gap:14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.stepbar.show{display:flex}
+.stepbar .num{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#0a0f1e;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 18px rgba(0,0,0,.35)}
+.stepbar .txt{flex:1;font-size:13.5px;color:var(--mut)}
+.stepbar .txt b{display:block;color:var(--tx);font-size:15px;font-weight:700}
+.stepbar .btns{display:flex;gap:6px}
+.progress{display:flex;gap:4px;margin-top:7px}
+.progress i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.12)}
+
+/* guide */
+details.guide{margin-top:22px}
+details.guide summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:17px}
+details.guide summary::-webkit-details-marker{display:none}
+.chev{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;border:1px solid rgba(255,255,255,.25);
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05));transition:transform .25s;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+details.guide[open] .chev{transform:rotate(90deg)}
+details.guide summary small{margin-left:auto;font-weight:400;font-size:12.5px;color:var(--mut)}
+.gtools{display:flex;gap:8px;padding:0 22px 6px}
+ol.steps{list-style:none;margin:0;padding:6px 12px 14px}
+ol.steps li{display:grid;grid-template-columns:44px 1fr;gap:0 14px;padding:14px 12px;border-radius:18px;cursor:pointer;transition:background .2s}
+ol.steps li:hover{background:rgba(255,255,255,.05)}
+ol.steps li .n{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--mut);border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.04)}
+ol.steps li h3{margin:5px 0 4px;font-size:15px;font-weight:700}
+ol.steps li p{margin:0 0 6px;color:var(--mut);font-size:14px}
+ol.steps li p b{color:var(--tx)}
+ol.steps li.done .n,ol.steps li.cur .n{color:#0a0f1e;border-color:transparent}
+ol.steps li.cur{background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+ol.steps li.future{opacity:.45}
+.f{display:block;font-family:"JetBrains Mono",monospace;font-size:12.8px;padding:8px 12px;margin:6px 0;border-radius:12px;overflow-x:auto;white-space:nowrap;
+  background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08)}
+.f .r{color:var(--amber);font-weight:600}
+.note{font-size:12.5px;color:var(--mut);padding:7px 11px;margin-top:6px;border-radius:12px;background:rgba(255,176,46,.08);border:1px solid rgba(255,176,46,.2)}
+
+/* elements */
+.elements{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:6px 14px 16px}
+.elements>div{text-align:center;padding:6px 6px 12px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.06)}
+.elements>div>svg{width:100%;max-width:230px;height:auto}
+.elements .cap{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--mut)}
+.elements .cap b{display:block;font-family:Inter,sans-serif;color:var(--tx);font-size:13.5px;margin-bottom:1px}
+@media (max-width:640px){.elements{grid-template-columns:1fr}}
+
+
+/* results rows */
+#res{display:block}
+.rgrp{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--dim);margin:14px 0 4px;display:flex;align-items:center;gap:8px}
+.rgrp:first-child{margin-top:0}
+.rgrp::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.18),transparent)}
+.rgrp mjx-container{letter-spacing:0;text-transform:none;color:var(--mut)}
+.rrow{padding:9px 0 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+.rrow:last-child{border-bottom:0}
+.rtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.rk{color:var(--tx);font-size:15px}
+.rv{font-size:15.5px;font-weight:600;white-space:nowrap}
+.rx{font-size:12px;line-height:1.45;color:var(--mut);margin-top:3px}
+mjx-container{color:inherit}
+mjx-assistive-mml{display:none!important}
+mjx-container[display="true"]{margin:0!important;text-align:left!important}
+.f mjx-container{font-size:105%}
+.sym mjx-container{font-size:118%}
+.mjfb{font-family:"JetBrains Mono",monospace}
+.elements .cap mjx-container{font-size:110%}
+
+/* svg */
+.gl{stroke:rgba(255,255,255,.05)}
+.ax{stroke:rgba(235,240,255,.75);stroke-width:1.4}
+.tick{font-family:"JetBrains Mono",monospace;font-size:10.5px;fill:rgba(226,232,255,.45)}
+.lbl{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:600;fill:#f2f5ff;paint-order:stroke;stroke:rgba(5,8,20,.9);stroke-width:4.5px;stroke-linejoin:round}
+.lbl.big{font-size:17px}
+.proj{stroke:rgba(255,255,255,.35);stroke-width:1;stroke-dasharray:3 4}
+.pq{stroke:rgba(255,255,255,.75);stroke-width:1.4;stroke-dasharray:7 5}
+.taux{stroke:var(--violet);stroke-width:1.2;stroke-dasharray:2 4;opacity:.8}
+.arcA{fill:none;stroke:var(--amber);stroke-width:2.2}
+.arcG{fill:none;stroke:var(--mint);stroke-width:2.2}
+.diaG{stroke:var(--mint);stroke-width:2.2;filter:drop-shadow(0 0 4px rgba(67,245,200,.6))}
+.hl{animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.fade-in{animation:fi .45s ease-out}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.el-sq{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.75);stroke-width:1.6}
+.el-ax{stroke:rgba(255,255,255,.25);stroke-width:1;stroke-dasharray:3 3}
+.el-l{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:600;fill:#f2f5ff;paint-order:stroke;stroke:rgba(5,8,20,.9);stroke-width:3.5px}
+.el-axl{font-family:"JetBrains Mono",monospace;font-size:10.5px;fill:rgba(226,232,255,.45)}
+
+footer{margin-top:22px;padding:12px 22px;display:flex;flex-wrap:wrap;gap:8px 26px;font-size:12px;color:var(--mut);border-radius:18px}
+footer b{color:var(--tx);font-weight:600}
+</style>
+<script>window.MathJax={svg:{fontCache:'none'},startup:{typeset:false},options:{enableAssistiveMml:false}};</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" async id="mjs"></script>
+</head>
+<body>
+<div class="backdrop"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="blob b5"></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah-k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="rgba(235,240,255,.85)"/></marker>
+    <marker id="ah-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#ffb02e"/></marker>
+    <marker id="ah-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#43f5c8"/></marker>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+
+<div class="sheet">
+  <header class="hero glass">
+    <div>
+      <div class="eyebrow">Technische Mechanik · Ebener Spannungszustand</div>
+      <h1>Mohrscher <span class="grad">Spannungskreis</span></h1>
+    </div>
+    <div class="hero-scale">
+      <div class="scale-bar"></div>
+      <div class="scale-lbl"><span>◂ Druck</span><span>0</span><span>Zug ▸</span></div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="stack">
+      <section class="glass">
+        <div class="card-h"><h2>Spannungszustand</h2><span class="no">MPa</span></div>
+        <div class="card-b">
+          <div class="ein-kopf"><span class="sub">Eingabe</span>
+            <div class="seg" id="ein-art"><button data-a="regler" class="on">Regler</button><button data-a="matrix">Matrix</button></div>
+          </div>
+          <div id="ein-matrix" hidden>
+            <div class="mx-wrap" aria-label="Spannungstensor">
+              <span class="mx-kl l"></span>
+              <div class="mx-grid">
+                <label class="mx-zelle diag" data-e="sx"><input type="number" id="m-sx" step="1" aria-label="sigma x"><small>σ<sub>x</sub></small></label>
+                <label class="mx-zelle schub" data-e="txy"><input type="number" id="m-txy" step="1" aria-label="tau xy"><small>τ<sub>xy</sub></small></label>
+                <label class="mx-zelle schub" data-e="tyx"><input type="number" id="m-tyx" step="1" aria-label="tau yx"><small>τ<sub>yx</sub></small></label>
+                <label class="mx-zelle diag" data-e="sy"><input type="number" id="m-sy" step="1" aria-label="sigma y"><small>σ<sub>y</sub></small></label>
+              </div>
+              <span class="mx-kl r"></span>
+            </div>
+            <div class="mx-text"><input type="text" id="m-text" spellcheck="false" placeholder="[σx τxy; τyx σy], z. B. [80 30; 30 -40]" aria-label="Matrix als Text"><button id="m-ok">Übernehmen</button></div>
+            <p class="mx-meld" id="m-meld"></p>
+            <div class="mx-erkl" id="m-erkl"></div>
+          </div>
+          <div id="ein-regler">
+          <div class="field">
+            <label><span class="sym" data-tex="\\sigma_x">σ<sub>x</sub></span><span class="sub">Normalspannung x</span></label>
+            <div class="row"><input type="number" id="n-sx" step="1"><input type="range" id="r-sx" min="-200" max="200" step="1"></div>
+          </div>
+          <div class="field">
+            <label><span class="sym" data-tex="\\sigma_y">σ<sub>y</sub></span><span class="sub">Normalspannung y</span></label>
+            <div class="row"><input type="number" id="n-sy" step="1"><input type="range" id="r-sy" min="-200" max="200" step="1"></div>
+          </div>
+          <div class="field">
+            <label><span class="sym" data-tex="\\tau_{xy}">τ<sub>xy</sub></span><span class="sub">Schubspannung</span></label>
+            <div class="row"><input type="number" id="n-t" step="1"><input type="range" id="r-t" min="-200" max="200" step="1"></div>
+          </div>
+          <p class="hint">Zug positiv. <span data-tex="\\tau_{xy}">τ<sub>xy</sub></span> positiv am positiven Schnittufer in positiver y-Richtung.</p>
+          </div>
+          <div class="sep"></div>
+          <div class="field" style="margin-bottom:4px">
+            <label><span class="sym" data-tex="\\varphi">φ</span><span class="sub">Schnittwinkel ↺ in °</span></label>
+            <div class="row"><input type="number" id="n-phi" step="1"><input type="range" class="neutral" id="r-phi" min="-90" max="90" step="1"></div>
+          </div>
+          <div class="sep"></div>
+          <div class="presets" id="presets"></div>
+        </div>
+      </section>
+
+      <section class="glass">
+        <div class="card-h"><h2>Ergebnisse</h2><span class="no">auto</span></div>
+        <div class="card-b"><div id="res"></div></div>
+      </section>
+    </aside>
+
+    <main>
+      <section class="glass">
+        <div class="card-h">
+          <h2>σ–τ-Diagramm</h2>
+          <div class="row" style="gap:10px"><span class="sub">τ positiv</span>
+            <div class="seg" id="tdir"><button data-d="down">↓ unten</button><button data-d="up">↑ oben</button></div>
+          </div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--jet)"></i>Kreis (Spannungsskala)</span>
+          <span><i style="background:#fff"></i>Bildpunkte P, Q</span>
+          <span><i style="background:var(--amber)"></i>Hauptrichtung 2φ*</span>
+          <span><i style="background:var(--violet)"></i>τ<sub>max</sub></span>
+          <span><i style="background:var(--mint)"></i>Schnitt unter φ</span>
+        </div>
+        <div class="graph-wrap"><svg id="graph" viewBox="0 0 820 520" role="img" aria-label="Mohrscher Spannungskreis"></svg></div>
+        <div class="cbar"><span id="cb-lo"></span><div class="cbar-track" id="cb-track"></div><span id="cb-hi"></span></div>
+        <div class="stepbar" id="stepbar">
+          <div class="num" id="sb-num">1</div>
+          <div class="txt"><div id="sb-txt"></div><div class="progress" id="sb-prog"></div></div>
+          <div class="btns"><button id="sb-prev">‹</button><button id="sb-next" class="primary">Weiter ›</button></div>
+        </div>
+      </section>
+
+      <details class="guide glass" id="guide">
+        <summary><span class="chev">›</span>Konstruktionsanleitung<small>Schritt für Schritt – das Diagramm baut sich mit auf</small></summary>
+        <div class="gtools"><button id="g-first">⟲ Von vorn</button><button id="g-all">Alle Schritte zeigen</button></div>
+        <ol class="steps" id="steps"></ol>
+      </details>
+
+      <section class="glass" style="margin-top:22px">
+        <div class="card-h"><h2>Spannungselemente</h2><span class="no">Pfeilfarbe = Spannungsskala</span></div>
+        <div class="elements" id="elements"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="glass">
+    <span>Vorzeichen: <b>Zug +</b></span>
+    <span>Darstellung: <b id="tb-dir">τ-Achse</b></span>
+    <span>Farbskala: <b>blau = Druck · grün ≈ 0 · rot = Zug</b></span>
+  </footer>
+</div>
+
+<script>
+const st={sx:80,sy:-40,t:30,phi:20,down:true,step:9,guideOpen:false};
+const N=9, DEG=Math.PI/180;
+const fmt=(v,d=2)=>{if(Math.abs(v)<5e-10)v=0;return v.toLocaleString('de-DE',{maximumFractionDigits:d});};
+const fs=v=>(v<0?'−':'')+fmt(Math.abs(v));
+const fp=v=>(v<0?'(−'+fmt(Math.abs(v))+')':fmt(v));
+
+/* jet-like stress colormap: blue (compression) → red (tension) */
+const STOPS=[[42,60,255],[0,178,255],[36,224,142],[255,217,59],[255,59,59]];
+function cmap(t){t=Math.max(0,Math.min(1,t));const x=t*(STOPS.length-1),i=Math.min(Math.floor(x),STOPS.length-2),f=x-i;
+  const a=STOPS[i],b=STOPS[i+1];return `rgb(${a.map((v,k)=>Math.round(v+(b[k]-v)*f)).join(',')})`;}
+let SCALE=1; const tOf=v=>0.5+v/(2*SCALE); const col=v=>cmap(tOf(v));
+const stepCol=n=>cmap((n-1)/(N-1));
+
+function compute(){
+  const {sx,sy,t,phi}=st;
+  const a=(sx-sy)/2, sm=(sx+sy)/2, R=Math.hypot(a,t);
+  const ps=R<1e-9?0:0.5*Math.atan2(2*t,2*a)/DEG;
+  const p=phi*DEG, c2=Math.cos(2*p), s2=Math.sin(2*p);
+  const c={a,sm,R,s1:sm+R,s2:sm-R,ps,sxi:sm+a*c2+t*s2,seta:sm-a*c2-t*s2,txi:-a*s2+t*c2};
+  SCALE=Math.max(Math.abs(c.s1),Math.abs(c.s2),1);
+  return c;
+}
+
+/* ---------- LaTeX via MathJax ---------- */
+const T=String.raw;
+let MJ=false; const mjCache=new Map();
+function m(tex,display=false){
+  if(!MJ) return `<span class="mjfb">${tex.replace(/\\[a-zA-Z]+|[{}_^]/g,s=>({'\\sigma':'σ','\\tau':'τ','\\varphi':'φ','\\xi':'ξ','\\eta':'η'})[s]||'')}</span>`;
+  const k=(display?'D':'I')+tex; if(mjCache.has(k)) return mjCache.get(k);
+  let h; try{h=MathJax.tex2svg(tex,{display}).outerHTML;}catch(e){h=tex;}
+  if(mjCache.size>3000) mjCache.clear(); mjCache.set(k,h); return h;
+}
+const n=(v,d=2)=>{if(Math.abs(v)<5e-10)v=0;return (v<0?'-':'')+Math.abs(v).toLocaleString('de-DE',{maximumFractionDigits:d}).replace(/\./g,'\\,').replace(/,/g,'{,}');};
+const np=v=>v<0?`(${n(v)})`:n(v);
+const hv=v=>`\\color{#ffb02e}{${n(v)}}`;
+const MPa=T`\,\mathrm{MPa}`;
+const F=tex=>`<span class="f">${m(tex,true)}</span>`;
+
+function stepData(c){
+  const dirTxt=st.down?'nach unten':'nach oben';
+  const sense=c.ps>=0?'gegen den Uhrzeigersinn':'im Uhrzeigersinn';
+  const csense=st.down?sense:(c.ps>=0?'im Uhrzeigersinn':'gegen den Uhrzeigersinn');
+  return [
+    {h:'Achsen anlegen', short:`${m(T`\sigma`)}-Achse waagerecht, ${m(T`\tau`)}-Achse senkrecht (${dirTxt} positiv).`,
+     b:`<p>Zeichne waagerecht die <b>${m(T`\sigma`)}-Achse</b> (Zug positiv nach rechts) und senkrecht die <b>${m(T`\tau`)}-Achse</b>, hier positiv <b>${dirTxt}</b>. Wähle den Maßstab so, dass Werte von etwa ${m(n(Math.min(c.s2,0))+MPa)} bis ${m(n(Math.max(c.s1,0))+MPa)} passen. Beide Achsen brauchen <b>denselben Maßstab</b> – sonst wird der Kreis eine Ellipse.</p>
+        <div class="note">Bei „${m(T`\tau`)} nach unten“ (z. B. Gross/Hauger/Schröder/Wall) dreht der Kreis im gleichen Sinn wie das Element. Prüfe, welche Konvention eure Vorlesung nutzt.</div>`},
+    {h:'Bildpunkt P der x-Fläche', short:`${m(T`P=(\sigma_x\mid\tau_{xy})=(${n(st.sx)}\mid ${n(st.t)})`)} eintragen.`,
+     b:`<p>Die Schnittfläche mit Normale in x-Richtung trägt ${m(T`\sigma_x`)} und ${m(T`\tau_{xy}`)}. Trage den Bildpunkt ein:</p>
+        ${F(T`P=(\sigma_x\mid\tau_{xy})=(${hv(st.sx)}\mid ${hv(st.t)})${MPa}`)}`},
+    {h:'Bildpunkt Q der y-Fläche', short:`${m(T`Q=(\sigma_y\mid -\tau_{xy})=(${n(st.sy)}\mid ${n(-st.t)})`)} eintragen.`,
+     b:`<p>Für die y-Fläche wird die Schubspannung mit <b>umgekehrtem Vorzeichen</b> eingetragen (zugeordnete Schubspannungen) – so liegen P und Q auf demselben Durchmesser:</p>
+        ${F(T`Q=(\sigma_y\mid -\tau_{xy})=(${hv(st.sy)}\mid ${hv(-st.t)})${MPa}`)}`},
+    {h:'Mittelpunkt M bestimmen', short:`P und Q verbinden → Schnitt mit der ${m(T`\sigma`)}-Achse: ${m(T`\sigma_M=${n(c.sm)}${MPa}`)}.`,
+     b:`<p>Verbinde P und Q. Die Strecke PQ ist ein <b>Kreisdurchmesser</b>; ihr Schnittpunkt mit der ${m(T`\sigma`)}-Achse ist der Mittelpunkt M:</p>
+        ${F(T`\sigma_M=\frac{\sigma_x+\sigma_y}{2}=\frac{${n(st.sx)}+${np(st.sy)}}{2}=${hv(c.sm)}${MPa}`)}`},
+    {h:'Kreis zeichnen', short:`Kreis um M durch P und Q mit ${m(T`R=${n(c.R)}${MPa}`)}.`,
+     b:`<p>Zeichne mit dem Zirkel einen Kreis um M durch P (und Q). Der Radius folgt aus dem Satz des Pythagoras:</p>
+        ${F(T`R=\sqrt{\left(\frac{\sigma_x-\sigma_y}{2}\right)^2+\tau_{xy}^2}=\sqrt{${np(c.a)}^2+${np(st.t)}^2}=${hv(c.R)}${MPa}`)}`},
+    {h:'Hauptspannungen ablesen', short:`Schnittpunkte mit der ${m(T`\sigma`)}-Achse: ${m(T`\sigma_1=${n(c.s1)},\ \sigma_2=${n(c.s2)}${MPa}`)}.`,
+     b:`<p>Wo der Kreis die ${m(T`\sigma`)}-Achse schneidet, ist ${m(T`\tau=0`)} – das sind die <b>Hauptspannungen</b>:</p>
+        ${F(T`\sigma_{1,2}=\sigma_M\pm R\quad\Rightarrow\quad\sigma_1=${hv(c.s1)}${MPa},\qquad\sigma_2=${hv(c.s2)}${MPa}`)}
+        <div class="note">Kontrolle (Invariante): ${m(T`\sigma_1+\sigma_2=\sigma_x+\sigma_y=${n(st.sx+st.sy)}${MPa}`)}</div>`},
+    {h:'Maximale Schubspannung', short:`Höchster bzw. tiefster Kreispunkt: ${m(T`\tau_{\max}=R=${n(c.R)}${MPa}`)}.`,
+     b:`<p>Die Punkte senkrecht über und unter M liefern die betragsmäßig größte Schubspannung. Die zugehörigen Schnitte sind um <b>45°</b> gegen die Hauptrichtungen gedreht; dort wirkt zusätzlich die Normalspannung ${m(T`\sigma_M`)}.</p>
+        ${F(T`\tau_{\max}=R=\frac{\sigma_1-\sigma_2}{2}=${hv(c.R)}${MPa}\qquad\text{bei}\ \sigma=\sigma_M=${n(c.sm)}${MPa}`)}`},
+    {h:'Hauptrichtung bestimmen', short:`Winkel MP → ${m(T`\sigma_1`)}: ${m(T`2\varphi^*=${n(2*c.ps)}^\circ\Rightarrow\varphi^*=${n(c.ps)}^\circ`)}.`,
+     b:`<p>Der Winkel zwischen dem Radius MP und der Richtung zu ${m(T`\sigma_1`)} ist der <b>doppelte</b> Hauptachsenwinkel:</p>
+        ${F(T`\tan 2\varphi^*=\frac{2\,\tau_{xy}}{\sigma_x-\sigma_y}=\frac{2\cdot${np(st.t)}}{${np(st.sx-st.sy)}}\;\Rightarrow\;2\varphi^*=${n(2*c.ps)}^\circ\;\Rightarrow\;\varphi^*=${hv(c.ps)}^\circ`)}
+        <p>Die ${m(T`\sigma_1`)}-Richtung ist gegenüber der x-Achse um ${m(n(Math.abs(c.ps))+'^\\circ')} <b>${sense}</b> gedreht, ${m(T`\sigma_2`)} steht senkrecht dazu (${m(n(c.ps+90)+'^\\circ')}). Im Kreis dreht man dafür von P aus um ${m(T`2\varphi^*`)} <b>${csense}</b>.</p>
+        <div class="note">Achtung: Der Tangens liefert zwei Lösungen im Abstand von 90°. Im Kreis siehst du sofort, welche zu ${m(T`\sigma_1`)} gehört.</div>`},
+    {h:'Beliebige Schnittrichtung φ', short:`Durchmesser PQ um ${m(T`2\varphi=${n(2*st.phi)}^\circ`)} drehen → ${m(T`P_\varphi=(${n(c.sxi)}\mid ${n(c.txi)})`)}.`,
+     b:`<p>Für einen um ${m(T`\varphi=${n(st.phi)}^\circ`)} gedrehten Schnitt dreht man den Durchmesser PQ um <b>${m(T`2\varphi`)}</b>. Die Endpunkte ${m(T`P_\varphi`)} und ${m(T`Q_\varphi`)} liefern die Spannungen im gedrehten ${m(T`\xi,\eta`)}-System:</p>
+        ${F(T`\sigma_\xi=\sigma_M+\frac{\sigma_x-\sigma_y}{2}\cos 2\varphi+\tau_{xy}\sin 2\varphi=${hv(c.sxi)}${MPa}`)}
+        ${F(T`\sigma_\eta=\sigma_M-\frac{\sigma_x-\sigma_y}{2}\cos 2\varphi-\tau_{xy}\sin 2\varphi=${hv(c.seta)}${MPa}`)}
+        ${F(T`\tau_{\xi\eta}=-\frac{\sigma_x-\sigma_y}{2}\sin 2\varphi+\tau_{xy}\cos 2\varphi=${hv(c.txi)}${MPa}`)}
+        <div class="note">Den Winkel ${m(T`\varphi`)} stellst du links unter „Schnittwinkel“ ein.</div>`}
+  ];
+}
+
+/* ---------- results with explanations ---------- */
+function drawResults(c){
+  const iso=c.R<1e-9;
+  const row=(lhs,val,colr,expl)=>`<div class="rrow"><div class="rtop"><span class="rk">${m(lhs)}</span><span class="rv"${colr?` style="color:${colr}"`:''}>${m(val)}${colr?`<span class="chip" style="background:${colr};color:${colr}"></span>`:''}</span></div><div class="rx">${expl}</div></div>`;
+  const grp=t=>`<div class="rgrp">${t}</div>`;
+  document.getElementById('res').innerHTML=
+    grp('Kreisgeometrie')+
+    row(T`\sigma_M=\tfrac{\sigma_x+\sigma_y}{2}`,n(c.sm)+MPa,col(c.sm),`Mittelpunkt des Kreises auf der ${m(T`\sigma`)}-Achse – die mittlere Normalspannung. Sie ist in jeder Schnittrichtung gleich (Invariante).`)+
+    row(T`R`,n(c.R)+MPa,null,`Radius des Kreises. Er bestimmt, wie stark sich die Spannungen beim Drehen des Schnitts ändern.`)+
+    grp('Hauptspannungszustand')+
+    row(T`\sigma_1=\sigma_M+R`,n(c.s1)+MPa,col(c.s1),`Größte Normalspannung (rechter Kreispunkt auf der Achse). In diesem Schnitt ist ${m(T`\tau=0`)}.`)+
+    row(T`\sigma_2=\sigma_M-R`,n(c.s2)+MPa,col(c.s2),`Kleinste Normalspannung (linker Kreispunkt). Wirkt senkrecht zu ${m(T`\sigma_1`)}, ebenfalls ohne Schub.`)+
+    row(T`\tau_{\max}=R`,n(c.R)+MPa,'#b9a2ff',`Größte Schubspannung (oberster/unterster Kreispunkt). Tritt in Schnitten auf, die um 45° zu den Hauptrichtungen gedreht sind.`)+
+    row(T`\varphi^*`,iso?T`\text{beliebig}`:n(c.ps)+T`^\circ`,'#ffb02e',iso?'Alle Richtungen sind Hauptrichtungen (Kreis ist ein Punkt).':`Hauptrichtung: Winkel von der x-Achse zur ${m(T`\sigma_1`)}-Richtung, positiv gegen den Uhrzeigersinn.`)+
+    row(T`\varphi^*+90^\circ`,iso?T`\text{beliebig}`:n(c.ps+90)+T`^\circ`,null,`Richtung von ${m(T`\sigma_2`)} – steht immer senkrecht auf der ${m(T`\sigma_1`)}-Richtung.`)+
+    grp(`Gedrehter Schnitt ${m(T`\varphi=${n(st.phi)}^\circ`)}`)+
+    row(T`\sigma_\xi`,n(c.sxi)+MPa,col(c.sxi),`Normalspannung in der Schnittfläche, deren Normale ${m(T`\xi`)} um ${m(T`\varphi`)} gegen x gedreht ist (Punkt ${m(T`P_\varphi`)}).`)+
+    row(T`\sigma_\eta`,n(c.seta)+MPa,col(c.seta),`Normalspannung in der dazu senkrechten Fläche (Normale ${m(T`\eta`)}, Punkt ${m(T`Q_\varphi`)}).`)+
+    row(T`\tau_{\xi\eta}`,n(c.txi)+MPa,'#43f5c8',`Schubspannung im gedrehten Element. Kontrolle: ${m(T`\sigma_\xi+\sigma_\eta=\sigma_x+\sigma_y`)}.`);
+}
+
+/* ---------- helpers ---------- */
+function nice(x){const p=Math.pow(10,Math.floor(Math.log10(x)));const f=x/p;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*p;}
+const sub=(b,s)=>`${b}<tspan dy="4" font-size="0.72em">${s}</tspan><tspan dy="-4"></tspan>`;
+function txt(x,y,html,anchor='start',cls='lbl'){return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" class="${cls}">${html}</text>`;}
+function arcPath(cx,cy,r,a0,a1){
+  let d=a1-a0; while(d>Math.PI)d-=2*Math.PI; while(d<-Math.PI)d+=2*Math.PI;
+  const x0=cx+r*Math.cos(a0),y0=cy+r*Math.sin(a0),x1=cx+r*Math.cos(a0+d),y1=cy+r*Math.sin(a0+d);
+  return {d:`M${x0.toFixed(1)},${y0.toFixed(1)} A${r},${r} 0 0 ${d>0?1:0} ${x1.toFixed(1)},${y1.toFixed(1)}`,mid:a0+d/2,span:Math.abs(d)};
+}
+function arrow(p,q,color,w=2.4,head=9){
+  const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L;
+  const bx=q[0]-ux*head,by=q[1]-uy*head,nx=-uy*head*0.48,ny=ux*head*0.48;
+  return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`+
+    `<polygon points="${q[0].toFixed(1)},${q[1].toFixed(1)} ${(bx+nx).toFixed(1)},${(by+ny).toFixed(1)} ${(bx-nx).toFixed(1)},${(by-ny).toFixed(1)}" fill="${color}"/>`;
+}
+const dot=(x,y,fill,r=6,ring='#fff')=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${ring}" stroke-width="2" style="filter:drop-shadow(0 0 6px ${fill})"/>`;
+
+/* ---------- main graph ---------- */
+function drawGraph(c){
+  const W=820,H=520,m=40,dir=st.down?1:-1;
+  let lo=Math.min(c.s2,0),hi=Math.max(c.s1,0);
+  let base=Math.max(hi-lo,2*c.R); if(base<1e-9){base=2;lo=-1;hi=1;}
+  const pad=0.17*base;
+  const s=Math.min((W-2*m)/(hi-lo+2*pad),(H-2*m)/(2*c.R+2*pad));
+  const sc=(lo+hi)/2, X=v=>W/2+s*(v-sc), Y=v=>H/2+dir*s*v;
+  const vis=n=>!st.guideOpen||st.step>=n;
+  const hl=n=>(st.guideOpen&&st.step===n)?' hl':'';
+  let g='';
+  // gradient along σ for circle
+  let stops='';for(let i=0;i<=12;i++){const v=c.s2+(c.s1-c.s2)*i/12;stops+=`<stop offset="${(i/12*100).toFixed(1)}%" stop-color="${col(v)}"/>`;}
+  g+=`<defs><linearGradient id="cg" gradientUnits="userSpaceOnUse" x1="${X(c.s2)}" y1="0" x2="${X(c.s1)}" y2="0">${stops}</linearGradient>
+      <linearGradient id="cgf" gradientUnits="userSpaceOnUse" x1="${X(c.s2)}" y1="0" x2="${X(c.s1)}" y2="0">${stops.replace(/stop-color/g,'stop-opacity="0.13" stop-color')}</linearGradient></defs>`;
+
+  const sMin=sc-(W/2)/s,sMax=sc+(W/2)/s,tMax=(H/2)/s;
+  const stp=nice(78/s);
+  for(let i=Math.ceil(sMin/stp);i*stp<=sMax;i++){const v=i*stp;g+=`<line x1="${X(v)}" y1="0" x2="${X(v)}" y2="${H}" class="gl"/>`;}
+  for(let i=Math.ceil(-tMax/stp);i*stp<=tMax;i++){const v=i*stp;g+=`<line x1="0" y1="${Y(v)}" x2="${W}" y2="${Y(v)}" class="gl"/>`;}
+
+  if(vis(1)){
+    const y0=Y(0),x0=X(0);
+    g+=`<g class="${hl(1)}">`;
+    g+=`<line x1="12" y1="${y0}" x2="${W-12}" y2="${y0}" class="ax" marker-end="url(#ah-k)"/>`;
+    if(st.down) g+=`<line x1="${x0}" y1="12" x2="${x0}" y2="${H-12}" class="ax" marker-end="url(#ah-k)"/>`;
+    else g+=`<line x1="${x0}" y1="${H-12}" x2="${x0}" y2="12" class="ax" marker-end="url(#ah-k)"/>`;
+    g+=txt(W-16,y0-11,'σ','end','lbl big');
+    g+=txt(x0+11,st.down?H-16:26,'τ','start','lbl big');
+    for(let i=Math.ceil(sMin/stp);i*stp<=sMax;i++){const v=i*stp;if(Math.abs(v)<1e-9||X(v)>W-34||X(v)<16)continue;
+      g+=`<line x1="${X(v)}" y1="${y0-3}" x2="${X(v)}" y2="${y0+3}" class="ax"/>`+txt(X(v),y0+17,fs(v),'middle','tick');}
+    for(let i=Math.ceil(-tMax/stp);i*stp<=tMax;i++){const v=i*stp;if(Math.abs(v)<1e-9||Y(v)<28||Y(v)>H-28)continue;
+      g+=`<line x1="${x0-3}" y1="${Y(v)}" x2="${x0+3}" y2="${Y(v)}" class="ax"/>`+txt(x0-8,Y(v)+4,fs(v),'end','tick');}
+    g+=txt(x0-6,y0+16,'0','end','tick')+txt(W-16,y0+31,'MPa','end','tick')+`</g>`;
+  }
+  const P=[X(st.sx),Y(st.t)],Q=[X(st.sy),Y(-st.t)],M=[X(c.sm),Y(0)];
+  const r=s*c.R;
+
+  if(vis(5)&&c.R>1e-9){
+    g+=`<g class="fade-in${hl(5)}"><circle cx="${M[0]}" cy="${M[1]}" r="${r}" fill="url(#cgf)"/>`;
+    g+=`<circle cx="${M[0]}" cy="${M[1]}" r="${r}" fill="none" stroke="url(#cg)" stroke-width="4" filter="url(#glow)"/>`;
+    const dx=P[0]-M[0],dy=P[1]-M[1],L=Math.hypot(dx,dy)||1;
+    let nx=-dy/L,ny=dx/L; if(ny*Math.sign(dy||1)<0){nx=-nx;ny=-ny;}
+    g+=`<line x1="${M[0]}" y1="${M[1]}" x2="${P[0]}" y2="${P[1]}" stroke="rgba(255,255,255,.85)" stroke-width="1.8"/>`;
+    g+=txt(M[0]+0.68*dx+nx*14,M[1]+0.68*dy+ny*14+5,'R','middle','lbl')+'</g>';
+  }
+  if(vis(4)){
+    g+=`<g class="fade-in${hl(4)}"><line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" class="pq"/>`;
+    g+=dot(M[0],M[1],'#ffffff',4.5,'rgba(5,8,20,.9)')+txt(M[0],M[1]-12,'M','middle','lbl')+'</g>';
+  }
+  if(vis(7)&&c.R>1e-9){
+    const T1=[M[0],Y(c.R)],T2=[M[0],Y(-c.R)];
+    g+=`<g class="fade-in${hl(7)}"><line x1="${T1[0]}" y1="${T1[1]}" x2="${T2[0]}" y2="${T2[1]}" class="taux"/>`;
+    g+=dot(T1[0],T1[1],'#b9a2ff',5)+dot(T2[0],T2[1],'#b9a2ff',5);
+    const top=Math.min(T1[1],T2[1]),bot=Math.max(T1[1],T2[1]);
+    g+=txt(M[0]+10,top-9,sub('τ','max')+' = '+fmt(c.R),'start','lbl');
+    g+=txt(M[0]+10,bot+20,'−'+sub('τ','max'),'start','lbl')+'</g>';
+  }
+  if(vis(8)&&c.R>1e-9){
+    const S1=[X(c.s1),Y(0)],aP=Math.atan2(P[1]-M[1],P[0]-M[0]);
+    const rr=Math.max(22,Math.min(52,0.45*r)),ar=arcPath(M[0],M[1],rr,aP,0);
+    g+=`<g class="fade-in${hl(8)}"><line x1="${M[0]}" y1="${M[1]}" x2="${S1[0]}" y2="${S1[1]}" stroke="#ffb02e" stroke-width="2.6"/>`;
+    if(ar.span>0.04){g+=`<path d="${ar.d}" class="arcA" marker-end="url(#ah-a)"/>`;
+      g+=txt(M[0]+(rr+20)*Math.cos(ar.mid),M[1]+(rr+20)*Math.sin(ar.mid)+4,'2φ*','middle','lbl');}
+    g+='</g>';
+  }
+  if(vis(9)&&c.R>1e-9){
+    const Pp=[X(c.sxi),Y(c.txi)],Qp=[X(c.seta),Y(-c.txi)];
+    const aP=Math.atan2(P[1]-M[1],P[0]-M[0]),aPp=Math.atan2(Pp[1]-M[1],Pp[0]-M[0]);
+    g+=`<g class="fade-in${hl(9)}"><line x1="${Pp[0]}" y1="${Pp[1]}" x2="${Qp[0]}" y2="${Qp[1]}" class="diaG"/>`;
+    const rr=Math.max(30,Math.min(0.78*r,r-14)),ar=arcPath(M[0],M[1],rr,aP,aPp);
+    if(ar.span>0.04&&Math.abs(st.phi)<89.5){g+=`<path d="${ar.d}" class="arcG" marker-end="url(#ah-g)"/>`;
+      g+=txt(M[0]+(rr-16)*Math.cos(ar.mid),M[1]+(rr-16)*Math.sin(ar.mid)+4,'2φ','middle','lbl');}
+    g+=dot(Pp[0],Pp[1],'#43f5c8',5.5)+dot(Qp[0],Qp[1],'#43f5c8',5.5);
+    const off=pt=>{const dx=pt[0]-M[0],dy=pt[1]-M[1],L=Math.hypot(dx,dy)||1;return [pt[0]+dx/L*21,pt[1]+dy/L*21+4];};
+    let o=off(Pp);g+=txt(o[0],o[1],sub('P','φ'),'middle','lbl');
+    o=off(Qp);g+=txt(o[0],o[1],sub('Q','φ'),'middle','lbl')+'</g>';
+  }
+  if(vis(6)){
+    const S1=[X(c.s1),Y(0)],S2=[X(c.s2),Y(0)];
+    g+=`<g class="fade-in${hl(6)}">`+dot(S1[0],S1[1],col(c.s1),7)+dot(S2[0],S2[1],col(c.s2),7);
+    const lyo=st.down?-13:23;
+    if(c.R>1e-9){g+=txt(S1[0]+7,S1[1]+lyo,sub('σ','1')+' = '+fs(c.s1),'start','lbl');
+      g+=txt(S2[0]-7,S2[1]+lyo,sub('σ','2')+' = '+fs(c.s2),'end','lbl');}
+    else g+=txt(S1[0]+9,S1[1]-13,sub('σ','1')+' = '+sub('σ','2')+' = '+fs(c.s1),'start','lbl');
+    g+='</g>';
+  }
+  const ptLabel=(pt,html)=>{const right=pt[0]>=M[0];return txt(pt[0]+(right?11:-11),pt[1]+(pt[1]>Y(0)?19:-11),html,right?'start':'end','lbl');};
+  if(vis(2)){
+    g+=`<g class="fade-in${hl(2)}"><line x1="${P[0]}" y1="${P[1]}" x2="${P[0]}" y2="${Y(0)}" class="proj"/><line x1="${P[0]}" y1="${P[1]}" x2="${X(0)}" y2="${P[1]}" class="proj"/>`;
+    g+=dot(P[0],P[1],col(st.sx),6.5)+ptLabel(P,`P (${sub('σ','x')} | ${sub('τ','xy')})`)+'</g>';
+  }
+  if(vis(3)){
+    g+=`<g class="fade-in${hl(3)}"><line x1="${Q[0]}" y1="${Q[1]}" x2="${Q[0]}" y2="${Y(0)}" class="proj"/><line x1="${Q[0]}" y1="${Q[1]}" x2="${X(0)}" y2="${Q[1]}" class="proj"/>`;
+    const QQ=[Q[0]-(Math.abs(Q[0]-M[0])<1e-6?1:0),Q[1]];
+    g+=dot(Q[0],Q[1],col(st.sy),6.5)+ptLabel(QQ,`Q (${sub('σ','y')} | −${sub('τ','xy')})`)+'</g>';
+  }
+  document.getElementById('graph').innerHTML=g;
+
+  // colorbar
+  document.getElementById('cb-lo').textContent='−'+fmt(SCALE,0);
+  document.getElementById('cb-hi').textContent='+'+fmt(SCALE,0);
+  const mk=(v,l)=>`<div class="cbar-mk" style="left:calc(${(tOf(v)*100).toFixed(2)}% - 1px)"><span>${l}</span></div>`;
+  document.getElementById('cb-track').innerHTML='<div class="cbar-zero"></div>'+mk(c.s2,'σ₂')+(c.R>1e-9?mk(c.s1,'σ₁'):'');
+}
+
+/* ---------- stress element ---------- */
+function elemSVG(angDeg,sA,sB,t,lA,lB,lT,axA,axB){
+  const cx=115,cy=115,h=34,a=angDeg*DEG,co=Math.cos(a),si=Math.sin(a);
+  const P=(x,y)=>[cx+(x*co-y*si),cy-(x*si+y*co)];
+  const mx=Math.max(Math.abs(sA),Math.abs(sB),Math.abs(t),1e-9),eps=1e-6*Math.max(mx,1);
+  let o='';
+  let A=P(-90,0),B=P(92,0);o+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="el-ax"/>`;
+  let l=P(102,0);o+=`<text x="${l[0]}" y="${l[1]+4}" text-anchor="middle" class="el-axl">${axA}</text>`;
+  A=P(0,-90);B=P(0,92);o+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" class="el-ax"/>`;
+  l=P(0,102);o+=`<text x="${l[0]}" y="${l[1]+4}" text-anchor="middle" class="el-axl">${axB}</text>`;
+  // element filled with mean-stress colour
+  const fillC=col((sA+sB)/2);
+  const c=[[h,h],[-h,h],[-h,-h],[h,-h]].map(p=>P(...p));
+  o+=`<polygon points="${c.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${fillC}" fill-opacity=".22" stroke="rgba(255,255,255,.8)" stroke-width="1.6" stroke-linejoin="round"/>`;
+  const ar=(x1,y1,x2,y2,colr)=>arrow(P(x1,y1),P(x2,y2),colr);
+  const normal=(nx,ny,v)=>{if(Math.abs(v)<=eps)return '';const len=14+26*Math.abs(v)/mx,d0=h+4,d1=d0+len,cc=col(v);
+    return v>0?ar(nx*d0,ny*d0,nx*d1,ny*d1,cc):ar(nx*d1,ny*d1,nx*d0,ny*d0,cc);};
+  o+=normal(1,0,sA)+normal(-1,0,sA)+normal(0,1,sB)+normal(0,-1,sB);
+  if(Math.abs(t)>eps){
+    const sl=h*0.72,g=h+7,sg=Math.sign(t),vc='#b9a2ff';
+    o+=ar(g,-sl*sg,g,sl*sg,vc)+ar(-g,sl*sg,-g,-sl*sg,vc)+ar(-sl*sg,g,sl*sg,g,vc)+ar(sl*sg,-g,-sl*sg,-g,vc);
+    const lp=P(h+18,h+10);o+=`<text x="${lp[0]}" y="${lp[1]}" text-anchor="middle" class="el-l">${lT}</text>`;
+  }
+  if(Math.abs(sA)>eps){const lp=P(h+50,-12);o+=`<text x="${lp[0]}" y="${lp[1]+4}" text-anchor="middle" class="el-l">${lA}</text>`;}
+  if(Math.abs(sB)>eps){const lp=P(-16,h+48);o+=`<text x="${lp[0]}" y="${lp[1]+4}" text-anchor="middle" class="el-l">${lB}</text>`;}
+  return `<svg viewBox="0 0 230 230">${o}</svg>`;
+}
+function drawElements(c){
+  document.getElementById('elements').innerHTML=
+   `<div>${elemSVG(0,st.sx,st.sy,st.t,sub('σ','x'),sub('σ','y'),sub('τ','xy'),'x','y')}<div class="cap"><b>Ausgangszustand</b>${m(T`x,y\quad\varphi=0^\circ`)}</div></div>
+    <div>${elemSVG(st.phi,c.sxi,c.seta,c.txi,sub('σ','ξ'),sub('σ','η'),sub('τ','ξη'),'ξ','η')}<div class="cap"><b>Gedrehter Schnitt</b>${m(T`\xi,\eta\quad\varphi=${n(st.phi)}^\circ`)}</div></div>
+    <div>${elemSVG(c.ps,c.s1,c.s2,0,sub('σ','1'),sub('σ','2'),'','1','2')}<div class="cap"><b>Hauptachsen</b>${m(T`\varphi^*=${n(c.ps)}^\circ\quad\tau=0`)}</div></div>`;
+}
+
+/* ---------- guide ---------- */
+function drawGuide(c){
+  const d=stepData(c);
+  document.getElementById('steps').innerHTML=d.map((s,i)=>{
+    const n=i+1,cls=!st.guideOpen?'':n<st.step?'done':n===st.step?'cur':'future';
+    const bg=(cls==='done'||cls==='cur')?` style="background:${stepCol(n)};box-shadow:0 0 14px ${stepCol(n)}"`:'';
+    return `<li data-n="${n}" class="${cls}"><div class="n"${bg}>${n}</div><div><h3>${s.h}</h3>${s.b}</div></li>`;}).join('');
+  const sb=document.getElementById('stepbar');sb.classList.toggle('show',st.guideOpen);
+  if(st.guideOpen){
+    const num=document.getElementById('sb-num');num.textContent=st.step;num.style.background=stepCol(st.step);num.style.boxShadow=`0 0 20px ${stepCol(st.step)}`;
+    document.getElementById('sb-txt').innerHTML=`<b>${d[st.step-1].h}</b>${d[st.step-1].short}`;
+    document.getElementById('sb-prog').innerHTML=Array.from({length:N},(_,i)=>`<i${i<st.step?` style="background:${stepCol(i+1)}"`:''}></i>`).join('');
+    document.getElementById('sb-prev').disabled=st.step<=1;
+    const nx=document.getElementById('sb-next');nx.disabled=st.step>=N;nx.textContent=st.step>=N?'Fertig ✓':'Weiter ›';
+  }
+}
+
+function render(){
+  const c=compute();
+  drawGraph(c);drawResults(c);drawElements(c);drawGuide(c);
+  document.querySelectorAll('#tdir button').forEach(b=>b.classList.toggle('on',(b.dataset.d==='down')===st.down));
+  document.getElementById('tb-dir').textContent='τ-Achse positiv '+(st.down?'nach unten':'nach oben');
+}
+
+/* ---------- wiring ---------- */
+const binds=[['sx','sx'],['sy','sy'],['t','t'],['phi','phi']];
+function syncInputs(){binds.forEach(([id,k])=>{document.getElementById('n-'+id).value=st[k];document.getElementById('r-'+id).value=st[k];});mxSync();}
+binds.forEach(([id,k])=>{['n-','r-'].forEach(p=>document.getElementById(p+id).addEventListener('input',e=>{
+  const v=parseFloat(e.target.value);if(isNaN(v))return;st[k]=v;document.getElementById((p==='n-'?'r-':'n-')+id).value=v;mxSync();render();}));});
+
+/* ---------- Matrix-Eingabe ---------- */
+const $m=id=>document.getElementById(id);
+const mxFmt=v=>(Math.round(v*100)/100).toString().replace('.',',');
+const ERKL={
+  sx:{t:'σ<sub>x</sub> · Zeile 1, Spalte 1',
+      d:'<b>Normalspannung</b> auf der Schnittfläche, deren Normale in <b>x-Richtung</b> zeigt (x-Fläche), und sie wirkt auch in x-Richtung. <b>Zug positiv</b>, Druck negativ.',
+      k:'Im Mohrschen Kreis: σ-Koordinate des Bildpunkts <b>P</b> der x-Fläche.'},
+  txy:{t:'τ<sub>xy</sub> · Zeile 1, Spalte 2',
+      d:'<b>Schubspannung</b> auf der <b>x-Fläche</b> in <b>y-Richtung</b>. Erster Index = Normale der Fläche, zweiter Index = Richtung der Spannung. Positiv am positiven Schnittufer in positiver y-Richtung.',
+      k:'Im Mohrschen Kreis: τ-Koordinate von <b>P</b> = (σ<sub>x</sub> | τ<sub>xy</sub>).'},
+  tyx:{t:'τ<sub>yx</sub> · Zeile 2, Spalte 1',
+      d:'<b>Schubspannung</b> auf der <b>y-Fläche</b> in <b>x-Richtung</b>. Wegen des Momentengleichgewichts am Element gilt immer <b>τ<sub>yx</sub> = τ<sub>xy</sub></b> (Satz der zugeordneten Schubspannungen) – die Matrix ist symmetrisch. Darum ändert sich τ<sub>xy</sub> automatisch mit.',
+      k:'Im Mohrschen Kreis: Bildpunkt <b>Q</b> der y-Fläche = (σ<sub>y</sub> | −τ<sub>xy</sub>), P und Q liegen sich gegenüber.'},
+  sy:{t:'σ<sub>y</sub> · Zeile 2, Spalte 2',
+      d:'<b>Normalspannung</b> auf der <b>y-Fläche</b> in y-Richtung. Zug positiv, Druck negativ.',
+      k:'Im Mohrschen Kreis: σ-Koordinate des Bildpunkts <b>Q</b>.'},
+};
+let mxAktiv=null;
+function mxErkl(){
+  const sx=st.sx,sy=st.sy,t=st.t,sp=sx+sy,det=sx*sy-t*t,R=Math.hypot((sx-sy)/2,t),M=sp/2;
+  const e=mxAktiv&&ERKL[mxAktiv];
+  const kopf=e?`<div><span class="kz">${e.t}</span></div><p style="margin:6px 0">${e.d}</p><p style="margin:0;color:var(--mut)">${e.k}</p>`
+    :`<b>Spannungstensor</b> (ebener Spannungszustand): <span class="kz">σ = [σ<sub>x</sub> τ<sub>xy</sub>; τ<sub>yx</sub> σ<sub>y</sub>]</span>
+      <ul><li><b>Diagonale</b> (σ<sub>x</sub>, σ<sub>y</sub>): Normalspannungen – senkrecht auf der Fläche.</li>
+      <li><b>Nebendiagonale</b> (τ<sub>xy</sub> = τ<sub>yx</sub>): Schubspannungen – in der Fläche.</li>
+      <li>Zeile = Fläche (Richtung ihrer Normalen), Spalte = Richtung der Spannung.</li>
+      <li>Senkrecht zur Ebene gilt σ<sub>z</sub> = τ<sub>xz</sub> = τ<sub>yz</sub> = 0.</li></ul>
+      <p style="margin:6px 0 0;color:var(--mut)">Tippe auf einen Eintrag für die Erklärung.</p>`;
+  $m('m-erkl').innerHTML=kopf+`<div class="mx-inv">
+    <span>Spur σ<sub>x</sub>+σ<sub>y</sub> = σ<sub>1</sub>+σ<sub>2</sub></span><b>${mxFmt(sp)} MPa</b>
+    <span>Determinante = σ<sub>1</sub>·σ<sub>2</sub></span><b>${mxFmt(det)} MPa²</b>
+    <span>Eigenwert σ<sub>1</sub> (Hauptspannung)</span><b>${mxFmt(M+R)} MPa</b>
+    <span>Eigenwert σ<sub>2</sub> (Hauptspannung)</span><b>${mxFmt(M-R)} MPa</b></div>
+    <p style="margin:8px 0 0;color:var(--dim);font-size:12px">Spur und Determinante ändern sich beim Drehen des Koordinatensystems nicht (Invarianten); die Eigenwerte der Matrix sind die Hauptspannungen, die Eigenvektoren die Hauptrichtungen.</p>`;
+}
+function mxSync(){
+  if(!$m('m-sx'))return;
+  const setze=(id,v)=>{if(document.activeElement!==$m(id))$m(id).value=v;};
+  setze('m-sx',st.sx);setze('m-sy',st.sy);setze('m-txy',st.t);setze('m-tyx',st.t);
+  if(document.activeElement!==$m('m-text'))$m('m-text').value=`[${mxFmt(st.sx)} ${mxFmt(st.t)}; ${mxFmt(st.t)} ${mxFmt(st.sy)}]`.replace(/,(?=\d)/g,'.');
+  mxErkl();
+}
+[['m-sx','sx'],['m-sy','sy'],['m-txy','t'],['m-tyx','t']].forEach(([id,k])=>$m(id).addEventListener('input',e=>{
+  const v=parseFloat(e.target.value);if(isNaN(v))return;st[k]=v;$m('m-meld').textContent='';$m('m-meld').className='mx-meld';
+  ['sx','sy','t'].forEach(x=>{$m('n-'+x).value=st[x];$m('r-'+x).value=st[x];});mxSync();render();}));
+document.querySelectorAll('.mx-zelle').forEach(z=>{
+  const an=()=>{mxAktiv=z.dataset.e;document.querySelectorAll('.mx-zelle').forEach(y=>y.classList.toggle('on',y===z));mxErkl();};
+  z.addEventListener('mouseenter',an);z.addEventListener('focusin',an);
+});
+function mxText(){
+  const roh=$m('m-text').value.replace(/(\d),(\d)/g,'$1.$2');
+  const z=(roh.match(/[-+]?\d*\.?\d+(?:e[-+]?\d+)?/gi)||[]).map(Number);
+  const meld=(t,k)=>{$m('m-meld').innerHTML=t;$m('m-meld').className='mx-meld '+k;};
+  let sx,txy,tyx,sy;
+  if(z.length===4)[sx,txy,tyx,sy]=z;
+  else if(z.length===9){
+    const [a,b,c,d,e,f,g,h,i]=z;
+    if([c,f,g,h,i].some(v=>Math.abs(v)>1e-9))return meld('Das ist ein räumlicher Spannungszustand – hier geht nur der ebene (σ<sub>z</sub>, τ<sub>xz</sub>, τ<sub>yz</sub> = 0).','fehler');
+    [sx,txy,tyx,sy]=[a,b,d,e];
+  } else return meld('Bitte 4 Zahlen eingeben: [σ<sub>x</sub> τ<sub>xy</sub>; τ<sub>yx</sub> σ<sub>y</sub>] – z. B. [80 30; 30 -40].','fehler');
+  st.sx=sx;st.sy=sy;
+  if(Math.abs(txy-tyx)>1e-9){st.t=(txy+tyx)/2;meld(`τ<sub>xy</sub> ≠ τ<sub>yx</sub>: Ein Spannungstensor ist immer symmetrisch (Momentengleichgewicht am Element). Verwendet wird der Mittelwert τ = ${mxFmt(st.t)} MPa.`,'warn');}
+  else{st.t=txy;meld('Übernommen ✓','ok');}
+  $m('m-text').blur();syncInputs();render();
+}
+$m('m-ok').addEventListener('click',mxText);
+$m('m-text').addEventListener('keydown',e=>{if(e.key==='Enter')mxText();});
+// Regler | Matrix, auch über die Adresse (#matrix / #regler)
+function einArt(a,hash=true){
+  const matrix=a==='matrix';
+  $m('ein-matrix').hidden=!matrix;$m('ein-regler').hidden=matrix;
+  document.querySelectorAll('#ein-art button').forEach(b=>b.classList.toggle('on',b.dataset.a===a));
+  if(hash)history.replaceState(null,'',matrix?'#matrix':'#regler');
+}
+$m('ein-art').addEventListener('click',e=>{const b=e.target.closest('button');if(b)einArt(b.dataset.a);});
+window.addEventListener('hashchange',()=>einArt(location.hash==='#matrix'?'matrix':'regler',false));
+einArt(location.hash==='#matrix'?'matrix':'regler',false);
+const presets=[['Allgemein',80,-40,30],['Einachsiger Zug',100,0,0],['Reiner Schub',0,0,50],['Hydrostatisch',60,60,0],['Druck + Schub',-60,-20,-40]];
+document.getElementById('presets').innerHTML=presets.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+document.getElementById('presets').addEventListener('click',e=>{const i=e.target.dataset.i;if(i===undefined)return;[,st.sx,st.sy,st.t]=presets[i];syncInputs();render();});
+document.getElementById('tdir').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.down=b.dataset.d==='down';render();});
+const guide=document.getElementById('guide');
+guide.addEventListener('toggle',()=>{st.guideOpen=guide.open;if(guide.open)st.step=1;render();});
+const toGraph=()=>document.getElementById('graph').scrollIntoView({behavior:'smooth',block:'nearest'});
+document.getElementById('steps').addEventListener('click',e=>{const li=e.target.closest('li');if(!li)return;st.step=+li.dataset.n;render();toGraph();});
+document.getElementById('sb-prev').onclick=()=>{if(st.step>1){st.step--;render();}};
+document.getElementById('sb-next').onclick=()=>{if(st.step<N){st.step++;render();}};
+document.getElementById('g-first').onclick=()=>{st.step=1;render();toGraph();};
+document.getElementById('g-all').onclick=()=>{st.step=N;render();};
+syncInputs();render();
+function renderStatic(){document.querySelectorAll('[data-tex]').forEach(el=>{el.innerHTML=m(el.dataset.tex.replace(/\\\\/g,'\\'));});}
+function mjReady(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(()=>{if(!MJ){try{document.head.appendChild(MathJax.svgStylesheet());}catch(e){}}MJ=true;mjCache.clear();renderStatic();render();});}else setTimeout(mjReady,80);}
+document.getElementById('mjs').addEventListener('load',mjReady);mjReady();
+</script>
+</body>
+</html>

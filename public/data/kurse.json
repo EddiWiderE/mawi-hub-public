@@ -1,0 +1,121 @@
+{
+  "kurse": [
+    {
+      "kuerzel": "MW3",
+      "nr": 1,
+      "name": "Materialwissenschaft III",
+      "kurz": "MaWi III",
+      "farbe": "#60a5fa",
+      "ordner": "Materialwissenschaft III",
+      "modul": "11-01-1020"
+    },
+    {
+      "kuerzel": "M3",
+      "nr": 2,
+      "name": "Mathematik III (Bau)",
+      "kurz": "Mathe III",
+      "farbe": "#fb923c",
+      "ordner": "Mathematik III",
+      "modul": "04-00-0121-vu"
+    },
+    {
+      "kuerzel": "TM",
+      "nr": 3,
+      "name": "Technische Mechanik für MaWis",
+      "kurz": "TM für MaWis",
+      "farbe": "#5eead4",
+      "ordner": "Technische Mechanik"
+    },
+    {
+      "kuerzel": "Me",
+      "nr": 4,
+      "name": "Methoden der Materialwissenschaft",
+      "kurz": "Methoden MaWi",
+      "farbe": "#c084fc",
+      "ordner": "Methoden der Materialwissenschaft",
+      "modul": "11-01-1038"
+    },
+    {
+      "kuerzel": "Gp",
+      "nr": 5,
+      "name": "Grundpraktikum II",
+      "kurz": "Grundpraktikum II",
+      "farbe": "#fbbf24",
+      "ordner": "Grundpraktikum II",
+      "modul": "11-01-1116-pr"
+    },
+    {
+      "kuerzel": "3D",
+      "nr": 6,
+      "name": "Einführung 3D-Druck und Additive Fertigung",
+      "kurz": "3D-Druck",
+      "farbe": "#a3e635",
+      "ordner": "Einführung 3D-Druck und Additive Fertigung",
+      "modul": "16-17-3253-vl"
+    },
+    {
+      "kuerzel": "M6",
+      "nr": 7,
+      "name": "Materialwissenschaft VI",
+      "kurz": "MaWi VI",
+      "farbe": "#f9a8d4",
+      "ordner": "Materialwissenschaft VI"
+    },
+    {
+      "kuerzel": "PC",
+      "nr": 8,
+      "name": "Physikalische Chemie II",
+      "kurz": "PC II",
+      "farbe": "#fca5a5",
+      "ordner": "Physikalische Chemie II"
+    },
+    {
+      "kuerzel": "MW5",
+      "nr": 9,
+      "name": "Materialwissenschaft V",
+      "kurz": "MaWi V",
+      "farbe": "#93c5fd",
+      "ordner": "Materialwissenschaft V"
+    },
+    {
+      "kuerzel": "Bio",
+      "nr": 10,
+      "name": "Biologie",
+      "kurz": "Biologie",
+      "farbe": "#86efac",
+      "ordner": "Biologie"
+    },
+    {
+      "kuerzel": "Sw",
+      "nr": 11,
+      "name": "Schwedisch",
+      "kurz": "Schwedisch",
+      "farbe": "#fde047",
+      "ohneCloud": true
+    },
+    {
+      "kuerzel": "TD",
+      "nr": 12,
+      "name": "Technische Thermodynamik I",
+      "kurz": "TD I",
+      "farbe": "#93c5fd",
+      "ordner": "Technische Thermodynamik I"
+    },
+    {
+      "kuerzel": "M2",
+      "nr": 13,
+      "name": "Mathematik II (Bau)",
+      "kurz": "Mathe II",
+      "farbe": "#c4b5fd",
+      "ordner": "Mathematik II"
+    },
+    {
+      "kuerzel": "BM",
+      "nr": 14,
+      "name": "Einführung in die Biomechanik",
+      "kurz": "Biomechanik",
+      "farbe": "#fdba74",
+      "ordner": "Einführung in die Biomechanik"
+    }
+  ]
+}

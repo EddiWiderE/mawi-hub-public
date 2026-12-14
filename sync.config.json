@@ -1,0 +1,124 @@
+{
+  "moodleUrl": "https://moodle.tu-darmstadt.de",
+  "maxDateiMB": 50,
+  "dateitypen": [],
+  "kurse": [
+    {
+      "moodleId": 49378,
+      "name": "Grundpraktikum II",
+      "kuerzel": "Gp"
+    },
+    {
+      "moodleId": 49420,
+      "name": "Einführung 3D-Druck und Additive Fertigung",
+      "kuerzel": "3D"
+    },
+    {
+      "moodleId": 50699,
+      "name": "Statistik I für Wirtschaftswissenschaften",
+      "kuerzel": "M3",
+      "ordner": "Mathematik III",
+      "unterordner": "Statistik"
+    },
+    {
+      "moodleId": 49331,
+      "name": "Materialwissenschaft III",
+      "kuerzel": "MW3",
+      "ordner": "Materialwissenschaft III"
+    },
+    {
+      "moodleId": 49338,
+      "name": "Übung Materialwissenschaft III",
+      "kuerzel": "MW3",
+      "ordner": "Materialwissenschaft III",
+      "unterordner": "Übung"
+    },
+    {
+      "moodleId": 50685,
+      "name": "Mathematik III (Bau)",
+      "kuerzel": "M3",
+      "ordner": "Mathematik III"
+    },
+    {
+      "moodleId": 49350,
+      "name": "Technische Mechanik für MaWis",
+      "kuerzel": "TM",
+      "ordner": "Technische Mechanik"
+    },
+    {
+      "moodleId": 49351,
+      "name": "Übung Technische Mechanik",
+      "kuerzel": "TM",
+      "ordner": "Technische Mechanik",
+      "unterordner": "Übung"
+    },
+    {
+      "moodleId": 49339,
+      "name": "Methoden der Materialwissenschaft",
+      "kuerzel": "Me",
+      "ordner": "Methoden der Materialwissenschaft"
+    },
+    {
+      "moodleId": 49345,
+      "name": "Übung Methoden der Materialwissenschaft",
+      "kuerzel": "Me",
+      "ordner": "Methoden der Materialwissenschaft",
+      "unterordner": "Übung"
+    },
+    {
+      "moodleId": 50050,
+      "name": "Physikalische Chemie II",
+      "kuerzel": "PC",
+      "ordner": "Physikalische Chemie II"
+    },
+    {
+      "moodleId": 49362,
+      "name": "Materialwissenschaft V",
+      "kuerzel": "MW5",
+      "ordner": "Materialwissenschaft V"
+    },
+    {
+      "moodleId": 49363,
+      "name": "Übung Materialwissenschaft V",
+      "kuerzel": "MW5",
+      "ordner": "Materialwissenschaft V",
+      "unterordner": "Übung"
+    },
+    {
+      "moodleId": 49344,
+      "name": "Materialwissenschaft VI",
+      "kuerzel": "M6",
+      "ordner": "Materialwissenschaft VI"
+    },
+    {
+      "moodleId": 49343,
+      "name": "Übung Materialwissenschaft VI",
+      "kuerzel": "M6",
+      "ordner": "Materialwissenschaft VI",
+      "unterordner": "Übung"
+    }
+  ],
+  "drive": {
+    "_hinweis": "Nur der Drive-Ordner 'Uni' wird gelesen. Jeder Unterordner wird eine Kachel im Reiter 'MaWi Cloud'.",
+    "wurzel": "1UBYRx1wULTWFXO6duOsju22E65xWuZhz"
+  },
+  "ausblenden": [
+    "mawicloud/Materialwissenschaft III/Skript/Vorl-*-WS2010.pdf",
+    "mawicloud/Materialwissenschaft III/Skript/Vorl-*-WS2011.pdf",
+    "mawicloud/Materialwissenschaft III/Skript/Vorl-*_WS1617.pdf",
+    "mawicloud/Materialwissenschaft III/Skript/Vorlesung *.pdf",
+    "mawicloud/Technische Mechanik/Vorlesung/TMMawi_WS2012_*.pdf",
+    "cloud/Mathematik III/Statistik/Material zur Vorlesung/Folien ohne Mitschriften (einzeln je Video)/*",
+    "cloud/Mathematik III/Statistik/Material zur Vorlesung/Mitschriften auf den Folien (einzeln je Video)/*",
+    "cloud/Mathematik III/Statistik/Material zur Vorlesung/Mitschriften auf den Folien*.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Praktikum/aktuelle Durchfuehrung D5000_XRD_DE.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Praktikum/Fitting von Röntgenreflexen.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Praktikum/Bewertungsschema_Praktika_2020.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Praktikum/Versuchseinteilung_GP_II_WiSe26-27_Dienstag.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Praktikum/Bewertungsschema_Praktika_Simulationsversuche_2020.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Praktikum/Liste der in Darmstadt berufsgenossenschaftlich zugelassenen Durchgangsärzte.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Übungen/Aufgaben_und_Durchführung_GPIII_XRD_2024.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Übungen/Merkblatt_Fehlerrechnung_13_09_12.pdf",
+    "mawicloud/MaWi Grundpraktikum II/Skript/RL-CALPHAD-script-Ex4.pdf"
+  ]
+}

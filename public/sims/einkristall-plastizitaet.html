@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Einkristall-Plastizität · Mawi Hub</title>
+<!--
+  MaWi Hub · Simulation „Einkristall-Plastizität“ (MaWi III · VL9 · Ü8 · Ü10)
+  Vorgeschlagene Route: /mw3/einkristall
+  Modi (über #hash direkt ansteuerbar): #schmid, #drei-bereiche, #orowan
+  Eigenständige Datei: Design (Liquid Glass), Logik und Farben sind komplett enthalten.
+  Für die Einbindung: Header-Link „← Lernen“ zeigt auf /lernen; Fonts werden von Google Fonts geladen
+  (auf der Seite bereits vorhanden – Link kann dann entfallen).
+-->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* ===== MaWi Hub · Liquid Glass Simulation Base ===== */
+:root{
+  --bg:#050506; --bg-2:#0b0b0d;
+  --text:#f4f4f6; --muted:#9b9ba6; --faint:#5d5d68;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --radius:20px;
+  /* Werkzeugpalette – wird pro Seite überschrieben */
+  --a1:#5c9de2; --a2:#9085e9; --a3:#4cc48a; --a4:#e9b949; --a5:#f07a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb,var(--a1) 18%,transparent), transparent 60%),
+    radial-gradient(900px 520px at -10% 30%, color-mix(in srgb,var(--a2) 13%,transparent), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, color-mix(in srgb,var(--a3) 9%,transparent), transparent 60%),
+    linear-gradient(var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* feines Raster */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);
+}
+.wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 22px 40px}
+
+/* ---------- Liquid Glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 40%,rgba(255,255,255,.04));
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 20px 50px -20px rgba(0,0,0,.7),
+    0 2px 6px rgba(0,0,0,.35);
+}
+.glass::after{ /* Lichtkante */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 28%,transparent 72%,rgba(255,255,255,.05));
+  mix-blend-mode:screen;opacity:.7;
+}
+
+/* ---------- Header ---------- */
+header.top{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(140deg,var(--a1),var(--a2));color:#0a0a0b;box-shadow:0 0 22px -4px var(--a1)}
+.titles h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.titles .sub{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+header.top .spacer{flex:1}
+.chip{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted);background:rgba(255,255,255,.03)}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);transition:.2s}
+a.back:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+
+/* ---------- Modus-Leiste ---------- */
+.modebar{display:flex;gap:4px;padding:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.modebar::-webkit-scrollbar{display:none}
+.modebar button{
+  position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+  font:500 13px var(--sans);padding:9px 16px;border-radius:14px;cursor:pointer;transition:color .25s;white-space:nowrap
+}
+.modebar button:hover{color:var(--text)}
+.modebar button.on{color:#fff}
+.modebar .pill{
+  position:absolute;z-index:1;top:5px;bottom:5px;border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 55%,transparent),color-mix(in srgb,var(--a2) 40%,transparent));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 22px -6px var(--a1);
+  transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);
+}
+.modebar .num{font-family:var(--mono);font-size:10px;opacity:.55;margin-right:6px}
+
+/* ---------- Layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:1fr}}
+.stage{padding:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:min(66vh,620px);border-radius:14px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.035),rgba(0,0,0,.25));touch-action:none}
+.stage.tall canvas{height:min(74vh,700px)}
+.readout{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px}
+.kv{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.kv b{color:var(--text);font-weight:500}
+.kv.hl{border-color:color-mix(in srgb,var(--a1) 60%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.kv.hl b{color:#fff}
+.hint{font-size:12px;color:var(--faint);padding:6px 6px 0}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px}
+.panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px;font-family:var(--mono)}
+.ctrl{margin-bottom:14px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:7px}
+.ctrl .lab span:last-child{font-family:var(--mono);font-size:12px;color:var(--a1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--a1) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#d8d8e0);border:0;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 4px color-mix(in srgb,var(--a1) 25%,transparent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f1f1f5;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+select{width:100%;font:13px var(--sans);color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:12px;padding:9px 12px;outline:none;cursor:pointer}
+select option{background:#141416}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:500 12.5px var(--sans);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  border-radius:11px;padding:7px 12px;cursor:pointer;transition:.2s}
+.seg button:hover,.btn:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.seg button.on{color:#fff;border-color:color-mix(in srgb,var(--a1) 70%,transparent);background:color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.primary{color:#0a0a0b;border:0;background:linear-gradient(150deg,var(--a1),color-mix(in srgb,var(--a1) 60%,var(--a2)));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -6px var(--a1)}
+.btn.primary:hover{filter:brightness(1.1);color:#000}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer;user-select:none}
+.tog input{display:none}
+.tog .sw{width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.25s;border:1px solid var(--line-strong)}
+.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#e9e9ee;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tog input:checked+.sw{background:color-mix(in srgb,var(--a1) 70%,transparent)}
+.tog input:checked+.sw::after{left:18px}
+
+.info{font-size:13.5px;line-height:1.6;color:#d6d6de}
+.info p{margin-bottom:9px}
+.info b{color:#fff;font-weight:600}
+.info .f{display:block;font-family:var(--mono);font-size:12.5px;padding:9px 12px;margin:8px 0;border-radius:12px;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:#fff;overflow-x:auto;white-space:nowrap}
+.info .tip{font-size:12.5px;color:var(--muted);border-left:2px solid var(--a1);padding-left:10px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.colorbar{height:10px;border-radius:99px;margin:6px 0 4px}
+.cbl{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+
+/* Dynamische Listen */
+.listbox h3{margin-top:6px}
+.item{border:1px solid var(--line-strong);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.item .ctrl{margin-bottom:10px}
+.itemhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:8px}
+.itemhd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;box-shadow:0 0 8px currentColor}
+.itemhd .x{border:0;background:rgba(255,255,255,.06);color:var(--muted);width:24px;height:24px;border-radius:8px;cursor:pointer;font-size:12px}
+.itemhd .x:hover{background:rgba(255,93,93,.25);color:#fff}
+.addrow{display:flex;align-items:center;gap:10px}
+.btn.add{border-style:dashed;flex:1}
+.btn.add:disabled{opacity:.35;cursor:default}
+.cnt{font:11px var(--mono);color:var(--muted)}
+.item.collapsed .ctrl{display:none}
+.item.collapsed{padding-bottom:2px}
+.itemhd span::after{content:" ▾";color:var(--faint);font-weight:400}
+.item.collapsed .itemhd span::after{content:" ▸"}
+@media (min-width:981px){.stage{position:sticky;top:14px}}
+
+:root{--a1:#9085e9;--a2:#5c9de2;--a3:#e9b949;--a4:#4cc48a;--a5:#ef6a4c;}
+</style>
+<!-- Mawi Hub: Handy-Breite und Einbettung (doppelte Kopf-/Modusleiste im Hub ausblenden) -->
+<script>if (window.top !== window.self) document.documentElement.classList.add('eingebettet');</script>
+<style id="mawi-anpassung">
+.main > *, header.top .titles { min-width: 0; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 640px) {
+  header.top { flex-wrap: wrap; gap: 8px 12px; }
+  header.top .spacer { display: none; }
+  header.top .titles { flex: 1 1 60%; }
+  .stage canvas { height: min(58vh, 520px); }
+  .stage.tall canvas { height: min(64vh, 560px); }
+}
+html.eingebettet header.top, html.eingebettet .modebar { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== MaWi Hub · Simulations-Kern (H) ===== */
+const H = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fmt = (x, d = 2) => {
+    if (!isFinite(x)) return '–';
+    const a = Math.abs(x);
+    if (a !== 0 && (a < 1e-3 || a >= 1e5)) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(d) + '·10' + sup(e); }
+    return x.toFixed(d).replace('.', ',');
+  };
+  const sub = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c] ?? c).join('');
+  const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? (c === '-' ? '⁻' : c)).join('');
+
+  // ---------- Farben ----------
+  const hex2rgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const ramp = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], f))).join(',')})`;
+  };
+  const rampRGB = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]); return a.map((v, k) => lerp(v, b[k], f));
+  };
+  // Spannungsskala: Druck (blau) – 0 (dunkel/neutral) – Zug (rot)
+  const STRESS = ['#2a3cff', '#00b2ff', '#24e08e', '#ffd93b', '#ff3b3b']; // Jet-Skala wie im Mohr-Konstruktor
+  const stress = ramp(STRESS); const stressRGB = rampRGB(STRESS);
+  const heat = ramp(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const heatRGB = rampRGB(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const alpha = (c, a) => { if (c.startsWith('#')) { const [r, g, b] = hex2rgb(c); return `rgba(${r},${g},${b},${a})`; } return c.replace('rgb(', 'rgba(').replace(')', `,${a})`); };
+
+  // ---------- Canvas ----------
+  function canvas(cv, onResize) {
+    const ctx = cv.getContext('2d'); const g = { cv, ctx, w: 0, h: 0, dpr: 1 };
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); g.dpr = Math.min(2, window.devicePixelRatio || 1);
+      g.w = r.width; g.h = r.height; cv.width = Math.round(r.width * g.dpr); cv.height = Math.round(r.height * g.dpr);
+      ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0); onResize && onResize();
+    };
+    new ResizeObserver(fit).observe(cv); fit(); return g;
+  }
+
+  // Koordinatensystem in Rechteck {x,y,w,h}
+  function plot(ctx, r, o) {
+    const X = x => r.x + (x - o.x0) / (o.x1 - o.x0) * r.w;
+    const Y = y => r.y + r.h - (y - o.y0) / (o.y1 - o.y0) * r.h;
+    const IX = px => o.x0 + (px - r.x) / r.w * (o.x1 - o.x0);
+    const IY = py => o.y0 + (r.y + r.h - py) / r.h * (o.y1 - o.y0);
+    const p = { X, Y, IX, IY, r, o };
+    p.axes = (opt = {}) => {
+      ctx.save(); ctx.font = '11px ' + css('--mono');
+      const tick = (a, b, n) => { const s = niceStep((b - a) / n); const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(10)); return out; };
+      const xt = opt.xticks || tick(o.x0, o.x1, opt.nx || 8), yt = opt.yticks || tick(o.y0, o.y1, opt.ny || 6);
+      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1;
+      if (opt.grid !== false) {
+        xt.forEach(v => { ctx.beginPath(); ctx.moveTo(X(v), r.y); ctx.lineTo(X(v), r.y + r.h); ctx.stroke(); });
+        yt.forEach(v => { ctx.beginPath(); ctx.moveTo(r.x, Y(v)); ctx.lineTo(r.x + r.w, Y(v)); ctx.stroke(); });
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      const ax = clamp(0, o.y0, o.y1), ay = clamp(0, o.x0, o.x1);
+      const yAxisX = opt.frame ? r.x : X(ay), xAxisY = opt.frame ? r.y + r.h : Y(ax);
+      ctx.beginPath(); ctx.moveTo(r.x, xAxisY); ctx.lineTo(r.x + r.w, xAxisY); ctx.moveTo(yAxisX, r.y); ctx.lineTo(yAxisX, r.y + r.h); ctx.stroke();
+      ctx.fillStyle = '#7d7d88'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const fx = opt.fx || (v => fmtTick(v)), fy = opt.fy || (v => fmtTick(v));
+      xt.forEach(v => { if (Math.abs(X(v) - yAxisX) > 3 || opt.frame) ctx.fillText(fx(v), X(v), xAxisY + 5); });
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      yt.forEach(v => { if (Math.abs(Y(v) - xAxisY) > 3 || opt.frame) ctx.fillText(fy(v), yAxisX - 6, Y(v)); });
+      ctx.fillStyle = '#b5b5c0'; ctx.font = '12px ' + css('--sans');
+      // x-Beschriftung: unter den Tick-Zahlen, wenn die Achse unten liegt, sonst rechts über der Achse mit Hintergrund
+      if (opt.xl) { ctx.textAlign = 'right'; if (xAxisY >= r.y + r.h - 2) { ctx.textBaseline = 'top'; ctx.fillText(opt.xl, r.x + r.w, xAxisY + 19); }
+        else { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.xl).width; ctx.fillStyle = 'rgba(6,9,20,.75)'; ctx.fillRect(r.x + r.w - tw - 4, xAxisY - 22, tw + 6, 16); ctx.fillStyle = '#b5b5c0'; ctx.fillText(opt.xl, r.x + r.w, xAxisY - 7); } }
+      // y-Beschriftung: über dem Diagramm, damit sie nie mit Kurven oder Legenden kollidiert
+      if (opt.yl) { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.yl).width; const lx = Math.min(yAxisX - 4, r.x + r.w - tw); ctx.textAlign = 'left'; ctx.fillText(opt.yl, Math.max(2, lx), r.y - 5); }
+      ctx.restore(); return p;
+    };
+    p.line = (f, col, lw = 2, n = 400, dash) => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const x = o.x0 + (o.x1 - o.x0) * i / n; const y = f(x);
+        if (!isFinite(y) || y > o.y1 + (o.y1 - o.y0) * 3 || y < o.y0 - (o.y1 - o.y0) * 3) { pen = false; continue; }
+        pen ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); pen = true; }
+      ctx.stroke(); ctx.restore(); return p;
+    };
+    p.pts = (arr, col, lw = 2, dash) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+      arr.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); ctx.restore(); return p; };
+    p.clip = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); fn(); ctx.restore(); return p; };
+    return p;
+  }
+  function niceStep(raw) { const e = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+  function fmtTick(v) { if (v === 0) return '0'; const a = Math.abs(v); if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e', 'e'); return (+v.toPrecision(4)).toString().replace('.', ','); }
+
+  // ---------- Zeichenhilfen ----------
+  function arrow(ctx, x1, y1, x2, y2, col, lw = 2, head = 9) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 1) return;
+    const hh = Math.min(head, L * .45);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hh * .8, y2 - Math.sin(a) * hh * .8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - hh * Math.cos(a - .38), y2 - hh * Math.sin(a - .38)); ctx.lineTo(x2 - hh * Math.cos(a + .38), y2 - hh * Math.sin(a + .38)); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function text(ctx, s, x, y, o = {}) {
+    ctx.save(); ctx.font = `${o.w || 500} ${o.size || 12}px ${o.mono ? css('--mono') : css('--sans')}`; ctx.fillStyle = o.col || '#e6e6ee';
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.bg) { const m = ctx.measureText(s); const pw = m.width + 10, ph = (o.size || 12) + 8; let bx = x - (o.align === 'center' ? pw / 2 : o.align === 'right' ? pw - 5 : 5);
+      ctx.fillStyle = o.bg; roundRect(ctx, bx, y - ph / 2, pw, ph, 6); ctx.fill(); ctx.fillStyle = o.col || '#e6e6ee'; }
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function ball(ctx, x, y, r, col, a = 1) {
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,' + (.85 * a) + ')'); g.addColorStop(.25, alpha(col, a)); g.addColorStop(1, alpha(darken(col, .45), a));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  function darken(c, f) { const [r, g, b] = c.startsWith('#') ? hex2rgb(c) : c.match(/\d+/g).map(Number); return `rgb(${Math.round(r * (1 - f))},${Math.round(g * (1 - f))},${Math.round(b * (1 - f))})`; }
+
+  // 3D-Hilfe: Rotation + Perspektive
+  function cam(yaw, pitch, scale, cx, cy, dist = 6) {
+    const cy_ = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return ([x, y, z]) => {
+      let X = cy_ * x + sy * z, Z = -sy * x + cy_ * z; let Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+      const f = dist / (dist + Z); return { x: cx + X * scale * f, y: cy - Y * scale * f, z: Z, f };
+    };
+  }
+  function orbit(cv, st, redraw) { // Ziehen zum Drehen
+    let d = null;
+    cv.addEventListener('pointerdown', e => { if (!st.orbit) return; d = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!d) return; st.yaw = d.yaw + (e.clientX - d.x) * .01; st.pitch = clamp(d.pitch + (e.clientY - d.y) * .01, -1.5, 1.5); redraw(); });
+    cv.addEventListener('pointerup', () => d = null);
+  }
+
+  // ---------- App ----------
+  function app(cfg) {
+    document.title = cfg.title + ' · Mawi Hub';
+    const root = $('#app');
+    root.innerHTML = `
+      <header class="top glass"><div class="logo">${cfg.logo || 'Mw'}</div>
+        <div class="titles"><h1>${cfg.title}</h1><div class="sub">${cfg.sub || ''}</div></div>
+        <div class="spacer"></div><span class="chip">${cfg.course}</span><a class="back" href="${cfg.back || '/lernen'}">← Lernen</a></header>
+      <nav class="modebar glass"><div class="pill"></div></nav>
+      <div class="main"><section class="stage glass ${cfg.tall ? 'tall' : ''}"><canvas></canvas><div class="readout"></div><div class="hint"></div></section>
+        <aside class="side"><div class="panel glass"><h3>Steuerung</h3><div class="ctrls"></div></div>
+          <div class="panel glass"><h3>Was passiert hier?</h3><div class="info"></div></div></aside></div>`;
+    const bar = $('.modebar', root), pill = $('.pill', bar), ctrls = $('.ctrls', root), info = $('.info', root), ro = $('.readout', root), hint = $('.hint', root);
+    const cv = $('canvas', root);
+    const A = { mode: null, S: {}, t: 0, cv, root };
+    const g = canvas(cv, () => A.draw && A.draw());
+    A.g = g;
+    A.readout = (items) => { ro.innerHTML = items.map(([k, v, hl]) => `<span class="kv ${hl ? 'hl' : ''}">${k} <b>${v}</b></span>`).join(''); };
+    A.draw = () => { if (!A.mode) return; const { ctx, w, h } = g; ctx.clearRect(0, 0, w, h); A.mode.draw(ctx, w, h, A.S, A); };
+    const ui = {
+      slider(key, label, min, max, step, val, f = v => fmt(v, 2)) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${label}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min, max, step, value: val });
+        d.append(l, inp); ctrls.append(d); A.S[key] = +val;
+        const upd = () => { A.S[key] = +inp.value; l.lastChild.textContent = f(+inp.value); inp.style.setProperty('--p', ((inp.value - min) / (max - min) * 100) + '%'); };
+        inp.addEventListener('input', () => { upd(); A.mode.change && A.mode.change(key, A.S, A); A.draw(); }); upd();
+        return { set(v) { inp.value = v; upd(); }, el: d };
+      },
+      seg(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); if (label) d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('div', 'seg'); d.append(s); ctrls.append(d); A.S[key] = val;
+        opts.forEach(([v, t]) => { const b = el('button', v === val ? 'on' : '', t); b.onclick = () => { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); A.S[key] = v; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; s.append(b); });
+        return d;
+      },
+      select(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('select'); opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = val; d.append(s); ctrls.append(d); A.S[key] = val;
+        s.onchange = () => { A.S[key] = s.value; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return s;
+      },
+      toggle(key, label, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('label', 'ctrl tog', `<span>${label}</span><input type="checkbox" ${val ? 'checked' : ''}><span class="sw"></span>`); ctrls.append(d); A.S[key] = val;
+        d.querySelector('input').onchange = e => { A.S[key] = e.target.checked; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return d;
+      },
+      buttons(list) { const d = el('div', 'ctrl btnrow'); list.forEach(([t, fn, cls]) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = () => { fn(A.S, A); A.draw(); }; d.append(b); }); ctrls.append(d); return d; },
+      html(h) { const d = el('div', 'ctrl', h); ctrls.append(d); return d; },
+      // Dynamische Liste: Einträge mit eigenen Reglern, „＋“ zum Hinzufügen, „✕“ zum Entfernen
+      list(key, o) {
+        const box = el('div', 'ctrl listbox'); ctrls.append(box);
+        if (!(cfg.keep && Array.isArray(A.S[key]))) A.S[key] = (o.init || []).map(x => ({ ...x }));
+        const arr = () => A.S[key];
+        const render = () => {
+          box.innerHTML = o.title ? `<h3>${o.title}</h3>` : '';
+          arr().forEach((it, i) => {
+            const card = el('div', 'item' + ((it._open === false || (it._open == null && i < arr().length - 1 && arr().length > 4)) ? ' collapsed' : '')); const hd = el('div', 'itemhd', `<span><i style="background:${(o.colors || [])[i % ((o.colors || []).length || 1)] || 'var(--a1)'}"></i>${o.label(i, it)}</span>`);
+            if (arr().length > (o.min ?? 0)) { const x = el('button', 'x', '✕'); x.title = 'Entfernen'; x.onclick = () => { arr().splice(i, 1); render(); A.draw(); }; hd.append(x); }
+            hd.firstChild.style.cursor = 'pointer'; hd.firstChild.title = 'Auf-/Zuklappen'; hd.firstChild.onclick = () => { it._open = card.classList.contains('collapsed'); card.classList.toggle('collapsed'); };
+            card.append(hd);
+            o.fields.forEach(([k, lab, mn, mx, st, f]) => { if (mn === 'select') { const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${lab}</span><span></span>`)); const sel = el('select'); mx.forEach(([v, t]) => sel.append(new Option(t, v))); sel.value = it[k]; sel.onchange = () => { it[k] = sel.value; render(); A.draw(); }; d.append(sel); card.append(d); return; } const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${lab}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min: mn, max: mx, step: st, value: it[k] });
+              const upd = () => { it[k] = +inp.value; l.lastChild.textContent = (f || (v => fmt(v, 2)))(+inp.value); inp.style.setProperty('--p', ((inp.value - mn) / (mx - mn) * 100) + '%'); };
+              inp.addEventListener('input', () => { upd(); A.draw(); }); upd(); d.append(l, inp); card.append(d); });
+            box.append(card);
+          });
+          const add = el('button', 'btn add', `＋ ${o.add}`); add.disabled = arr().length >= o.max; add.onclick = () => { arr().push(o.make(arr().length, arr())); render(); A.draw(); };
+          const cnt = el('span', 'cnt', `${arr().length} / ${o.max}`); const row = el('div', 'addrow'); row.append(add, cnt); box.append(row);
+        };
+        render(); return { render };
+      },
+      heading(t) { const d = el('h3', '', t); d.style.marginTop = '18px'; ctrls.append(d); return d; },
+    };
+    A.ui = ui;
+    function setMode(i) {
+      const m = cfg.modes[i]; A.mode = m; if (!cfg.keep) A.S = {}; A.t = 0; ctrls.innerHTML = ''; ro.innerHTML = ''; hint.textContent = m.hint || '';
+      info.innerHTML = m.info || ''; bar.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+      const b = bar.querySelectorAll('button')[i]; pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+      if (!cfg.keep || A.S.yaw == null) { A.S.yaw = .6; A.S.pitch = .35; } A.S.orbit = !!m.orbit;
+      m.setup && m.setup(ui, A.S, A); A.draw();
+      try { history.replaceState(null, '', '#' + m.id); } catch (e) { }
+    }
+    cfg.modes.forEach((m, i) => { const b = el('button', '', `<span class="num">${String(i + 1).padStart(2, '0')}</span>${m.name}${m.link ? ' ↗' : ''}`); b.onclick = () => m.link ? (location.href = m.link) : setMode(i); bar.append(b); });
+    // Zeiger
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    ['pointerdown', 'pointermove', 'pointerup', 'pointerleave'].forEach(t => cv.addEventListener(t, e => { if (A.mode && A.mode.pointer) { const [x, y] = pos(e); if (A.mode.pointer(t.replace('pointer', ''), x, y, A.S, A, e) !== false) A.draw(); } }));
+    orbit(cv, new Proxy({}, { get: (_, k) => A.S[k], set: (_, k, v) => (A.S[k] = v, true) }), () => A.draw());
+    // Animation
+    let last = performance.now();
+    // Safari lässt Animationsframes in Rahmen/Stromsparmodus aus: dann nach 100 ms trotzdem weiter (Mawi Hub)
+    const bild = f => { let ok = false; const id = requestAnimationFrame(t => { ok = true; f(t); }); setTimeout(() => { if (!ok) { cancelAnimationFrame(id); f(performance.now()); } }, 100); };
+    const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (A.mode && A.mode.tick && !document.hidden) { if (A.mode.tick(dt, A.S, A) !== false) A.draw(); } bild(loop); };
+    bild(loop);
+    let start = cfg.modes.findIndex(m => '#' + m.id === location.hash && !m.link); if (start < 0) start = cfg.modes.findIndex(m => !m.link);
+    { let los = false; const go = () => { if (!los) { los = true; setMode(start); } }; requestAnimationFrame(go); setTimeout(go, 50); } // Start auch ohne Frame (Safari)
+    window.addEventListener('resize', () => { const b = bar.querySelector('button.on'); if (b) { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; } });
+    return A;
+  }
+
+  // Zufall mit Seed
+  function rng(seed = 1) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  const gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // erf
+  function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return s * y; }
+  const erfc = x => 1 - erf(x);
+
+  return { sub, $, el, css, clamp, lerp, fmt, sup, ramp, rampRGB, stress, stressRGB, STRESS, heat, heatRGB, alpha, darken, canvas, plot, arrow, text, roundRect, ball, cam, app, rng, gauss, erf, erfc };
+})();
+
+</script>
+<script>
+/*@ {"title":"Einkristall-Plastizität","course":"MaWi III · VL9 · Ü8 · Ü10","route":"/mw3/einkristall","palette":{"a1":"#9085e9","a2":"#5c9de2","a3":"#e9b949","a4":"#4cc48a","a5":"#ef6a4c"}} @*/
+const VI = '#9085e9', BL = '#5c9de2', GO = '#e9b949', GR = '#4cc48a', RE = '#ef6a4c';
+const nz = v => { const l = Math.hypot(...v); return v.map(x => x / l); };
+const dot3 = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+// 12 kfz-Gleitsysteme {111}<110> (Schmid-Boas-Bezeichnung)
+const SYS = [];
+[[1, 1, 1, 'A'], [-1, 1, 1, 'B'], [1, -1, 1, 'C'], [1, 1, -1, 'D']].forEach(([a, b, c, L]) => {
+  const n = [a, b, c]; [[1, -1, 0], [1, 0, -1], [0, 1, -1], [1, 1, 0], [1, 0, 1], [0, 1, 1], [-1, 1, 0], [-1, 0, 1], [0, -1, 1]].forEach(d => { if (dot3(n, d) === 0 && !SYS.some(s => s.L === L && (s.d.every((x, i) => x === d[i]) || s.d.every((x, i) => x === -d[i])))) SYS.push({ n, d, L }); });
+});
+const mi = a => '(' + a.map(x => x < 0 ? Math.abs(x) + '̅' : x).join('') + ')';
+const md = a => '[' + a.map(x => x < 0 ? Math.abs(x) + '̅' : x).join('') + ']';
+function schmid(ax) { const a = nz(ax); return SYS.map(s => { const cp = dot3(a, nz(s.n)), cl = dot3(a, nz(s.d)); return { ...s, m: Math.abs(cp * cl), phi: Math.acos(Math.abs(cp)) * 180 / Math.PI, lam: Math.acos(Math.abs(cl)) * 180 / Math.PI, sgn: Math.sign(cl) || 1 }; }).sort((x, y) => y.m - x.m); }
+const proj = d => { d = nz(d); return [d[0] / (1 + d[2]), d[1] / (1 + d[2])]; };
+const unproj = (X, Y) => { const r = X * X + Y * Y; return [2 * X / (1 + r), 2 * Y / (1 + r), (1 - r) / (1 + r)]; };
+const inTri = d => d[1] >= -1e-9 && d[1] <= d[0] + 1e-9 && d[0] <= d[2] + 1e-9;
+let HEAT = null;
+
+function triangle(ctx, w, h, S, box) {
+  const s = Math.min(box.w / .45, box.h / .42), ox = box.x + 20, oy = box.y + box.h - 20; const T = ([X, Y]) => [ox + X * s, oy - Y * s]; const IT = (x, y) => [(x - ox) / s, (oy - y) / s];
+  if (!HEAT || HEAT.s !== s) { const W = Math.ceil(.43 * s / 2), Hh = Math.ceil(.39 * s / 2); const img = ctx.createImageData(W, Hh);
+    for (let j = 0; j < Hh; j++) for (let i = 0; i < W; i++) { const X = i * 2 / s, Y = (Hh - j) * 2 / s; const d = unproj(X, Y); const o = 4 * (j * W + i); if (!inTri(d)) continue; const m = schmid(d)[0].m; const c = H.heatRGB((m - .27) / (.5 - .27)); img.data.set([c[0], c[1], c[2], 235], o); }
+    const off = document.createElement('canvas'); off.width = W; off.height = Hh; off.getContext('2d').putImageData(img, 0, 0); HEAT = { s, off, W, Hh }; }
+  ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(HEAT.off, ox, oy - HEAT.Hh * 2, HEAT.W * 2, HEAT.Hh * 2); ctx.restore();
+  ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.5; ctx.beginPath(); for (let t = 0; t <= 1.0001; t += .02) { const p = T(proj([t, 0, 1].map((x, i) => i === 0 ? t : x))); t ? ctx.lineTo(...p) : ctx.moveTo(...p); }
+  for (let t = 0; t <= 1.0001; t += .02) ctx.lineTo(...T(proj([1, t, 1]))); for (let t = 1; t >= -1e-4; t -= .02) ctx.lineTo(...T(proj([t, t, 1]))); ctx.stroke();
+  [[[0, 0, 1], '[001]'], [[1, 0, 1], '[101]'], [[1, 1, 1], '[111]']].forEach(([d, l]) => { const p = T(proj(d)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(...p, 4, 0, 7); ctx.fill(); H.text(ctx, l, p[0], p[1] + (l === '[111]' ? -14 : 16), { align: 'center', mono: true, size: 12 }); });
+  return { T, IT };
+}
+function cube(ctx, P) { const v = i => [i & 1, i >> 1 & 1, i >> 2 & 1].map(x => x - .5); ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.2; [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => { const p = P(v(a)), q = P(v(b)); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }); }
+function planeIn(ctx, P, n, col) { // {111}-Ebene durch Würfelmitte als Sechseck
+  n = nz(n); let u = Math.abs(n[0]) < .9 ? [1, 0, 0] : [0, 1, 0]; const d = dot3(u, n); u = nz(u.map((x, i) => x - d * n[i])); const v = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]];
+  const pts = []; for (let a = 0; a < 6.283; a += .05) { const dir = u.map((x, i) => x * Math.cos(a) + v[i] * Math.sin(a)); const t = Math.min(...dir.map(x => Math.abs(x) > 1e-6 ? .5 / Math.abs(x) : 9)); pts.push(dir.map(x => x * t)); }
+  ctx.beginPath(); pts.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.fillStyle = H.alpha(col, .22); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+}
+
+H.app({
+  title: 'Einkristall-Plastizität', sub: 'Schmid-Faktor · Verfestigungsbereiche · Orowan', course: 'MaWi III', logo: 'm',
+  modes: [
+    { id: 'schmid', name: 'Schmid-Faktor',
+      info: `<p>Auf einem Gleitsystem wirkt die <b>aufgelöste Schubspannung</b>:</p>
+        <span class="f">τ_RSS = σ · cos φ · cos λ = m · σ</span>
+        <p>φ = Winkel zwischen Zugachse und Ebenennormale, λ = Winkel zwischen Zugachse und Gleitrichtung. Es gleitet zuerst das System mit dem <b>größten m</b>, sobald τ_RSS = τ_c (Schmidsches Schubspannungsgesetz):</p>
+        <span class="f">σ_F = τ_c / m_max,   m_max ≤ 0,5</span>
+        <p>Die Farbkarte zeigt m_max im <b>Standarddreieck</b>. In der Mitte gleitet ein einziges System (Einfachgleitung), an den Ecken mehrere gleichzeitig.</p>
+        <p class="tip">„Gitterrotation“: Im Zugversuch dreht sich die Zugachse zur Gleitrichtung hin, bis sie die Symmetrielinie [001]–[111] erreicht. Dann wird das konjugierte System gleich stark beansprucht (Doppelgleitung).</p>`,
+      hint: 'Ins Standarddreieck klicken, um die Zugachse zu setzen.',
+      setup(ui, S) { ui.slider('sig', 'Zugspannung σ (MPa)', 0, 10, .1, 2, v => H.fmt(v, 1)); ui.slider('tc', 'kritische Schubspannung τ_c (MPa)', .1, 5, .1, .6, v => H.fmt(v, 1)); ui.buttons([['▶ Gitterrotation', S => { S.rot = true; S.path = [S.ax.slice()]; }, 'primary'], ['Zurücksetzen', S => { S.ax = nz([.45, .2, 1]); S.rot = false; S.path = null; }]]); S.ax = nz([.45, .2, 1]); S.yaw = .7; S.pitch = .45; },
+      pointer(t, x, y, S, A) { if (t !== 'down' && !(t === 'move' && S.dn)) { if (t === 'up' || t === 'leave') S.dn = false; return false; } S.dn = true; if (!S.tri) return false; const [X, Y] = S.tri.IT(x, y); const d = unproj(X, Y); if (inTri(d)) { S.ax = d; S.rot = false; S.path = null; } },
+      tick(dt, S) { if (!S.rot) return false; const L = schmid(S.ax); const a = L[0]; if (L[1].m > a.m - 2e-3 && S.path.length > 3) { S.rot = false; return true; } const b = nz(a.d).map(x => x * a.sgn); S.ax = nz(S.ax.map((x, i) => x + b[i] * dt * .12)); S.path.push(S.ax.slice()); if (!inTri(S.ax) || S.path.length > 600) S.rot = false; return true; },
+      draw(ctx, w, h, S, A) {
+        const box = { x: 10, y: 20, w: w * .45, h: h - 40 }; S.tri = triangle(ctx, w, h, S, box); const p = S.tri.T(proj(S.ax));
+        if (S.path) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.beginPath(); S.path.forEach((d, i) => { const q = S.tri.T(proj(d)); i ? ctx.lineTo(...q) : ctx.moveTo(...q); }); ctx.stroke(); ctx.setLineDash([]); }
+        ctx.fillStyle = GO; ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(...p, 7, 0, 7); ctx.fill(); ctx.stroke();
+        // Farbskala
+        const cb = { x: box.x + 30, y: box.y + 4, w: 160 }; const g = ctx.createLinearGradient(cb.x, 0, cb.x + cb.w, 0); for (let i = 0; i <= 5; i++) g.addColorStop(i / 5, H.heat(i / 5)); ctx.fillStyle = g; H.roundRect(ctx, cb.x, cb.y, cb.w, 8, 4); ctx.fill();
+        H.text(ctx, 'm_max 0,27', cb.x, cb.y + 20, { size: 10, mono: true, col: '#999' }); H.text(ctx, '0,50', cb.x + cb.w, cb.y + 20, { size: 10, mono: true, col: '#999', align: 'right' });
+        const L = schmid(S.ax), a = L[0];
+        // 3D-Würfel
+        const P0 = H.cam(S.yaw, S.pitch, Math.min(w * .5, h) / 2.3, w * .73, h * .42, 6); const P = v => P0([v[0], v[2], v[1]]);
+        cube(ctx, P); planeIn(ctx, P, a.n, VI); const b = nz(a.d).map(x => x * .45 * a.sgn); const q0 = P(b.map(x => -x)), q1 = P(b); H.arrow(ctx, q0.x, q0.y, q1.x, q1.y, GO, 4, 12);
+        const ax = S.ax.map(x => x * .95); const z0 = P(ax.map(x => -x)), z1 = P(ax); H.arrow(ctx, z0.x, z0.y, z1.x, z1.y, RE, 2.5, 10); H.arrow(ctx, z1.x, z1.y, z0.x, z0.y, RE, 2.5, 10); H.text(ctx, 'σ', z1.x + 8, z1.y, { col: RE, w: 700, size: 15 });
+        // Tabelle Top 5
+        const tx = w * .5, ty = h * .74; H.text(ctx, 'System', tx, ty, { col: '#888', size: 11, mono: true }); H.text(ctx, 'φ', tx + 170, ty, { col: '#888', size: 11, mono: true }); H.text(ctx, 'λ', tx + 225, ty, { col: '#888', size: 11, mono: true }); H.text(ctx, 'm', tx + 280, ty, { col: '#888', size: 11, mono: true });
+        L.slice(0, 5).forEach((s, i) => { const y = ty + 20 + i * 19, on = Math.abs(s.m - a.m) < 2e-3; const c = on ? '#fff' : '#9a9aa6';
+          H.text(ctx, s.L + ': ' + mi(s.n) + md(s.d), tx, y, { mono: true, size: 12, col: c }); H.text(ctx, H.fmt(s.phi, 1) + '°', tx + 170, y, { mono: true, size: 12, col: c }); H.text(ctx, H.fmt(s.lam, 1) + '°', tx + 225, y, { mono: true, size: 12, col: c });
+          ctx.fillStyle = on ? GO : 'rgba(255,255,255,.2)'; ctx.fillRect(tx + 280, y - 5, s.m * 160, 10); H.text(ctx, H.fmt(s.m, 3), tx + 285 + s.m * 160, y, { mono: true, size: 11, col: c }); });
+        const nAct = L.filter(s => s.m > a.m - 2e-3).length; const tau = a.m * S.sig;
+        A.readout([['Zugachse', '[' + S.ax.map(x => H.fmt(x / Math.max(...S.ax.map(Math.abs)), 2)).join(' ') + ']'], ['m_max', H.fmt(a.m, 3), true], ['aktive Systeme', nAct + (nAct > 1 ? ' (Mehrfachgleitung)' : ' (Einfachgleitung)')], ['τ_RSS', H.fmt(tau, 2) + ' MPa'], ['σ_F = τ_c/m', H.fmt(S.tc / a.m, 2) + ' MPa', true], ['Zustand', tau >= S.tc ? 'gleitet ✓' : 'elastisch']]);
+      } },
+    { id: 'drei-bereiche', name: 'Drei-Bereichs-Kurve',
+      info: `<p>Verfestigungskurve eines kfz-Einkristalls in Einfachgleitorientierung:</p>
+        <p><b>I · Easy Glide:</b> Nur ein Gleitsystem ist aktiv, Versetzungen laufen weit. Kleine Verfestigung θ_I ≈ G/3000 bis G/10⁴.</p>
+        <p><b>II · linear:</b> Sekundäre Systeme werden aktiv, es bilden sich Lomer-Cottrell-Locks und Versetzungsnetzwerke. θ_II ≈ G/300 und kaum temperaturabhängig.</p>
+        <p><b>III · parabolisch:</b> Dynamische Erholung durch <b>Quergleiten</b> von Schraubenversetzungen. τ_III sinkt mit steigender Temperatur und steigender Stapelfehlerenergie γ.</p>
+        <p class="tip">Bei Orientierungen nahe [001] oder [111] (Mehrfachgleitung) fällt Bereich I weg. Polykristalle zeigen ihn ebenfalls nicht.</p>`,
+      setup(ui) { ui.slider('T', 'Temperatur T / T_m', .05, .6, .01, .2, v => H.fmt(v, 2)); ui.slider('sfe', 'Stapelfehlerenergie γ (mJ/m²)', 15, 170, 1, 45, v => v); ui.slider('ori', 'Orientierung: Abstand zur Dreiecksmitte', 0, 1, .01, .1, v => H.fmt(v, 2)); ui.slider('gam', 'Abgleitung γ_s', 0, .8, .005, .35, v => H.fmt(v, 3)); ui.toggle('cmp', 'Vergleich: Mehrfachgleitung', false); },
+      draw(ctx, w, h, S, A) {
+        const G = 48000, tau0 = .6; const g1 = .12 * (1 - S.ori) ** 1.5 + .005, th1 = G / 5000, th2 = G / 300;
+        const tIII = 18 * (1 - S.T * 1.15) * Math.pow(45 / S.sfe, .55) + 2; // MPa
+        const mk = g1 => gs => { if (gs <= g1) return tau0 + th1 * gs; const t1 = tau0 + th1 * g1; const tl = t1 + th2 * (gs - g1); if (tl <= tIII) return tl; const g3 = g1 + (tIII - t1) / th2; const k = .06; return tIII + th2 * k * (Math.sqrt(1 + 2 * (gs - g3) / k) - 1); }; const curve = mk(g1);
+        const R = { x: 70, y: 30, w: w - 110, h: h - 80 }; const ym = Math.max(curve(.8) * 1.15, 30);
+        const p = H.plot(ctx, R, { x0: 0, x1: .8, y0: 0, y1: ym }).axes({ xl: 'Abgleitung γ_s', yl: 'τ (MPa)', frame: true });
+        const t1 = tau0 + th1 * g1, g3 = g1 + Math.max(0, tIII - t1) / th2;
+        [[0, g1, 'rgba(92,157,226,.10)', 'I'], [g1, g3, 'rgba(233,185,73,.10)', 'II'], [g3, .8, 'rgba(239,106,76,.10)', 'III']].forEach(([a, b, c, l]) => { if (b <= a) return; ctx.fillStyle = c; ctx.fillRect(p.X(a), R.y, p.X(b) - p.X(a), R.h); H.text(ctx, l, (p.X(a) + p.X(b)) / 2, R.y + 18, { align: 'center', w: 700, size: 16, col: '#ddd' }); });
+        p.line(curve, VI, 3, 500);
+        if (S.cmp) { p.line(mk(0), 'rgba(255,255,255,.45)', 2, 300, [6, 5]); H.text(ctx, 'Mehrfachgleitung (ohne Bereich I)', p.X(.45), p.Y(mk(0)(.45)) - 14, { col: '#bbb', size: 11 }); }
+        const y = curve(S.gam); ctx.fillStyle = GO; ctx.beginPath(); ctx.arc(p.X(S.gam), p.Y(y), 7, 0, 7); ctx.fill();
+        const stage = S.gam <= g1 ? 'I – Easy Glide' : S.gam <= g3 ? 'II – linear' : 'III – dyn. Erholung';
+        const dd = 1e-4, th = (curve(S.gam + dd) - curve(S.gam)) / dd;
+        A.readout([['Bereich', stage, true], ['τ', H.fmt(y, 1) + ' MPa'], ['θ = dτ/dγ', H.fmt(th, 0) + ' MPa'], ['θ / G', '1 / ' + H.fmt(G / th, 0)], ['τ_III', H.fmt(tIII, 1) + ' MPa'], ['Ende Bereich I', 'γ_s = ' + H.fmt(g1, 3)]]);
+      } },
+    { id: 'orowan', name: 'Orowan-Gleichung',
+      info: `<p>Plastische Verformung entsteht durch bewegte Versetzungen. Jede Versetzung, die den Kristall ganz durchläuft, verschiebt ihn um b:</p>
+        <span class="f">γ = ρ_m · b · x̄      ε̇ = ρ_m · b · v̄</span>
+        <p>ρ_m: Dichte <b>beweglicher</b> Versetzungen (m⁻²), v̄: mittlere Geschwindigkeit. Für Normaldehnung kommt der Schmid-Faktor dazu: ε̇ ≈ m·ρ_m·b·v̄.</p>
+        <p class="tip">Typisch: geglüht ρ ≈ 10¹⁰–10¹² m⁻², stark kaltverformt ρ ≈ 10¹⁵–10¹⁶ m⁻².</p>`,
+      setup(ui, S) { ui.slider('lr', 'log₁₀ ρ_m (m⁻²)', 8, 16, .1, 12, v => '10^' + H.fmt(v, 1)); ui.slider('lv', 'log₁₀ v̄ (m/s)', -9, 1, .1, -4, v => '10^' + H.fmt(v, 1)); ui.slider('b', 'b (nm)', .2, .35, .001, .256, v => H.fmt(v, 3)); ui.slider('m', 'Schmid-Faktor m', .1, .5, .01, .5, v => H.fmt(v, 2)); S.t = 0; S.disl = null; },
+      tick(dt, S) { S.t += dt; return true; },
+      draw(ctx, w, h, S, A) {
+        const rho = 10 ** S.lr, v = 10 ** S.lv, b = S.b * 1e-9; const g = rho * b * v, e = S.m * g;
+        const n = Math.round(H.clamp((S.lr - 7) * 4, 3, 40)); if (!S.disl || S.disl.length !== n) { const r = H.rng(7); S.disl = [...Array(n)].map(() => [r(), r(), r() < .5 ? 1 : -1]); }
+        const box = { x: 40, y: 40, w: w * .58, h: h - 110 }; const sh = Math.min(.35, ((S.t * Math.min(1, (S.lv + 9) / 10)) % 6) / 6 * .35) * box.h;
+        ctx.save(); ctx.beginPath(); ctx.moveTo(box.x, box.y + box.h); ctx.lineTo(box.x + box.w, box.y + box.h); ctx.lineTo(box.x + box.w + sh, box.y); ctx.lineTo(box.x + sh, box.y); ctx.closePath();
+        ctx.fillStyle = 'rgba(144,133,233,.10)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.stroke(); ctx.clip();
+        const sp = (S.lv + 9) / 10 * .25;
+        S.disl.forEach(([x, y, s], i) => { const yy = box.y + box.h * (1 - y); const xx = box.x + ((x + S.t * sp * s + 10) % 1) * box.w + sh * y; ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.beginPath(); ctx.moveTo(box.x + sh * y, yy); ctx.lineTo(box.x + box.w + sh * y, yy); ctx.stroke();
+          ctx.strokeStyle = s > 0 ? GO : BL; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(xx - 7, yy); ctx.lineTo(xx + 7, yy); ctx.moveTo(xx, yy); ctx.lineTo(xx, yy - 10 * s); ctx.stroke(); });
+        ctx.restore();
+        H.arrow(ctx, box.x + box.w * .3, box.y - 14, box.x + box.w * .7, box.y - 14, RE, 3); H.arrow(ctx, box.x + box.w * .7, box.y + box.h + 16, box.x + box.w * .3, box.y + box.h + 16, RE, 3);
+        H.text(ctx, 'τ', box.x + box.w * .72 + 6, box.y - 14, { col: RE, w: 700, size: 15 });
+        // rechte Spalte: Zahlen
+        const tx = w * .66, line = (l, val, y, big) => { H.text(ctx, l, tx, y, { col: '#999', size: 12 }); H.text(ctx, val, tx, y + 22, { mono: true, size: big ? 20 : 15, col: big ? '#fff' : '#ddd', w: big ? 600 : 400 }); };
+        line('Versetzungsdichte ρ_m', H.fmt(rho, 2) + ' m⁻²', h * .12); line('mittlerer Abstand 1/√ρ', H.fmt(1 / Math.sqrt(rho) * 1e6, 3) + ' µm', h * .25); line('Abgleitrate γ̇ = ρbv', H.fmt(g, 2) + ' s⁻¹', h * .38); line('Dehnrate ε̇ = m·ρbv', H.fmt(e, 2) + ' s⁻¹', h * .51, true);
+        const t1 = .01 / e; line('Zeit bis ε = 1 %', t1 < 60 ? H.fmt(t1, 2) + ' s' : t1 < 86400 ? H.fmt(t1 / 3600, 2) + ' h' : H.fmt(t1 / 86400 / 365, 2) + ' Jahre', h * .66);
+        const regime = e > 1e2 ? 'Crash / Schmieden' : e > 1e-1 ? 'Umformen' : e > 1e-5 ? 'Zugversuch (quasistatisch)' : 'Kriechen';
+        A.readout([['ε̇', H.fmt(e, 2) + ' s⁻¹', true], ['typisch für', regime], ['v̄', H.fmt(v, 2) + ' m/s']]);
+      } },
+  ]
+});
+
+</script>
+</body>
+</html>

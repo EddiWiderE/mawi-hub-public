@@ -1,0 +1,627 @@
+{
+  "stand": "2026-11-11",
+  "quelle": "Versuchseinteilung GP II WiSe 26/27 Dienstag und Mittwoch (Stand 11.11.2026), Gruppenliste vom 30.10.2026",
+  "tage": {
+    "Di": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "7"
+    ],
+    "Mi": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "16",
+      "17",
+      "W1"
+    ]
+  },
+  "versuche": {
+    "AFM": {
+      "name": "AFM",
+      "start": "13:30",
+      "ende": "17:00",
+      "ort": "L2|07 (M³), 218",
+      "quiz": "afm"
+    },
+    "XRD": {
+      "name": "XRD an Pulvern",
+      "start": "13:30",
+      "ende": "17:00",
+      "ort": "L2|01, 201",
+      "quiz": "xrd"
+    },
+    "CALPHAD": {
+      "name": "CALPHAD",
+      "start": "14:20",
+      "ende": "17:50",
+      "ort": "Computer Pool (L2|01, 227)",
+      "quiz": "calphad"
+    },
+    "Metallographie": {
+      "name": "Metallographie",
+      "start": "13:30",
+      "ende": "17:30",
+      "ort": "L2|07 (M³), 216",
+      "quiz": "metallographie"
+    },
+    "DSC": {
+      "name": "DSC",
+      "start": "13:30",
+      "ende": "17:00",
+      "ort": "L2|01, 263",
+      "quiz": "dsc"
+    },
+    "Waermeleitung": {
+      "name": "Wärmeleitung",
+      "start": "13:30",
+      "ende": "17:00",
+      "ort": "L2|01, 161",
+      "quiz": "waermeleitung",
+      "hinweis": "Kolloquium und Durchführung auf Englisch, Protokoll auf Deutsch möglich"
+    }
+  },
+  "termine": [
+    {
+      "datum": "2026-10-20",
+      "tag": "Di",
+      "versuch": "AFM",
+      "gruppen": [
+        "5"
+      ]
+    },
+    {
+      "datum": "2026-10-21",
+      "tag": "Mi",
+      "versuch": "XRD",
+      "gruppen": [
+        "11"
+      ]
+    },
+    {
+      "datum": "2026-10-27",
+      "tag": "Di",
+      "versuch": "CALPHAD",
+      "gruppen": [
+        "1",
+        "3"
+      ]
+    },
+    {
+      "datum": "2026-10-27",
+      "tag": "Di",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "4"
+      ]
+    },
+    {
+      "datum": "2026-10-27",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "2"
+      ]
+    },
+    {
+      "datum": "2026-10-28",
+      "tag": "Mi",
+      "versuch": "AFM",
+      "gruppen": [
+        "14"
+      ]
+    },
+    {
+      "datum": "2026-10-28",
+      "tag": "Mi",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "16"
+      ]
+    },
+    {
+      "datum": "2026-10-28",
+      "tag": "Mi",
+      "versuch": "XRD",
+      "gruppen": [
+        "12"
+      ]
+    },
+    {
+      "datum": "2026-11-03",
+      "tag": "Di",
+      "versuch": "DSC",
+      "gruppen": [
+        "7"
+      ]
+    },
+    {
+      "datum": "2026-11-03",
+      "tag": "Di",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "1"
+      ]
+    },
+    {
+      "datum": "2026-11-03",
+      "tag": "Di",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "5"
+      ]
+    },
+    {
+      "datum": "2026-11-03",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "3"
+      ]
+    },
+    {
+      "datum": "2026-11-04",
+      "tag": "Mi",
+      "versuch": "CALPHAD",
+      "gruppen": [
+        "11",
+        "12"
+      ],
+      "start": "13:30",
+      "ende": "17:00"
+    },
+    {
+      "datum": "2026-11-04",
+      "tag": "Mi",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "13"
+      ]
+    },
+    {
+      "datum": "2026-11-04",
+      "tag": "Mi",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "17"
+      ]
+    },
+    {
+      "datum": "2026-11-10",
+      "tag": "Di",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "2"
+      ]
+    },
+    {
+      "datum": "2026-11-10",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "4"
+      ]
+    },
+    {
+      "datum": "2026-11-11",
+      "tag": "Mi",
+      "versuch": "AFM",
+      "gruppen": [
+        "16"
+      ]
+    },
+    {
+      "datum": "2026-11-17",
+      "tag": "Di",
+      "versuch": "CALPHAD",
+      "gruppen": [
+        "5",
+        "7"
+      ]
+    },
+    {
+      "datum": "2026-11-17",
+      "tag": "Di",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "3"
+      ]
+    },
+    {
+      "datum": "2026-11-17",
+      "tag": "Di",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "1"
+      ]
+    },
+    {
+      "datum": "2026-11-17",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "14"
+      ]
+    },
+    {
+      "datum": "2026-11-18",
+      "tag": "Mi",
+      "versuch": "AFM",
+      "gruppen": [
+        "17"
+      ]
+    },
+    {
+      "datum": "2026-11-18",
+      "tag": "Mi",
+      "versuch": "DSC",
+      "gruppen": [
+        "11"
+      ]
+    },
+    {
+      "datum": "2026-11-18",
+      "tag": "Mi",
+      "versuch": "XRD",
+      "gruppen": [
+        "13"
+      ]
+    },
+    {
+      "datum": "2026-11-24",
+      "tag": "Di",
+      "versuch": "CALPHAD",
+      "gruppen": [
+        "2",
+        "4"
+      ]
+    },
+    {
+      "datum": "2026-11-25",
+      "tag": "Mi",
+      "versuch": "CALPHAD",
+      "gruppen": [
+        "14",
+        "16"
+      ],
+      "start": "13:30",
+      "ende": "17:00"
+    },
+    {
+      "datum": "2026-11-25",
+      "tag": "Mi",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "12"
+      ]
+    },
+    {
+      "datum": "2026-12-01",
+      "tag": "Di",
+      "versuch": "AFM",
+      "gruppen": [
+        "7"
+      ]
+    },
+    {
+      "datum": "2026-12-01",
+      "tag": "Di",
+      "versuch": "DSC",
+      "gruppen": [
+        "1"
+      ]
+    },
+    {
+      "datum": "2026-12-01",
+      "tag": "Di",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "3"
+      ]
+    },
+    {
+      "datum": "2026-12-01",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "5"
+      ]
+    },
+    {
+      "datum": "2026-12-02",
+      "tag": "Mi",
+      "versuch": "CALPHAD",
+      "gruppen": [
+        "13",
+        "17"
+      ],
+      "start": "13:30",
+      "ende": "17:00"
+    },
+    {
+      "datum": "2026-12-02",
+      "tag": "Mi",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "11"
+      ]
+    },
+    {
+      "datum": "2026-12-02",
+      "tag": "Mi",
+      "versuch": "XRD",
+      "gruppen": [
+        "W1"
+      ]
+    },
+    {
+      "datum": "2026-12-08",
+      "tag": "Di",
+      "versuch": "AFM",
+      "gruppen": [
+        "2"
+      ]
+    },
+    {
+      "datum": "2026-12-08",
+      "tag": "Di",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "4"
+      ]
+    },
+    {
+      "datum": "2026-12-08",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "3"
+      ]
+    },
+    {
+      "datum": "2026-12-09",
+      "tag": "Mi",
+      "versuch": "DSC",
+      "gruppen": [
+        "12"
+      ]
+    },
+    {
+      "datum": "2026-12-09",
+      "tag": "Mi",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "14"
+      ]
+    },
+    {
+      "datum": "2026-12-09",
+      "tag": "Mi",
+      "versuch": "XRD",
+      "gruppen": [
+        "16"
+      ]
+    },
+    {
+      "datum": "2026-12-15",
+      "tag": "Di",
+      "versuch": "AFM",
+      "gruppen": [
+        "1"
+      ]
+    },
+    {
+      "datum": "2026-12-15",
+      "tag": "Di",
+      "versuch": "DSC",
+      "gruppen": [
+        "3"
+      ]
+    },
+    {
+      "datum": "2026-12-15",
+      "tag": "Di",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "5"
+      ]
+    },
+    {
+      "datum": "2026-12-15",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "7"
+      ]
+    },
+    {
+      "datum": "2026-12-16",
+      "tag": "Mi",
+      "versuch": "DSC",
+      "gruppen": [
+        "13"
+      ]
+    },
+    {
+      "datum": "2026-12-16",
+      "tag": "Mi",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "11"
+      ]
+    },
+    {
+      "datum": "2026-12-16",
+      "tag": "Mi",
+      "versuch": "XRD",
+      "gruppen": [
+        "17"
+      ]
+    },
+    {
+      "datum": "2027-01-12",
+      "tag": "Di",
+      "versuch": "DSC",
+      "gruppen": [
+        "4"
+      ]
+    },
+    {
+      "datum": "2027-01-12",
+      "tag": "Di",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "2"
+      ]
+    },
+    {
+      "datum": "2027-01-13",
+      "tag": "Mi",
+      "versuch": "DSC",
+      "gruppen": [
+        "14"
+      ]
+    },
+    {
+      "datum": "2027-01-13",
+      "tag": "Mi",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "16"
+      ]
+    },
+    {
+      "datum": "2027-01-13",
+      "tag": "Mi",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "12"
+      ]
+    },
+    {
+      "datum": "2027-01-19",
+      "tag": "Di",
+      "versuch": "AFM",
+      "gruppen": [
+        "3"
+      ]
+    },
+    {
+      "datum": "2027-01-19",
+      "tag": "Di",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "7"
+      ]
+    },
+    {
+      "datum": "2027-01-19",
+      "tag": "Di",
+      "versuch": "XRD",
+      "gruppen": [
+        "1"
+      ]
+    },
+    {
+      "datum": "2027-01-20",
+      "tag": "Mi",
+      "versuch": "AFM",
+      "gruppen": [
+        "11"
+      ]
+    },
+    {
+      "datum": "2027-01-20",
+      "tag": "Mi",
+      "versuch": "Metallographie",
+      "gruppen": [
+        "17"
+      ]
+    },
+    {
+      "datum": "2027-01-20",
+      "tag": "Mi",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "13"
+      ]
+    },
+    {
+      "datum": "2027-01-26",
+      "tag": "Di",
+      "versuch": "AFM",
+      "gruppen": [
+        "4"
+      ]
+    },
+    {
+      "datum": "2027-01-26",
+      "tag": "Di",
+      "versuch": "DSC",
+      "gruppen": [
+        "2"
+      ]
+    },
+    {
+      "datum": "2027-01-27",
+      "tag": "Mi",
+      "versuch": "AFM",
+      "gruppen": [
+        "12"
+      ]
+    },
+    {
+      "datum": "2027-01-27",
+      "tag": "Mi",
+      "versuch": "DSC",
+      "gruppen": [
+        "16"
+      ]
+    },
+    {
+      "datum": "2027-01-27",
+      "tag": "Mi",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "14"
+      ]
+    },
+    {
+      "datum": "2027-02-02",
+      "tag": "Di",
+      "versuch": "DSC",
+      "gruppen": [
+        "5"
+      ]
+    },
+    {
+      "datum": "2027-02-02",
+      "tag": "Di",
+      "versuch": "Waermeleitung",
+      "gruppen": [
+        "7"
+      ]
+    },
+    {
+      "datum": "2027-02-03",
+      "tag": "Mi",
+      "versuch": "AFM",
+      "gruppen": [
+        "13"
+      ]
+    },
+    {
+      "datum": "2027-02-03",
+      "tag": "Mi",
+      "versuch": "DSC",
+      "gruppen": [
+        "17"
+      ]
+    }
+  ],
+  "mittwochsplan": false
+}

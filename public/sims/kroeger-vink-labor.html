@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kröger-Vink-Labor</title>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<script>
+window.MathJax={
+  svg:{fontCache:"local",scale:1.05},
+  startup:{typeset:false,ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{window.__mjReady=true;window.dispatchEvent(new Event("mjready"));});}}
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+<style>
+:root{
+  color-scheme:light;
+  --ink:#10203a; --ink2:#43536c; --muted:#6f7d93;
+  --surface:#f3f7fd;
+  --glass:rgba(255,255,255,.52); --glass2:rgba(255,255,255,.42); --glass3:rgba(255,255,255,.66);
+  --gb:rgba(255,255,255,.78); --gb2:rgba(255,255,255,.55); --gline:rgba(16,32,58,.10);
+  --shadow:0 12px 36px rgba(20,45,90,.12), 0 2px 6px rgba(20,45,90,.06);
+  --hi:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.35);
+  --accent:#005aa9; --accent2:#2d86e0; --accent-ink:#ffffff; --band:rgba(0,90,169,.08); --band2:rgba(90,110,140,.08);
+  --c1:#2a78d6; --c2:#eb6834; --c3:#1baf7a; --c4:#eda100; --c5:#e87ba4; --c6:#008300; --c7:#6250d6; --c8:#e34948;
+  --atM:#d4e5fb; --atMs:#2a78d6; --atX:#fbdccd; --atXs:#c4572b; --atD:#e0dbfd; --atDs:#6250d6;
+  --ok:#0f7a4b; --ok-bg:rgba(27,175,122,.16); --bad:#b4232c; --bad-bg:rgba(227,73,72,.14); --warn:#8a5f00; --warn-bg:rgba(237,161,0,.16);
+  --bg1:#c3dcff; --bg2:#dccfff; --bg3:#bff0e2; --bg0:#edf2fa;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#e8eef7; --ink2:#aab6c8; --muted:#7f8ca0; --surface:#121a27;
+    --glass:rgba(28,38,56,.50); --glass2:rgba(36,48,70,.42); --glass3:rgba(44,58,84,.60);
+    --gb:rgba(255,255,255,.14); --gb2:rgba(255,255,255,.08); --gline:rgba(255,255,255,.09);
+    --shadow:0 14px 40px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.3);
+    --hi:inset 0 1px 0 rgba(255,255,255,.14), inset 0 -1px 0 rgba(255,255,255,.04);
+    --accent:#5c9de2; --accent2:#3d7fd0; --accent-ink:#0b1320; --band:rgba(92,157,226,.12); --band2:rgba(140,160,190,.08);
+    --c1:#3987e5; --c2:#d95926; --c3:#199e70; --c4:#c98500; --c5:#d55181; --c6:#008300; --c7:#9085e9; --c8:#e66767;
+    --atM:#1d3554; --atMs:#5c9de2; --atX:#4a2a1d; --atXs:#e07a4f; --atD:#2e2858; --atDs:#9085e9;
+    --ok:#4cc48a; --ok-bg:rgba(76,196,138,.14); --bad:#f07a80; --bad-bg:rgba(240,122,128,.14); --warn:#e9b949; --warn-bg:rgba(233,185,73,.14);
+    --bg1:#14284a; --bg2:#2a1d4a; --bg3:#0f3a33; --bg0:#0a0f18;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0; color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.5; padding:0 18px 48px; min-height:100vh;
+  background:
+    radial-gradient(1100px 760px at 6% -8%, var(--bg1) 0%, transparent 62%),
+    radial-gradient(900px 700px at 100% 6%, var(--bg2) 0%, transparent 58%),
+    radial-gradient(1000px 900px at 45% 112%, var(--bg3) 0%, transparent 62%),
+    var(--bg0);
+  background-attachment:fixed}
+body.simple .adv{display:none!important}
+body:not(.simple) .simp{display:none!important}
+.wrap{max-width:1340px; margin:0 auto}
+h1,h2,h3{font-family:var(--f-display); text-wrap:balance; margin:0}
+.glass{background:var(--glass); -webkit-backdrop-filter:blur(24px) saturate(175%); backdrop-filter:blur(24px) saturate(175%); border:1px solid var(--gb); box-shadow:var(--shadow),var(--hi); border-radius:24px}
+.glass2{background:var(--glass2); border:1px solid var(--gb2); box-shadow:var(--hi); border-radius:16px}
+header.top{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; padding:16px 22px; margin:18px 0 20px}
+header.top h1{font-size:27px; font-weight:700; letter-spacing:-.01em}
+header.top .sub{color:var(--ink2); margin-top:2px}
+.eyebrow{font-family:var(--f-mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+.hright{display:grid; gap:8px; justify-items:end}
+.presets{display:flex; flex-wrap:wrap; gap:6px; align-items:center; max-width:780px; justify-content:flex-end}
+button{font:inherit; cursor:pointer; color:inherit}
+.chip{border:1px solid var(--gb); background:var(--glass2); color:var(--ink); border-radius:999px; padding:5px 13px; font-size:13px; box-shadow:var(--hi)}
+.chip:hover{background:var(--glass3)}
+.chip[aria-pressed=true]{background:var(--band); border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.layout{display:grid; grid-template-columns:330px minmax(0,1fr); gap:20px; align-items:start}
+@media (max-width:920px){.layout{grid-template-columns:1fr}}
+aside.params{padding:8px 18px 12px; position:sticky; top:12px; max-height:calc(100vh - 24px); overflow:auto}
+@media (max-width:920px){aside.params{position:static; max-height:none}}
+.pgroup{padding:12px 0; border-bottom:1px solid var(--gline); display:grid; gap:8px}
+.pgroup:last-child{border-bottom:0}
+.pgroup h3{font-size:13.5px; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:8px}
+.ctl{display:grid; grid-template-columns:1fr 84px; gap:2px 8px; align-items:center}
+.ctl label{font-size:13px; color:var(--ink2); grid-column:1/3}
+.ctl.nonum{grid-template-columns:1fr}
+body.simple #rowX .ctl, body.simple #rowM .ctl{grid-template-columns:1fr}
+.ctl input[type=range]{width:100%; accent-color:var(--accent)}
+.scale{display:flex; justify-content:space-between; font-size:11px; color:var(--muted); font-family:var(--f-mono); margin-top:-2px}
+input[type=number],input[type=text],select{font-family:var(--f-mono); font-size:12px; padding:5px 8px; border:1px solid var(--gb); border-radius:10px; background:var(--glass3); color:var(--ink); width:100%; box-shadow:var(--hi)}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+.row2 label{font-size:13px; color:var(--ink2); display:grid; gap:2px}
+.checks{display:flex; flex-wrap:wrap; gap:6px 14px}
+.checks label{display:flex; gap:6px; align-items:center; font-size:14px; cursor:pointer}
+.sw{display:inline-block; width:18px; height:3px; border-radius:2px}
+.note{font-size:12.5px; color:var(--ink2)}
+.seg{display:inline-flex; gap:2px; padding:3px; border-radius:999px; background:var(--glass2); border:1px solid var(--gb); box-shadow:var(--hi)}
+.seg button{border:0; background:transparent; padding:5px 12px; font-size:13px; color:var(--ink2); border-radius:999px}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,var(--accent2),var(--accent)); color:var(--accent-ink); font-weight:600; box-shadow:0 2px 8px rgba(0,90,169,.3), inset 0 1px 0 rgba(255,255,255,.35)}
+main{display:grid; gap:18px; min-width:0}
+.card{padding:18px}
+.card h2{font-size:17px; font-weight:600}
+.card h3{font-size:14px; font-weight:600}
+.head{display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:space-between; margin-bottom:8px}
+.scrub{display:flex; align-items:center; gap:10px; flex:1 1 300px}
+.scrub input{flex:1; accent-color:var(--accent)}
+.play{border:0; background:linear-gradient(180deg,var(--accent2),var(--accent)); color:var(--accent-ink); border-radius:999px; padding:7px 16px; font-weight:600; font-size:13px; min-width:96px; box-shadow:0 4px 14px rgba(0,90,169,.28), inset 0 1px 0 rgba(255,255,255,.35)}
+.apply{border:1px solid var(--gb); color:var(--accent); background:var(--glass2); border-radius:999px; padding:5px 12px; font-size:12.5px; font-weight:600; box-shadow:var(--hi)}
+.apply:hover{background:var(--glass3)}
+.svgbox{overflow-x:auto; border-radius:16px}
+#lat{display:block; width:100%; min-width:560px; height:auto}
+#lat text{font-family:var(--f-mono)}
+.fo{font-size:15px; color:var(--ink); line-height:1}
+.fo > span{display:inline-block; background:var(--glass3); border-radius:7px; padding:1px 4px; box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.caption{font-size:13px; color:var(--ink2); margin:8px 0 0}
+/* Formeln */
+mjx-container{color:inherit; position:relative}
+mjx-assistive-mml{position:absolute!important; top:0; left:0; clip:rect(1px,1px,1px,1px); padding:1px 0 0 0!important; border:0!important; height:1px!important; width:1px!important; overflow:hidden!important; display:block!important; user-select:none}
+.m{font-size:16px; line-height:1.9}
+.m mjx-container[jax="SVG"]{vertical-align:middle}
+.texfb{font-family:var(--f-mono); font-size:12px; color:var(--muted)}
+/* Baukasten */
+.palette{display:grid; gap:8px; margin:8px 0 12px}
+.pal-row{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.pal-row .eyebrow{min-width:88px}
+.tok{border:1px solid var(--gb); background:var(--glass2); border-radius:12px; padding:3px 10px; font-size:15px; line-height:1.6; box-shadow:var(--hi)}
+.tok:hover{border-color:var(--accent); background:var(--glass3)}
+.eqbox{display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px; min-height:70px}
+.side{display:flex; flex-wrap:wrap; gap:6px; align-items:center; flex:1 1 220px; min-height:44px; border-radius:12px; padding:4px 6px; border:1px dashed transparent}
+.side.active{background:var(--band); border-color:var(--accent)}
+.side .empty{color:var(--muted); font-size:13px}
+.term{display:inline-flex; align-items:center; gap:3px; border:1px solid var(--gb); background:var(--glass3); border-radius:12px; padding:2px 4px 2px 3px; font-size:15px; box-shadow:var(--hi)}
+.term.auto{border-style:dashed; border-color:var(--accent)}
+.term input.coef{width:40px; text-align:center; padding:3px; font-size:12px}
+.term .mini{border:0; background:none; color:var(--muted); font-family:var(--f-mono); font-size:12px; padding:0 3px; line-height:1}
+.term .mini:hover{color:var(--accent)}
+.plus{color:var(--muted)}
+.arrowbtn{border:1px solid var(--gb); background:var(--glass3); border-radius:12px; padding:4px 10px; box-shadow:var(--hi)}
+.sugg{display:grid; gap:6px; margin-top:10px}
+.sugg .srow{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:8px 12px}
+.sugg .srow .m{flex:1 1 300px; font-size:15px}
+.sugg .tag{font-family:var(--f-mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--accent)}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
+.badge{border-radius:14px; padding:7px 12px; font-size:13px; flex:1 1 200px; border:1px solid var(--gb2)}
+.badge b{display:block; font-size:13px}
+.badge.ok{background:var(--ok-bg); color:var(--ok)}
+.badge.bad{background:var(--bad-bg); color:var(--bad)}
+.badge.neutral{background:var(--band2); color:var(--ink2)}
+.badge span{color:var(--ink2); font-family:var(--f-mono); font-size:11.5px}
+.grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr)); gap:12px}
+.box{padding:10px 14px; display:grid; gap:6px; align-content:start}
+.res{font-size:16px; background:var(--band); border-radius:12px; padding:8px 12px; line-height:2; overflow-x:auto}
+.res .note{line-height:1.4}
+.btnrow{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:12px}
+.tplgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:8px; margin-top:8px}
+.tpl{text-align:left; padding:9px 12px; display:grid; gap:3px}
+.tpl:hover{border-color:var(--accent); background:var(--glass3)}
+.tpl .tn{font-size:13px; font-weight:600}
+.tpl .tg{font-family:var(--f-mono); font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
+.tpl .m{font-size:14.5px; line-height:1.8; overflow-x:auto}
+/* Zusammenfassung */
+.sumgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:10px; margin-top:8px}
+.kpi{padding:9px 13px}
+.kpi .k{font-family:var(--f-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.kpi .v{font-size:15px}
+.kpi .v.m{font-size:15.5px; overflow-x:auto}
+.lead{color:var(--ink2); max-width:88ch; margin:10px 0 0}
+.lead b{color:var(--ink)}
+/* Tabs & Charts */
+.tabs{display:inline-flex; flex-wrap:wrap; gap:2px; padding:3px; border-radius:999px; background:var(--glass2); border:1px solid var(--gb); box-shadow:var(--hi)}
+.tabbtn{border:0; background:none; color:var(--ink2); padding:7px 14px; font-weight:600; font-size:14px; border-radius:999px}
+.tabbtn[aria-selected=true]{background:var(--glass3); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.08), var(--hi)}
+.panel{padding-top:14px; display:grid; gap:14px}
+.chart{position:relative; min-width:0}
+.chart .ct{font-size:13px; font-weight:600; margin-bottom:4px; display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; align-items:center}
+.chart .ct span.r{font-weight:400; color:var(--muted); font-family:var(--f-mono); font-size:11.5px}
+.chart canvas{display:block; width:100%; height:430px; touch-action:none; cursor:crosshair}
+.endlabs{position:absolute; left:0; right:0; pointer-events:none}
+.endlabs > div{position:absolute; transform:translateY(-50%); font-size:13.5px; white-space:nowrap}
+.legend{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:14px; color:var(--ink2); margin-top:6px}
+.legend span{display:inline-flex; align-items:center; gap:6px}
+.tip{position:absolute; pointer-events:none; background:var(--glass3); -webkit-backdrop-filter:blur(18px); backdrop-filter:blur(18px); border:1px solid var(--gb); box-shadow:var(--shadow); border-radius:12px; padding:7px 10px; font-size:12px; color:var(--ink); white-space:nowrap; z-index:5}
+.tip .r{display:flex; gap:10px; align-items:center; justify-content:space-between; font-size:14px; min-height:24px}
+.tip .r b{font-family:var(--f-mono); font-weight:500; font-size:12px}
+.tip .d{width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:6px}
+.tip .h{font-family:var(--f-mono); font-size:11.5px; color:var(--ink2); margin-bottom:2px}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse; width:100%; font-size:13.5px}
+th,td{padding:6px 10px; text-align:right; border-bottom:1px solid var(--gline); white-space:nowrap}
+th{font-weight:600; color:var(--ink2); font-size:12px}
+th:first-child,td:first-child{text-align:left}
+td{font-family:var(--f-mono); font-size:12.5px; font-variant-numeric:tabular-nums}
+td.m,th.m{font-family:var(--f-body); font-size:14px; line-height:1.6}
+.reg{padding:11px 14px; display:grid; gap:6px}
+.reg.cur{border-color:var(--accent)}
+.reg h3{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap}
+.reg h3 small{font-family:var(--f-mono); font-weight:400; color:var(--muted); font-size:11.5px}
+.reg p{margin:0}
+.sys{line-height:2.3; columns:2 330px}
+.sys > div{break-inside:avoid}
+.rules{margin:6px 0 0; padding-left:20px; color:var(--ink2); display:grid; gap:4px; max-width:95ch}
+.rules b{color:var(--ink)}
+.symtab td{font-family:var(--f-body); font-size:13.5px; white-space:normal}
+.inline-ctl{display:flex; flex-wrap:wrap; gap:14px; align-items:center; font-size:13px; color:var(--ink2)}
+.inline-ctl label{display:flex; gap:6px; align-items:center}
+.inline-ctl input[type=range]{width:120px; accent-color:var(--accent)}
+.inline-ctl output{font-family:var(--f-mono); font-size:12px; color:var(--ink); min-width:36px}
+.modehint{font-size:12px; color:var(--ink2); max-width:420px; text-align:right}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+<!-- Mawi Hub: Handy-Breite -->
+<style id="mawi-anpassung">
+.layout > *, main > * { min-width: 0; }
+@media (max-width: 920px) { .layout { grid-template-columns: minmax(0, 1fr) !important; } }
+.texfb { overflow-wrap: anywhere; }
+.svgbox { overflow-x: auto; max-width: 100%; }
+@media (max-width: 640px) { #lat { min-width: 480px; } }
+</style>
+</head>
+<body class="simple">
+<div class="wrap">
+<header class="top glass">
+  <div>
+    <div class="eyebrow">MaWi III · Punktdefekte · Defektchemie (VL 3 &amp; 4)</div>
+    <h1>Kröger-Vink-Labor</h1>
+    <div class="sub">Defektreaktionen bauen und prüfen, im Gitter ablaufen lassen, Brouwer-Diagramm unter beliebigen Bedingungen</div>
+  </div>
+  <div class="hright">
+    <div class="seg" role="group" aria-label="Modus">
+      <button type="button" data-mode="simple" aria-pressed="true">Einfach</button>
+      <button type="button" data-mode="adv" aria-pressed="false">Erweitert</button>
+    </div>
+    <div class="modehint" id="modehint"></div>
+    <div class="presets" role="group" aria-label="Beispiele">
+      <span class="eyebrow">Beispiele</span>
+      <button class="chip" data-preset="mx">MX in X₂ (Übung 4)</button>
+      <button class="chip" data-preset="nacl">NaCl in Cl₂</button>
+      <button class="chip" data-preset="zro2">ZrO₂ in O₂</button>
+      <button class="chip" data-preset="cao">ZrO₂ + CaO</button>
+      <button class="chip" data-preset="ysz">YSZ (Y₂O₃)</button>
+      <button class="chip" data-preset="mgo">MgO (Schottky)</button>
+      <button class="chip" data-preset="agcl">AgCl + CdCl₂</button>
+      <button class="chip" data-preset="zno">ZnO in Zn-Dampf</button>
+      <button class="chip" data-preset="zno2">ZnO in Zn + O₂ (Übung 4b)</button>
+      <button class="chip" data-preset="ceo2">CeO₂ (Reduktion)</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="params glass" aria-label="Bedingungen">
+  <div class="pgroup">
+    <h3>Kristall<span class="m" id="formula"></span></h3>
+    <div class="row2">
+      <label>Kation M<input type="text" id="iM" maxlength="3"></label>
+      <label>Ladung (+)<input type="number" id="izM" min="1" max="5" step="1"></label>
+    </div>
+    <div class="row2">
+      <label>Anion X<input type="text" id="iX" maxlength="3"></label>
+      <label>Ladung (−)<input type="number" id="izX" min="1" max="3" step="1"></label>
+    </div>
+    <div class="note" id="crystnote"></div>
+  </div>
+
+  <div class="pgroup">
+    <h3>Atmosphäre</h3>
+    <div class="seg" role="group" aria-label="Gase (Mehrfachauswahl)">
+      <button type="button" data-gas="X2" id="gasX2" aria-pressed="true"></button>
+      <button type="button" data-gas="Mg" id="gasMg" aria-pressed="false"></button>
+    </div>
+    <div class="note">Mehrfachauswahl: beide Gase können gleichzeitig wirken.</div>
+    <div id="rowX"><div class="ctl"><label for="r-lp" id="lplab"></label><input type="range" id="r-lp" min="0" max="1000"><input class="adv" type="number" id="n-lp" step="0.1" aria-label="log Partialdruck X2"></div><div class="scale simp"><span>niedrig</span><span>mittel</span><span>hoch</span></div></div>
+    <div id="rowM"><div class="ctl"><label for="r-lpm" id="lpmlab"></label><input type="range" id="r-lpm" min="0" max="1000"><input class="adv" type="number" id="n-lpm" step="0.1" aria-label="log Partialdruck Metalldampf"></div><div class="scale simp"><span>niedrig</span><span>mittel</span><span>hoch</span></div></div>
+    <div class="ctl adv" id="rowKB"><label for="r-kb" id="kblab"></label><input type="range" id="r-kb" min="0" max="1000"><input type="number" id="n-kb" step="0.5" aria-label="log K_B"></div>
+    <div id="rowAx" style="display:flex;gap:8px;align-items:center;font-size:13px;color:var(--ink2)">Diagrammachse
+      <div class="seg" role="group" aria-label="Diagrammachse"><button type="button" data-axis="X2" id="axX2"></button><button type="button" data-axis="Mg" id="axMg"></button></div>
+    </div>
+    <div class="note" id="couple"></div>
+    <div class="row2 adv">
+      <label id="rnglab1"><span>Rechenbereich log p(X₂) von</span><input type="number" id="lpmin" step="1"></label>
+      <label>bis<input type="number" id="lpmax" step="1"></label>
+    </div>
+    <div class="note" id="plevel"></div>
+  </div>
+
+  <div class="pgroup">
+    <h3>Eigenfehlordnung</h3>
+    <select id="idis" aria-label="dominante Eigenfehlordnung">
+      <option value="AF">Anti-Frenkel (Anionen-Teilgitter)</option>
+      <option value="F">Frenkel (Kationen-Teilgitter)</option>
+      <option value="S">Schottky (Leerstellenpaare)</option>
+      <option value="AS">Anti-Schottky (Zwischengitterpaare)</option>
+      <option value="EL">elektronisch (e′ + h•)</option>
+    </select>
+    <div class="adv" style="display:grid;gap:8px">
+      <div class="ctl"><label for="r-lci">log [Ionendefekt] am stöchiometrischen Punkt</label><input type="range" id="r-lci" min="0" max="1000"><input type="number" id="n-lci" step="0.1"></div>
+      <div class="ctl"><label for="r-lce">log [e′] = log [h•] am stöchiometrischen Punkt</label><input type="range" id="r-lce" min="0" max="1000"><input type="number" id="n-lce" step="0.1"></div>
+      <div class="ctl"><label for="r-lps" id="lpslab">log p* (stöchiometrischer Punkt)</label><input type="range" id="r-lps" min="0" max="1000"><input type="number" id="n-lps" step="0.5"></div>
+      <div class="ctl"><label for="r-dm">Abstand der Minoritäts-Ionendefekte (Dekaden)</label><input type="range" id="r-dm" min="0" max="1000"><input type="number" id="n-dm" step="0.5"></div>
+    </div>
+    <div class="note" id="knote"></div>
+  </div>
+
+  <div class="pgroup">
+    <h3>Dotierung</h3>
+    <div class="checks"><label><input type="checkbox" id="idop"> Fremdkation auf M-Platz einbringen</label></div>
+    <div class="row2">
+      <label>Dotierkation D<input type="text" id="iD" maxlength="3"></label>
+      <label>Ladung (+)<input type="number" id="izD" min="1" max="6" step="1"></label>
+    </div>
+    <div class="ctl adv"><label for="r-ld">log [D] (fest eingebracht)</label><input type="range" id="r-ld" min="0" max="1000"><input type="number" id="n-ld" step="0.1"></div>
+    <div class="note" id="dopnote"></div>
+  </div>
+
+  <div class="pgroup adv">
+    <h3>Defekte im Modell</h3>
+    <div class="checks" id="defchecks"></div>
+    <div class="note">e′ und h• sind immer enthalten. Alle Defekte voll ionisiert (wie in der Vorlesung).</div>
+  </div>
+</aside>
+
+<main>
+  <section class="card glass" aria-labelledby="h-sum">
+    <div class="head"><h2 id="h-sum">Unter diesen Bedingungen</h2><button class="play" id="bdom" type="button">▶ Dominante Reaktion zeigen</button></div>
+    <div class="sumgrid" id="sumgrid"></div>
+    <p class="lead" id="sumtext"></p>
+  </section>
+
+  <section class="card glass" aria-labelledby="h-lat" id="latcard">
+    <div class="head">
+      <h2 id="h-lat">Gitter in Bewegung</h2>
+      <div class="seg" role="group" aria-label="Darstellung">
+        <button type="button" data-view="rx" aria-pressed="true">Reaktion</button>
+        <button type="button" data-view="snap" aria-pressed="false">Zustand beim aktuellen p</button>
+      </div>
+      <div class="scrub" id="scrubrow">
+        <button class="play" id="play" type="button">▶ Abspielen</button>
+        <input type="range" id="scrub" min="0" max="1000" value="1000" aria-label="Zeitpunkt der Animation">
+      </div>
+    </div>
+    <div class="svgbox glass2"><svg id="lat" viewBox="0 0 720 340" role="img" aria-label="Schematisches Ionengitter mit Defekten"></svg></div>
+    <p class="caption" id="latcap"></p>
+  </section>
+
+  <section class="card glass" aria-labelledby="h-b">
+    <div class="head">
+      <h2 id="h-b">Reaktionsbaukasten</h2>
+      <div class="seg" role="group" aria-label="Seite für neue Bausteine">
+        <button type="button" data-side="L" aria-pressed="true">→ Edukte (links)</button>
+        <button type="button" data-side="R" aria-pressed="false">→ Produkte (rechts)</button>
+      </div>
+    </div>
+    <p class="note" style="margin:0">Baustein anklicken, er landet auf der markierten Seite. Koeffizient im Feld ändern (auch 1/2), Ladung mit − / +, entfernen mit ×. Sobald du eine Seite änderst, schlägt das Tool eine passende Gegenseite vor. Ist die Gegenseite leer, wird der Vorschlag gleich eingesetzt (gestrichelt umrandet).</p>
+    <div class="palette" id="palette"></div>
+    <div class="eqbox glass2">
+      <div class="side active" id="sideL" data-side="L"></div>
+      <button class="arrowbtn" id="arrow" type="button" title="Gleichgewicht oder irreversibel"></button>
+      <div class="side" id="sideR" data-side="R"></div>
+    </div>
+    <div class="sugg" id="sugg"></div>
+    <div class="badges" id="checks"></div>
+    <div class="grid2">
+      <div class="box glass2"><h3>Massenwirkungsgesetz</h3><div class="res m" id="mwg"></div></div>
+      <div class="box glass2"><h3>Schottky-Notation (Bauelemente)</h3><div class="res m" id="schottky"></div></div>
+    </div>
+    <div class="btnrow">
+      <button class="play" id="banim" type="button">▶ Im Gitter animieren</button>
+      <button class="apply" id="bswap" type="button">Seiten tauschen</button>
+      <button class="apply" id="bclear" type="button">Leeren</button>
+    </div>
+    <h3 style="margin-top:18px">Mögliche Reaktionen für <span class="m" id="tplformula"></span></h3>
+    <div class="tplgrid" id="tpls"></div>
+  </section>
+
+  <section class="card glass">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tabbtn" role="tab" data-tab="brouwer" aria-selected="true">Brouwer-Diagramm</button>
+      <button class="tabbtn" role="tab" data-tab="deriv" aria-selected="false">Herleitung (Brouwer-Näherung)</button>
+      <button class="tabbtn" role="tab" data-tab="cond" aria-selected="false">Leitfähigkeit</button>
+    </div>
+    <div class="panel" data-panel="brouwer">
+      <div class="chart" id="c-br"><div class="ct" id="brtitle"></div><canvas></canvas><div class="endlabs"></div><div class="legend"></div><div class="tip" hidden></div></div>
+      <div class="checks"><label><input type="checkbox" id="showslope" checked> Steigungen im Diagramm</label></div>
+      <div class="tblwrap"><table id="slopetab"></table></div>
+    </div>
+    <div class="panel" data-panel="deriv" hidden>
+      <div id="deriv" style="display:grid;gap:10px"></div>
+    </div>
+    <div class="panel" data-panel="cond" hidden>
+      <p class="lead m" style="margin:0" id="condlead"></p>
+      <div class="inline-ctl adv">
+        <label>log μ(e′) <input type="range" id="mue" min="-6" max="2" step="0.5"><output id="omue"></output></label>
+        <label>log μ(h•) <input type="range" id="muh" min="-6" max="2" step="0.5"><output id="omuh"></output></label>
+        <label>log μ(Ionen) <input type="range" id="mui" min="-8" max="0" step="0.5"><output id="omui"></output></label>
+      </div>
+      <div class="chart" id="c-cond"><div class="ct" id="condtitle"></div><canvas></canvas><div class="endlabs"></div><div class="legend"></div><div class="tip" hidden></div></div>
+    </div>
+  </section>
+
+  <section class="card glass" aria-labelledby="h-r">
+    <h2 id="h-r">Regeln &amp; Notation</h2>
+    <div class="grid2" style="margin-top:8px">
+      <div>
+        <h3>Regeln der Defektchemie (VL 3)</h3>
+        <ol class="rules">
+          <li><b>Platzverhältnis:</b> Die Zahl der M- und X-Plätze bleibt im Verhältnis a : b. Die Gesamtzahl darf sich ändern.</li>
+          <li><b>Leerstellen</b> erzeugen oder vernichten Gitterplätze, nur unter Wahrung von Regel 1.</li>
+          <li><b>Massenerhaltung:</b> Die unteren Indizes sind Plätze und zählen nicht als Masse.</li>
+          <li><b>Ladungsneutralität:</b> Beide Seiten haben dieselbe effektive Gesamtladung. Mit der Umgebung werden nur neutrale Teilchen ausgetauscht.</li>
+          <li><b>Oberflächenplätze</b> werden nicht extra geschrieben. Wandert M an die Oberfläche, steigt die Zahl der M-Plätze.</li>
+          <li><b>Dotierreaktionen</b> sind irreversibel (→) und werden nicht als MWG geschrieben. [D] geht als Konstante in die Neutralität ein (C-Regel, VL 4).</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Symbole für <span class="m" id="symformula"></span></h3>
+        <div class="tblwrap"><table class="symtab" id="symtab"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</div>
+
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const RAW=String.raw;
+
+/* ===================== LaTeX (MathJax, SVG) ===================== */
+const TXC=new Map();
+function K(tex,disp=false){
+  if(!window.__mjReady||!window.MathJax||!MathJax.tex2svg) return `<span class="texfb">${esc(tex)}</span>`;
+  const key=(disp?"D":"I")+tex; let h=TXC.get(key);
+  if(h===undefined){ try{ h=MathJax.tex2svg(tex,{display:disp}).outerHTML; }catch(e){ h=`<span class="texfb">${esc(tex)}</span>`; } TXC.set(key,h); }
+  return h;
+}
+const rm=s=>RAW`\mathrm{${s}}`;
+const txtT=s=>RAW`\mathrm{${s.replace(/(\d+)/g,"_{$1}")}}`;
+function chgT(q){ if(q===0) return RAW`\times`; if(q>0) return RAW`\bullet`.repeat(q); return RAW`\prime`.repeat(-q); }
+function chgU(q){ if(q===0) return "×"; if(q>0) return "•".repeat(q); return ["","′","″","‴","⁗"][-q]||"′".repeat(-q); }
+
+/* ===================== Brüche ===================== */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a||1;}
+function lcm(a,b){return a/gcd(a,b)*b;}
+class F{
+  constructor(n,d=1){ if(d===0)d=1; if(d<0){n=-n;d=-d;} const g=gcd(n,d); this.n=Math.round(n/g); this.d=Math.round(d/g); }
+  add(o){o=FF(o);return new F(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){o=FF(o);return new F(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){o=FF(o);return new F(this.n*o.n,this.d*o.d);}
+  div(o){o=FF(o);return new F(this.n*o.d,this.d*o.n);}
+  neg(){return new F(-this.n,this.d);}
+  get v(){return this.n/this.d;}
+  eq(o){o=FF(o);return this.n===o.n&&this.d===o.d;}
+  txt(){const s=this.n<0?"−":"";const n=Math.abs(this.n);return this.d===1?s+n:s+n+"/"+this.d;}
+  stxt(){return this.n>0?"+"+this.txt():this.txt();}
+  tex(){const s=this.n<0?"-":"";const n=Math.abs(this.n);return this.d===1?s+n:RAW`${s}\frac{${n}}{${this.d}}`;}
+}
+const FF=v=>v instanceof F?v:new F(v,1);
+const F0=()=>new F(0);
+function parseF(s){
+  s=String(s).trim().replace(",",".").replace("½","1/2");
+  if(!s) return null;
+  if(s.includes("/")){const [p,q]=s.split("/").map(Number); if(Number.isInteger(p)&&Number.isInteger(q)&&q!==0) return new F(p,q); return null;}
+  const v=Number(s); if(!isFinite(v)) return null;
+  for(let d=1;d<=12;d++){const n=Math.round(v*d); if(Math.abs(n/d-v)<1e-9) return new F(n,d);}
+  return null;
+}
+const coefT=c=>c.eq(1)?"":(c.d===1?c.n+RAW`\,`:RAW`\tfrac{${c.n}}{${c.d}}\,`);
+const SUPC={"-":"⁻","−":"⁻","+":"⁺","/":"ᐟ","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+const SUBC={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉"};
+const uniSup=s=>[...String(s)].map(c=>SUPC[c]||c).join("");
+const uniSub=s=>[...String(s)].map(c=>SUBC[c]||c).join("");
+const uniSubF=s=>s.replace(/\d+/g,m=>uniSub(m));
+function num(v,d=2){return isFinite(v)?v.toLocaleString("de-DE",{maximumFractionDigits:d,minimumFractionDigits:0}):"–";}
+const numT=(v,d=1)=>num(v,d).replace("-","-").replace(",","{,}");
+const pow10T=l=>RAW`10^{${numT(l,1)}}`;
+
+/* ===================== Zustand ===================== */
+const DEF={mode:"simple",M:"M",zM:1,X:"X",zX:1,gX:true,gM:false,axis:"X2",lKB:-15,lp:-10,lpmin:-30,lpmax:10,dis:"AF",lci:-5,lce:-8,lps:-10,dm:4,dop:false,D:"D",zD:2,ld:-4,
+  inc:{VX:true,Xi:true,VM:true,Mi:true},mue:0,muh:-0.5,mui:-3,showSlope:true};
+const PRESETS={
+  mx:{tpl:"red"},
+  nacl:{M:"Na",X:"Cl",zM:1,zX:1,lci:-5,lce:-8.5,lps:-8, tpl:"af"},
+  zro2:{M:"Zr",X:"O",zM:4,zX:2,lci:-4,lce:-9,lps:-8,lpmin:-35,lpmax:15, tpl:"af"},
+  cao:{M:"Zr",X:"O",zM:4,zX:2,lci:-4.5,lce:-9,lps:-8,lpmin:-40,lpmax:15,dop:true,D:"Ca",zD:2,ld:-3.5, tpl:"dop-VX"},
+  ysz:{M:"Zr",X:"O",zM:4,zX:2,lci:-4.5,lce:-9,lps:-8,lpmin:-35,lpmax:15,dop:true,D:"Y",zD:3,ld:-2.5, tpl:"dop-VX"},
+  mgo:{M:"Mg",X:"O",zM:2,zX:2,dis:"S",lci:-5,lce:-9,lps:-8,lpmin:-35,lpmax:15, tpl:"schottky"},
+  agcl:{M:"Ag",X:"Cl",zM:1,zX:1,dis:"F",lci:-4,lce:-9,lps:-6,dop:true,D:"Cd",zD:2,ld:-3, tpl:"dop-VM"},
+  zno:{M:"Zn",X:"O",zM:2,zX:2,dis:"F",lci:-6,lce:-6.5,lps:-6,gX:false,gM:true,lpmin:-30,lpmax:10, tpl:"mgas"},
+  zno2:{M:"Zn",X:"O",zM:2,zX:2,dis:"F",lci:-6,lce:-6.5,lps:-6,gX:true,gM:true,axis:"X2",lKB:-8,lpmin:-30,lpmax:10,lp:-14, tpl:"MiX2"},
+  ceo2:{M:"Ce",X:"O",zM:4,zX:2,dis:"AF",lci:-6,lce:-7,lps:-6,lpmin:-30,lpmax:10,lp:-22, tpl:"red"}
+};
+const S=JSON.parse(JSON.stringify(DEF));
+const AB=()=>{const g=gcd(S.zM,S.zX);return {a:S.zX/g,b:S.zM/g};};
+const DC=()=>{const g=gcd(S.zD,S.zX);return {c:S.zX/g,d:S.zD/g};};
+const formula=()=>{const {a,b}=AB();return S.M+(a>1?a:"")+S.X+(b>1?b:"");};
+const dopFormula=()=>{const {c,d}=DC();return S.D+(c>1?c:"")+S.X+(d>1?d:"");};
+const simple=()=>S.mode==="simple";
+
+/* ===================== Bausteine ===================== */
+function spec(k){
+  const m=S.zM,x=S.zX,{a,b}=AB(),M=S.M,X=S.X,D=S.D;
+  switch(k){
+    case "MM":return{base:M,site:M,q0:0,cat:"reg",at:{M:1},si:[1,0],name:`${M} auf ${M}-Platz (regulär)`};
+    case "XX":return{base:X,site:X,q0:0,cat:"reg",at:{X:1},si:[0,1],name:`${X} auf ${X}-Platz (regulär)`};
+    case "Vi":return{base:"V",site:"i",q0:0,cat:"reg",at:{},si:[0,0],name:"unbesetzter Zwischengitterplatz"};
+    case "VM":return{base:"V",site:M,q0:-m,cat:"def",at:{},si:[1,0],name:"Kationenleerstelle"};
+    case "VX":return{base:"V",site:X,q0:x,cat:"def",at:{},si:[0,1],name:"Anionenleerstelle"};
+    case "Mi":return{base:M,site:"i",q0:m,cat:"def",at:{M:1},si:[0,0],name:"Zwischengitterkation"};
+    case "Xi":return{base:X,site:"i",q0:-x,cat:"def",at:{X:1},si:[0,0],name:"Zwischengitteranion"};
+    case "MX":return{base:M,site:X,q0:m+x,cat:"def",at:{M:1},si:[0,1],name:`Antistrukturatom: ${M} auf ${X}-Platz`};
+    case "XM":return{base:X,site:M,q0:-(m+x),cat:"def",at:{X:1},si:[1,0],name:`Antistrukturatom: ${X} auf ${M}-Platz`};
+    case "DM":return{base:D,site:M,q0:S.zD-m,cat:"def",at:{D:1},si:[1,0],name:`Dotieratom ${D} auf ${M}-Platz`};
+    case "e":return{base:"e",site:"",q0:-1,cat:"el",at:{},si:[0,0],name:"Elektron im Leitungsband"};
+    case "h":return{base:"h",site:"",q0:1,cat:"el",at:{},si:[0,0],name:"Loch im Valenzband"};
+    case "X2":return{txt:X+"2(g)",q0:0,cat:"gas",at:{X:2},si:[0,0],name:"Gasphase"};
+    case "Mg":return{txt:M+"(g)",q0:0,cat:"gas",at:{M:1},si:[0,0],name:"Metalldampf"};
+    case "host":return{txt:formula()+"(s)",q0:0,cat:"solid",at:{M:a,X:b},si:[a,b],name:"Wirtsverbindung (neue Formeleinheit an der Oberfläche)"};
+    case "dop":{const {c,d}=DC();return{txt:dopFormula()+"(s)",q0:0,cat:"dop",at:{D:c,X:d},si:[0,0],name:"Dotierverbindung"};}
+  }
+  return null;
+}
+function spT(k,q){
+  const sp=spec(k); if(!sp) return "?";
+  if(sp.txt) return txtT(sp.txt);
+  if(sp.cat==="el") return RAW`${rm(sp.base)}^{${chgT(q)}}`;
+  return RAW`${rm(sp.base)}_{${rm(sp.site)}}^{${chgT(q)}}`;
+}
+const termT=t=>coefT(t.c)+spT(t.k,t.q);
+function arrowT(rx){
+  if(rx.arrow==="irr") return rx.L.some(t=>t.k==="dop")?RAW`\;\xrightarrow{${txtT(formula())}}\;`:RAW`\;\longrightarrow\;`;
+  return RAW`\;\rightleftharpoons\;`;
+}
+function rxT(rx){
+  const side=a=>a.length?a.map(termT).join(" + "):"0";
+  return side(rx.L)+arrowT(rx)+side(rx.R);
+}
+const T=(k,c=1,q)=>({k,c:FF(c),q:q===undefined?spec(k).q0:q});
+const cloneSide=a=>a.map(t=>({k:t.k,c:new F(t.c.n,t.c.d),q:t.q}));
+const cloneRx=rx=>({arrow:rx.arrow,L:cloneSide(rx.L),R:cloneSide(rx.R)});
+function integerize(rx){
+  let l=1; for(const t of [...rx.L,...rx.R]) l=lcm(l,t.c.d);
+  if(l>1) for(const t of [...rx.L,...rx.R]) t.c=t.c.mul(l);
+  return rx;
+}
+
+/* ===================== Vorlagen ===================== */
+function templates(){
+  const m=S.zM,x=S.zX,{a,b}=AB(),X=S.X,M=S.M,out=[];
+  const add=(id,grp,name,rx,desc)=>out.push({id,grp,name,rx,desc});
+  add("schottky","intern","Schottky-Defekt",{arrow:"eq",L:[T("MM",a),T("XX",b)],R:[T("VM",a),T("VX",b),T("host")]},"Kation-Anion-Leerstellenpaar, Material wandert an die Oberfläche");
+  add("frenkel","intern","Frenkel-Defekt (Kationenteilgitter)",{arrow:"eq",L:[T("MM"),T("Vi")],R:[T("VM"),T("Mi")]},"Kation springt auf einen Zwischengitterplatz");
+  add("af","intern","Anti-Frenkel-Defekt (Anionenteilgitter)",{arrow:"eq",L:[T("XX"),T("Vi")],R:[T("VX"),T("Xi")]},"Anion springt auf einen Zwischengitterplatz");
+  add("as","intern","Anti-Schottky-Defekt",{arrow:"eq",L:[T("host"),T("Vi",a+b)],R:[T("Mi",a),T("Xi",b)]},"Zwischengitterpaar aus Oberflächenmaterial (kein exp. Nachweis)");
+  add("band","intern","Band-Band-Anregung",{arrow:"eq",L:[],R:[T("e"),T("h")]},"Elektron vom Valenz- ins Leitungsband");
+  if(S.gX){
+    add("red","extern",`Reduktion: ${X} an die Gasphase`,{arrow:"eq",L:[T("XX")],R:[T("VX"),T("e",x),T("X2",new F(1,2))]},"Anionenleerstellen + Elektronen, n-Leitung (niedriger p)");
+    add("oxXi","extern",`Oxidation: ${X} auf Zwischengitter`,{arrow:"eq",L:[T("X2",new F(1,2)),T("Vi")],R:[T("Xi"),T("h",x)]},"Zwischengitteranionen + Löcher, p-Leitung (hoher p)");
+    add("oxVM","extern",`Oxidation: Einbau von ${X}, Kationenleerstellen`,{arrow:"eq",L:[T("X2",new F(b,2))],R:[T("XX",b),T("VM",a),T("h",a*m)]},"neue Gitterplätze, Metallunterschuss, p-Leitung");
+    add("redMi","extern",`Reduktion: Metallüberschuss auf Zwischengitter`,{arrow:"eq",L:[T("MM",a),T("XX",b)],R:[T("Mi",a),T("e",a*m),T("X2",new F(b,2))]},"Zwischengitterkationen + Elektronen, n-Leitung");
+  }
+  if(S.gM){
+    add("mgas","extern-M",`Einbau aus ${M}-Dampf auf Zwischengitter`,{arrow:"eq",L:[T("Mg"),T("Vi")],R:[T("Mi"),T("e",m)]},`z. B. ZnO in Zn-Dampf: ${M}₁₊ₓ${X}, n-Leiter`);
+    add("mgVX","extern-M",`Einbau aus ${M}-Dampf auf regulären Plätzen`,{arrow:"eq",L:[T("Mg",a)],R:[T("MM",a),T("VX",b),T("e",a*m)]},`neue Gitterplätze, auf dem ${X}-Teilgitter bleiben Leerstellen: n-Leitung`);
+    add("mgVM","extern-M",`Abdampfen von ${M}`,{arrow:"eq",L:[T("MM")],R:[T("VM"),T("h",m),T("Mg")]},`${M} verlässt den Kristall: Kationenleerstellen + Löcher, p-Leitung`);
+    add("mgXi","extern-M",`Abdampfen von ${M}, ${X} auf Zwischengitter`,{arrow:"eq",L:[T("MM",a),T("XX",b)],R:[T("Mg",a),T("Xi",b),T("h",a*m)]},`Gitterplätze verschwinden, übriges ${X} geht ins Zwischengitter: p-Leitung`);
+  }
+  if(S.gX&&S.gM){
+    add("form","beide",`Bildungsgleichgewicht aus beiden Gasen`,{arrow:"eq",L:[T("Mg",a),T("X2",new F(b,2))],R:[T("host")]},`koppelt die Drücke: p(${M})${a>1?uniSup(a):""}·p(${X}₂)${uniSup(new F(b,2).txt())} = K_B`);
+    add("MiX2","beide",`${X}₂ baut Zwischengitter-${M} ab`,{arrow:"eq",L:[T("Mi",a),T("e",a*m),T("X2",new F(b,2))],R:[T("MM",a),T("XX",b)]},`Übung 4b: Sauerstoff zehrt den Zn-Überschuss auf`);
+    add("VXfill","beide",`${X}₂ füllt Anionenleerstellen`,{arrow:"eq",L:[T("X2",new F(1,2)),T("VX"),T("e",x)],R:[T("XX")]},`Rückreaktion der Reduktion: Elektronen werden verbraucht`);
+    add("VMfill","beide",`${M}-Dampf füllt Kationenleerstellen`,{arrow:"eq",L:[T("Mg"),T("VM"),T("h",m)],R:[T("MM")]},`Löcher werden verbraucht, p-Leitung sinkt`);
+  }
+  if(x>=1) add("ion","ionisierung","Ionisierung der Anionenleerstelle",{arrow:"eq",L:[T("VX",1,0)],R:[T("VX"),T("e",x)]},"neutrale Leerstelle gibt Elektronen ab (Donator)");
+  if(m>=1) add("ionM","ionisierung","Ionisierung der Kationenleerstelle",{arrow:"eq",L:[T("VM",1,0)],R:[T("VM"),T("h",m)]},"neutrale Leerstelle nimmt Elektronen auf (Akzeptor)");
+  for(const d of dopTemplates()) out.push(d);
+  return out;
+}
+function dopTemplates(){
+  if(!S.dop) return [];
+  const m=S.zM,{a,b}=AB(),{c,d}=DC(),r=new F(b,a),q=S.zD-m,cr=r.mul(c),dd=FF(d),out=[];
+  const X=S.X,M=S.M,D=S.D;
+  const mk=(id,name,rx,desc)=>out.push({id,grp:"Dotierung",name,rx:integerize(rx),desc});
+  if(q===0) mk("dop-iso",`isovalenter Einbau von ${D}`,{arrow:"irr",L:[T("dop")],R:[T("DM",c),T("XX",d)]},"keine Ladungskompensation nötig");
+  if(cr.v>dd.v) mk("dop-VX",`Dotierung, Kompensation über V${X}`,{arrow:"irr",L:[T("dop")],R:[T("DM",c),T("XX",d),T("VX",cr.sub(dd))]},"Akzeptor: Anionenleerstellen steigen (z. B. YSZ, CaO in ZrO₂ → Ionenleitung)");
+  if(dd.v>cr.v) mk("dop-Xi",`Dotierung, Kompensation über ${X}ᵢ`,{arrow:"irr",L:[T("dop")],R:[T("DM",c),T("XX",cr),T("Xi",dd.sub(cr))]},"Donor: Zwischengitteranionen (meist energetisch ungünstiger)");
+  const dr=dd.div(r); if(dr.v>c) mk("dop-VM",`Dotierung, Kompensation über V${M}`,{arrow:"irr",L:[T("dop")],R:[T("DM",c),T("XX",d),T("VM",dr.sub(c))]},"Donor: Kationenleerstellen (z. B. CdCl₂ in AgCl, CaCl₂ in NaCl)");
+  if(q>0&&S.gX) mk("dop-el",`Dotierung, Kompensation über e′`,{arrow:"irr",L:[T("dop")],R:[T("DM",c),T("XX",cr),T("X2",dd.sub(cr).div(2)),T("e",c*q)]},`Donor: überschüssiges ${X} geht ins Gas, Elektronen bleiben (n-Dotierung)`);
+  if(q<0&&S.gX) mk("dop-el",`Dotierung, Kompensation über h•`,{arrow:"irr",L:[T("dop"),T("X2",cr.sub(dd).div(2))],R:[T("DM",c),T("XX",cr),T("h",-c*q)]},`Akzeptor: ${X} aus dem Gas, Löcher (p-Dotierung)`);
+  return out;
+}
+const tplById=id=>templates().find(t=>t.id===id);
+
+/* ===================== Analyse einer Reaktion ===================== */
+function sideSums(arr){
+  const at={},si=[F0(),F0()]; let ch=F0();
+  for(const t of arr){ const sp=spec(t.k); for(const el in sp.at) at[el]=(at[el]||F0()).add(t.c.mul(sp.at[el])); si[0]=si[0].add(t.c.mul(sp.si[0])); si[1]=si[1].add(t.c.mul(sp.si[1])); ch=ch.add(t.c.mul(t.q)); }
+  return {at,si,ch};
+}
+function analyze(rx){
+  const {a,b}=AB(), A=sideSums(rx.L), B=sideSums(rx.R);
+  const els=[...new Set([...Object.keys(A.at),...Object.keys(B.at)])], elName={M:S.M,X:S.X,D:S.D};
+  const massOk=els.every(e=>(A.at[e]||F0()).eq(B.at[e]||F0()));
+  const fmtAt=o=>els.filter(e=>o[e]&&!o[e].eq(0)).map(e=>o[e].txt()+" "+elName[e]).join(", ")||"–";
+  const dM=B.si[0].sub(A.si[0]),dX=B.si[1].sub(A.si[1]);
+  const siteOk=dM.mul(b).eq(dX.mul(a)), chargeOk=A.ch.eq(B.ch);
+  return {massOk,siteOk,chargeOk,ok:massOk&&siteOk&&chargeOk,
+    massTxt:`links ${fmtAt(A.at)} | rechts ${fmtAt(B.at)}`,
+    siteTxt:`Δ ${S.M}-Plätze ${dM.stxt()}, Δ ${S.X}-Plätze ${dX.stxt()} (soll ${a} : ${b})`,
+    chargeTxt:`links ${A.ch.stxt()}, rechts ${B.ch.stxt()}`};
+}
+function netOf(rx){
+  const net={};
+  for(const t of rx.R) net[t.k]=(net[t.k]||F0()).add(t.c);
+  for(const t of rx.L) net[t.k]=(net[t.k]||F0()).sub(t.c);
+  return net;
+}
+function classify(rx){
+  if(!rx.L.length&&!rx.R.length) return "leer";
+  const net=netOf(rx), has=k=>net[k]&&!net[k].eq(0), pos=k=>has(k)&&net[k].v>0;
+  const D=["VM","VX","Mi","Xi","MX","XM","DM"];
+  const created=D.filter(pos), destroyed=D.filter(k=>has(k)&&!pos(k));
+  let rev=false, set=created;
+  if(destroyed.length&&!created.length){rev=true;set=destroyed;}
+  const key=set.slice().sort().join(","), X=S.X, M=S.M;
+  let n="";
+  if(rx.L.some(t=>t.k==="dop")||has("DM")) n="Dotierung (Fremdatomeinbau)";
+  else if(has("X2")&&has("Mg")) n=net.X2.v<0?`Bildung von ${formula()} aus beiden Gasen`:`Zersetzung von ${formula()} in beide Gase`;
+  else if(has("X2")){
+    if(net.X2.v>0) n=`Reduktion: ${X} geht in die Gasphase`+(rev?(key.includes("Xi")?`, Zwischengitter-${X} wird abgebaut`:key.includes("VM")?", Kationenleerstellen verschwinden":""):(key.includes("VX")?", Anionenleerstellen entstehen":key.includes("Mi")?", Metallüberschuss":""));
+    else n=`Oxidation: ${X} wird eingebaut`+(rev?(key.includes("Mi")?`, Zwischengitter-${M} wird abgebaut`:key.includes("VX")?", Anionenleerstellen werden gefüllt":""):(key.includes("Xi")?" (Zwischengitter)":key.includes("VM")?" (Kationenleerstellen)":""));
+    rev=false;
+  }
+  else if(has("Mg")){
+    n=net.Mg.v<0?`Einbau aus ${M}-Dampf`+(rev&&key.includes("VM")?", Kationenleerstellen werden gefüllt":""):`Abdampfen von ${M}`+(rev&&key.includes("Mi")?", Zwischengitter-Metall verschwindet":"");
+    rev=false;
+  }
+  else if(key==="Mi,VM") n="Frenkel-Defekt";
+  else if(key==="VX,Xi") n="Anti-Frenkel-Defekt";
+  else if(key==="VM,VX") n="Schottky-Defekt";
+  else if(key==="Mi,Xi") n="Anti-Schottky-Defekt";
+  else if(key===""&&has("e")&&has("h")) n="Band-Band-Anregung (elektronische Fehlordnung)";
+  else if(key===""&&(has("e")||has("h"))) n="Umladung / Ionisierung eines Defekts";
+  else n="eigene Reaktion";
+  if(rev) n+=" – Rückreaktion (Defekte verschwinden)";
+  return n;
+}
+function mwgHTML(rx,withNote=true){
+  if(!rx.L.length&&!rx.R.length) return `<span class="note">Noch keine Reaktion.</span>`;
+  if(rx.arrow==="irr"||rx.L.some(t=>t.k==="dop")) return `<span class="note"><b>Kein MWG.</b> Dotierreaktionen sind irreversibel (→). Die Dotierkonzentration ${K("["+spT("DM",S.zD-S.zM)+"]")} geht als feste Größe in die Elektroneutralität ein (C-Regel).</span>`;
+  const fac=t=>{
+    const sp=spec(t.k);
+    if(sp.cat==="reg"||sp.cat==="solid"||sp.cat==="dop") return null;
+    const e=t.c.eq(1)?"":`^{${t.c.tex()}}`;
+    if(sp.cat==="gas") return RAW`p_{${txtT(sp.txt.replace("(g)",""))}}${e}`;
+    return RAW`\left[${spT(t.k,t.q)}\right]${e}`;
+  };
+  const nu=rx.R.map(fac).filter(Boolean), de=rx.L.map(fac).filter(Boolean);
+  const dropped=[...rx.L,...rx.R].filter(t=>["reg","solid"].includes(spec(t.k).cat)).map(t=>spT(t.k,t.q));
+  let s;
+  if(!nu.length&&!de.length) s="K = 1";
+  else if(!de.length) s="K = "+nu.join(RAW`\cdot `);
+  else s=RAW`K = \dfrac{${nu.join(RAW`\cdot `)||"1"}}{${de.join(RAW`\cdot `)}}`;
+  return K(s)+(withNote&&dropped.length?`<div class="note">Reguläre Bausteine und Feststoffe (${[...new Set(dropped)].map(d=>K(d)).join(", ")}) mit Aktivität ≈ 1 (kleine Defektkonzentration, VL 3).</div>`:"");
+}
+function schottkyHTML(rx){
+  if(!rx.L.length&&!rx.R.length) return `<span class="note">–</span>`;
+  const conv=t=>{
+    const sp=spec(t.k);
+    if(sp.cat==="reg") return null;
+    let s;
+    if(t.k==="VM"||t.k==="VX") s=RAW`\left|${rm(sp.site)}\right|^{${chgT(t.q)}}`;
+    else if(t.k==="Mi"||t.k==="Xi") s=RAW`${rm(sp.base)}^{${chgT(t.q)}}`;
+    else s=spT(t.k,t.q);
+    return coefT(t.c)+s;
+  };
+  const side=a=>{const v=a.map(conv).filter(Boolean);return v.length?v.join(" + "):"0";};
+  return K(side(rx.L)+arrowT(rx)+side(rx.R))+`<div class="note">Bauelement-Notation: nur Änderungen gegenüber dem idealen Kristall; reguläre Plätze und ${K(RAW`\mathrm{V_i}`)} fallen weg.</div>`;
+}
+
+/* ===================== Vorschlag für die Gegenseite ===================== */
+function sameSpecies(A,B){ if(A.length!==B.length) return null; let ratio=null;
+  for(const t of A){ const u=B.find(v=>v.k===t.k&&v.q===t.q); if(!u) return null; const r=t.c.div(u.c); if(ratio&&!ratio.eq(r)) return null; ratio=r; }
+  return ratio; }
+function suggestFor(A,sideA){
+  const out=[], seen=new Set();
+  const push=(side,label,arrow)=>{ const key=side.map(t=>t.k+t.q+":"+t.c.txt()).sort().join("|"); if(seen.has(key)) return; seen.add(key); out.push({side,label,arrow}); };
+  if(!A.length) return out;
+  // 1) bekannte Reaktionen (vorwärts und rückwärts)
+  for(const tp of templates()){
+    for(const [mine,other,fw] of [[tp.rx.L,tp.rx.R,true],[tp.rx.R,tp.rx.L,false]]){
+      if(sideA==="L"&&!fw&&tp.rx.arrow==="irr") continue;
+      if(sideA==="R"&&fw&&tp.rx.arrow==="irr") continue;
+      const want=(sideA==="L")===fw?mine:null; if(!want) continue;
+      const r=sameSpecies(A,want); if(!r) continue;
+      push(other.map(t=>({k:t.k,c:t.c.mul(r),q:t.q})),tp.name+(fw?"":" (Rückreaktion)"),tp.rx.arrow);
+    }
+  }
+  // 1b) bekannte Reaktion mit diesen Bausteinen, aber anderen Koeffizienten
+  for(const tp of templates()){
+    const mine=sideA==="L"?tp.rx.L:tp.rx.R;
+    if(!A.every(t=>mine.some(u=>u.k===t.k&&u.q===t.q))) continue;
+    if(sameSpecies(A,mine)) continue;
+    out.push({full:true,rx:cloneRx(tp.rx),label:tp.name});
+  }
+  // 2) allgemeiner Ausgleich: kleinste passende Kombination
+  const {a,b}=AB();
+  const vec=t=>{ const sp=spec(t.k); return [new F(sp.at.M||0),new F(sp.at.X||0),new F(sp.at.D||0),new F(t.q),new F(b*sp.si[0]-a*sp.si[1])]; };
+  const rhs=[F0(),F0(),F0(),F0(),F0()];
+  for(const t of A){ const v=vec(t); for(let i=0;i<5;i++) rhs[i]=rhs[i].add(v[i].mul(t.c)); }
+  if(rhs.every(r=>r.eq(0))) push([],"Gegenseite 0",null);
+  const used=new Set(A.map(t=>t.k));
+  let cand=["VM","VX","Mi","Xi","e","h","MM","XX","host"];
+  if(S.gX) cand.push("X2"); if(S.gM) cand.push("Mg");
+  if(S.dop){ cand.push("DM"); if(sideA==="R") cand.push("dop"); }
+  cand=cand.filter(k=>!used.has(k));
+  const W={VM:1,VX:1,Mi:1,Xi:1,e:.9,h:.9,X2:1.1,Mg:1.1,MM:1.3,XX:1.3,host:1.7,DM:1,dop:1};
+  const sols=[];
+  const combos=(arr,k,st=0,cur=[],res=[])=>{ if(cur.length===k){res.push(cur.slice());return res;} for(let i=st;i<arr.length;i++){cur.push(arr[i]);combos(arr,k,i+1,cur,res);cur.pop();} return res; };
+  for(let k=1;k<=4;k++) for(const set of combos(cand,k)){
+    const terms=set.map(s=>T(s));
+    const cols=terms.map(vec);
+    const M=[]; for(let i=0;i<5;i++) M.push([...cols.map(c=>c[i]),rhs[i]]);
+    // Gauss
+    let row=0; const piv=[];
+    for(let col=0;col<k&&row<5;col++){
+      let p=-1; for(let r=row;r<5;r++) if(!M[r][col].eq(0)){p=r;break;}
+      if(p<0) continue; [M[row],M[p]]=[M[p],M[row]];
+      const pv=M[row][col]; for(let j=col;j<=k;j++) M[row][j]=M[row][j].div(pv);
+      for(let r=0;r<5;r++) if(r!==row&&!M[r][col].eq(0)){ const f=M[r][col]; for(let j=col;j<=k;j++) M[r][j]=M[r][j].sub(f.mul(M[row][j])); }
+      piv.push(col); row++;
+    }
+    if(piv.length<k) continue;
+    let ok=true; for(let r=row;r<5;r++) if(!M[r][k].eq(0)) ok=false;
+    if(!ok) continue;
+    const c=new Array(k); for(let i=0;i<k;i++) c[piv[i]]=M[i][k];
+    if(c.some(v=>v.v<=0||v.d>2&&terms[c.indexOf(v)].k!=="X2")) continue;
+    let sc=0; set.forEach((s,i)=>{ sc+=W[s]; if(c[i].d!==1&&s!=="X2") sc+=.6; if(c[i].v>6) sc+=.5; });
+    sols.push({sc,side:terms.map((t,i)=>({k:t.k,c:c[i],q:t.q}))});
+  }
+  sols.sort((p,q)=>p.sc-q.sc);
+  for(const s of sols.slice(0,6)){
+    // V_i ergänzen, wenn Zwischengitteratome entstehen
+    let side=s.side;
+    if(sideA==="R"){ const ni=A.filter(t=>t.k==="Mi"||t.k==="Xi").reduce((p,t)=>p.add(t.c),F0()).sub(side.filter(t=>t.k==="Mi"||t.k==="Xi").reduce((p,t)=>p.add(t.c),F0())); if(ni.v>0&&!side.some(t=>t.k==="Vi")) side=side.concat([{k:"Vi",c:ni,q:0}]); }
+    push(side,"ausgeglichen",null);
+  }
+  const part=out.filter(o=>!o.full).slice(0,4), full=out.filter(o=>o.full).slice(0,3);
+  return part.concat(full);
+}
+
+/* ===================== Physik: Defektgleichgewicht ===================== */
+const DEFS=["e","h","VX","Xi","VM","Mi","D"];
+const COL={e:"--c1",h:"--c2",VX:"--c3",Xi:"--c4",VM:"--c5",Mi:"--c6",D:"--c7"};
+function labT(id){
+  const m=S.zM,x=S.zX;
+  switch(id){
+    case "e":return spT("e",-1);
+    case "h":return spT("h",1);
+    case "VX":return spT("VX",x);
+    case "Xi":return spT("Xi",-x);
+    case "VM":return spT("VM",-m);
+    case "Mi":return spT("Mi",m);
+    case "D":return spT("DM",S.zD-m);
+  }
+}
+const brT=id=>RAW`\left[${labT(id)}\right]`;
+function model(){
+  const m=S.zM,x=S.zX,{a,b}=AB(),bb=new F(b,2*a);
+  const ds={
+    e:{q:-1,al:new F(1),be:F0()},
+    h:{q:1,al:new F(-1),be:F0()},
+    VX:{q:x,al:new F(-x),be:new F(-1,2)},
+    Xi:{q:-x,al:new F(x),be:new F(1,2)},
+    VM:{q:-m,al:new F(m),be:bb},
+    Mi:{q:m,al:new F(-m),be:bb.neg()}
+  };
+  const lr=Math.log10(x/m), c=S.lci, dm=S.dm, t={};
+  switch(S.dis){
+    case "AF": t.VX=c;t.Xi=c;t.VM=c-dm;t.Mi=c-dm;break;
+    case "F": t.VM=c;t.Mi=c;t.VX=c-dm;t.Xi=c-dm;break;
+    case "S": t.VX=c;t.VM=c+lr;t.Xi=c-dm;t.Mi=c-dm+lr;break;
+    case "AS": t.Xi=c;t.Mi=c+lr;t.VX=c-dm;t.VM=c-dm+lr;break;
+    case "EL": {const ci=S.lce-dm;t.VX=ci;t.Xi=ci;t.VM=ci-1;t.Mi=ci-1;break;}
+  }
+  t.e=S.lce; t.h=S.lce;
+  for(const id in ds){ ds[id].k=t[id]-ds[id].al.v*S.lce-ds[id].be.v*S.lps; }
+  if(S.dop){ const q=S.zD-m; if(q!==0) ds.D={q,al:F0(),be:F0(),k:S.ld}; }
+  const ids=DEFS.filter(id=>ds[id]&&(id==="e"||id==="h"||id==="D"||S.inc[id]));
+  const K={Ki:2*S.lce,KR:t.VX+x*S.lce+0.5*S.lps,KO:t.Xi+x*S.lce-0.5*S.lps,KVM:a*(t.VM+m*S.lce-bb.v*S.lps),KMi:a*(t.Mi+m*S.lce+bb.v*S.lps),KAF:t.VX+t.Xi,KF:t.VM+t.Mi,KS:a*t.VM+b*t.VX,KAS:a*t.Mi+b*t.Xi};
+  return {ds,ids,K,a,b,m,x};
+}
+function lse(arr){ if(!arr.length) return -Infinity; const mx=Math.max(...arr); return mx+Math.log10(arr.reduce((s,v)=>s+Math.pow(10,v-mx),0)); }
+function solveAt(Mo,lp){
+  const term=(id,L)=>{const d=Mo.ds[id];return Math.log10(Math.abs(d.q))+d.al.v*L+d.be.v*lp+d.k;};
+  let lo=-160,hi=60;
+  for(let it=0;it<90;it++){
+    const L=(lo+hi)/2, neg=[],pos=[];
+    for(const id of Mo.ids){ (Mo.ds[id].q<0?neg:pos).push(term(id,L)); }
+    if(lse(neg)>lse(pos)) hi=L; else lo=L;
+  }
+  const L=(lo+hi)/2, c={}; let bp=null,bn=null,vp=-Infinity,vn=-Infinity;
+  for(const id of Mo.ids){ const d=Mo.ds[id]; c[id]=d.al.v*L+d.be.v*lp+d.k; const w=Math.log10(Math.abs(d.q))+c[id]; if(d.q>0&&w>vp){vp=w;bp=id;} if(d.q<0&&w>vn){vn=w;bn=id;} }
+  return {L,c,pos:bp,neg:bn};
+}
+const both=()=>S.gX&&S.gM;
+const axM=()=>!S.gX||(S.gM&&S.axis==="Mg");
+const axisK=()=>{const {a,b}=AB();return new F(-b,2*a);};
+const KBeff=()=>{const {b}=AB();return both()&&!simple()?S.lKB:(b/2)*S.lps;};
+const lpM=lp=>{const {a,b}=AB();return (KBeff()-(b/2)*lp)/a;};
+const lpXfromM=v=>{const {a,b}=AB();return (KBeff()-a*v)*2/b;};
+const toAx=lp=>axM()?lpM(lp):lp;
+const fromAx=v=>axM()?lpXfromM(v):v;
+const mName=()=>both()&&!simple()?`log p(${S.M})`:`log (p(${S.M}) / p*(${S.M}))`;
+const axName=()=>axM()?mName():`log p(${S.X}₂)`;
+const axShort=()=>axM()?(both()&&!simple()?`log p(${S.M})`:"log p/p*"):`log p(${S.X}₂)`;
+const gasName=()=>[S.gX?S.X+"₂":null,S.gM?S.M+"-Dampf":null].filter(Boolean).join(" + ");
+const gasNameT=()=>[S.gX?txtT(S.X+"2"):null,S.gM?RAW`${rm(S.M)}\text{-Dampf}`:null].filter(Boolean).join(" + ");
+function slopesFor(Mo,A,B){
+  const dA=Mo.ds[A],dB=Mo.ds[B];
+  const sL=dB.be.sub(dA.be).div(dA.al.sub(dB.al));
+  const out={};
+  for(const id of Mo.ids){ let s=Mo.ds[id].al.mul(sL).add(Mo.ds[id].be); if(axM()) s=s.div(axisK()); out[id]=s; }
+  return out;
+}
+function regionsOver(Mo,lo,hi,N=520){
+  const grid=[];
+  for(let i=0;i<=N;i++){ const lp=lo+(hi-lo)*i/N; grid.push({lp,...solveAt(Mo,lp)}); }
+  const regs=[];
+  for(let i=0;i<grid.length;i++){
+    const g=grid[i], key=g.pos+"|"+g.neg, last=regs[regs.length-1];
+    if(last&&last.key===key) last.i1=i; else regs.push({key,A:g.pos,B:g.neg,i0:i,i1:i});
+  }
+  for(const r of regs){
+    r.lp0=r.i0===0?lo:(grid[r.i0].lp+grid[r.i0-1].lp)/2;
+    r.lp1=r.i1===grid.length-1?hi:(grid[r.i1].lp+grid[r.i1+1].lp)/2;
+  }
+  return {grid,regs};
+}
+function autoRange(){
+  const Mo=model(), {regs}=regionsOver(Mo,S.lps-140,S.lps+140,700);
+  let lo,hi;
+  if(regs.length<2){ lo=S.lps-20; hi=S.lps+20; }
+  else {
+    let i=regs.findIndex(r=>S.lps>=r.lp0&&S.lps<=r.lp1); if(i<0) i=0;
+    if(i===0) i=1; if(i===regs.length-1&&regs.length>2) i=regs.length-2;
+    const r=regs[i], a=r.lp0, b=r.lp1, span=Math.max(b-a,10);
+    lo=a-0.9*span; hi=b+0.9*span;
+    if(i>=1&&regs[i-1].lp0>lo&&i-1>0) lo=regs[i-1].lp0+0.25*(a-regs[i-1].lp0);
+    if(i+1<regs.length&&regs[i+1].lp1<hi&&i+1<regs.length-1) hi=regs[i+1].lp1-0.25*(regs[i+1].lp1-b);
+    if(i===regs.length-1){ hi=b+0.9*span; }
+  }
+  S.lpmin=Math.floor(lo); S.lpmax=Math.ceil(hi);
+  S.lp=Math.max(S.lpmin,Math.min(S.lpmax,S.lp));
+}
+function compute(){
+  const Mo=model(), {grid,regs}=regionsOver(Mo,S.lpmin,S.lpmax);
+  for(const r of regs) r.sl=slopesFor(Mo,r.A,r.B);
+  const cur=solveAt(Mo,S.lp); cur.key=cur.pos+"|"+cur.neg;
+  let ri=regs.findIndex(r=>r.key===cur.key&&S.lp>=r.lp0-1e-9&&S.lp<=r.lp1+1e-9); if(ri<0) ri=regs.findIndex(r=>r.key===cur.key);
+  cur.sl=slopesFor(Mo,cur.pos,cur.neg);
+  return {Mo,grid,regs,cur,ri};
+}
+const ROM=["I","II","III","IV","V","VI","VII","VIII","IX","X"];
+function levelWord(i,n){
+  if(n<=1||i<0) return "";
+  const w0=i===0?"niedriger":i===n-1?"hoher":"mittlerer", w1=i===0?"hoher":i===n-1?"niedriger":"mittlerer";
+  return S.gX?w0+" p("+S.X+"₂)"+(S.gM?", "+w1+" p("+S.M+")":""):w1+" p("+S.M+")";
+}
+
+/* ===================== Physikalische Deutung ===================== */
+function pairInfo(A,B){
+  const X=S.X,M=S.M,k=[A,B].sort().join("|");
+  const map={
+    "VX|e":{t:S.gX?"red":"mgVX",txt:`Der Kristall gibt ${X} ab bzw. nimmt Metall auf. Zurück bleiben Anionenleerstellen, die Elektronen werden frei. Ergebnis: ${X}-Unterschuss und n-Leitung.`},
+    "Mi|e":{t:S.gM?"mgas":"redMi",txt:`Überschüssiges Metall sitzt auf Zwischengitterplätzen und gibt seine Elektronen ins Leitungsband ab: Metallüberschuss und n-Leitung.`},
+    "Xi|h":{t:S.gX?"oxXi":"mgXi",txt:`${X} wird auf Zwischengitterplätzen eingebaut. Die Elektronen dafür kommen aus dem Valenzband, es bleiben Löcher: ${X}-Überschuss und p-Leitung.`},
+    "VM|h":{t:S.gX?"oxVM":"mgVM",txt:`Auf dem Kationenteilgitter bleiben Leerstellen, die Elektronen kommen aus dem Valenzband: Metallunterschuss und p-Leitung.`},
+    "VX|Xi":{t:"af",txt:`Das innere Anti-Frenkel-Gleichgewicht bestimmt die Neutralität. Die ionischen Majoritätsdefekte hängen nicht vom Partialdruck ab, der Kristall ist nahezu stöchiometrisch; e′ und h• sind Minoritäten.`},
+    "Mi|VM":{t:"frenkel",txt:`Das innere Frenkel-Gleichgewicht bestimmt die Neutralität. Leerstellen und Zwischengitterkationen sind gleich häufig und unabhängig vom Partialdruck.`},
+    "VM|VX":{t:"schottky",txt:`Schottky-Fehlordnung dominiert: Leerstellenpaare in beiden Teilgittern, unabhängig vom Partialdruck.`},
+    "Mi|Xi":{t:"as",txt:`Anti-Schottky-Fehlordnung dominiert: Zwischengitterpaare, unabhängig vom Partialdruck.`},
+    "e|h":{t:"band",txt:`Elektronische Eigenfehlordnung dominiert: ${K(RAW`n = p = \sqrt{K_i}`)}, unabhängig vom Partialdruck (Eigenhalbleitung).`}
+  };
+  if(map[k]) return map[k];
+  if(A==="D"||B==="D"){
+    const other=A==="D"?B:A, mode={e:"dop-el",h:"dop-el",VX:"dop-VX",Xi:"dop-Xi",VM:"dop-VM"}[other];
+    const q=S.zD-S.zM;
+    return {t:mode,txt:`Die Dotierung bestimmt die Neutralität: ${K(brT("D"))} ist fest, ${K(brT(other))} ist dadurch konstant. Nach der C-Regel steigen alle ${q<0?"positiv":"negativ"} geladenen Defekte, die ${q<0?"negativ":"positiv"} geladenen sinken.`};
+  }
+  return {t:null,txt:""};
+}
+function neutralT(Mo,ids){
+  const pos=[],neg=[];
+  for(const id of ids){const d=Mo.ds[id]; const s=(Math.abs(d.q)>1?Math.abs(d.q)+RAW`\,`:"")+brT(id); (d.q>0?pos:neg).push(s);}
+  return neg.join(" + ")+" = "+pos.join(" + ");
+}
+const pairNeutralT=(Mo,A,B)=>{const qa=Math.abs(Mo.ds[A].q),qb=Math.abs(Mo.ds[B].q),g=gcd(qa,qb),fa=qa/g,fb=qb/g;return `${fb>1?fb+RAW`\,`:""}${brT(B)} = ${fa>1?fa+RAW`\,`:""}${brT(A)}`;};
+const pVarT=()=>axM()?RAW`p_{${rm(S.M)}}`:RAW`p_{${txtT(S.X+"2")}}`;
+const propT=(id,s)=>RAW`${brT(id)} \propto ${pVarT()}^{${s.tex()}}`;
+
+/* ===================== Plot ===================== */
+const FONTM='"JetBrains Mono",ui-monospace,Menlo,monospace';
+class Plot{
+  constructor(id){
+    this.el=$(id); this.cv=this.el.querySelector("canvas"); this.tip=this.el.querySelector(".tip"); this.lg=this.el.querySelector(".legend"); this.ov=this.el.querySelector(".endlabs");
+    this.d=null; this.hx=null; this.onPick=null; this.m={L:56,R:80,T:24,B:42};
+    new ResizeObserver(()=>this.draw()).observe(this.cv);
+    this.cv.addEventListener("pointermove",e=>{const r=this.cv.getBoundingClientRect();this.hx=e.clientX-r.left;this.draw();});
+    this.cv.addEventListener("pointerleave",()=>{this.hx=null;this.tip.hidden=true;this.draw();});
+    this.cv.addEventListener("click",e=>{ if(!this.d||!this.onPick) return; const r=this.cv.getBoundingClientRect(); const v=this.xv(e.clientX-r.left); if(v!==null) this.onPick(v); });
+  }
+  xv(px){ const d=this.d,W=this.cv.clientWidth,L=this.m.L,pw=W-this.m.L-this.m.R; if(px<L||px>L+pw) return null; return d.xmin+(px-L)/pw*(d.xmax-d.xmin); }
+  set(d){ this.d=d; this.lg.innerHTML=d.series.map(s=>`<span><svg width="22" height="8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="var(${s.col})" stroke-width="${s.lw||2.5}" ${s.dash?'stroke-dasharray="5 4"':""} stroke-linecap="round"/></svg>${K(s.tex)}</span>`).join(""); this.draw(); }
+  draw(){
+    const d=this.d; if(!d) return;
+    const cv=this.cv,W=cv.clientWidth,H=cv.clientHeight; if(!W||!H) return;
+    const dpr=window.devicePixelRatio||1; cv.width=W*dpr; cv.height=H*dpr;
+    const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+    const C={ink:cssv("--ink"),ink2:cssv("--ink2"),muted:cssv("--muted"),line:cssv("--gline"),band:cssv("--band"),surf:cssv("--surface"),acc:cssv("--accent")};
+    this.m={L:d.simple?30:56,R:84,T:24,B:d.x2&&!d.simple?60:42};
+    const {L,R,T,B}=this.m, pw=W-L-R, ph=H-T-B;
+    const X=v=>L+(v-d.xmin)/(d.xmax-d.xmin)*pw, Y=v=>T+(1-(v-d.ymin)/(d.ymax-d.ymin))*ph;
+    (d.regions||[]).forEach((r,i)=>{
+      const xa=X(Math.min(r.x0,r.x1)),xb=X(Math.max(r.x0,r.x1));
+      if(i%2===0){g.fillStyle=C.band;g.fillRect(xa,T,xb-xa,ph);}
+      g.fillStyle=C.ink2; g.font=`600 12px ${FONTM}`; g.textAlign="center"; g.textBaseline="alphabetic";
+      if(xb-xa>18) g.fillText(r.label,(xa+xb)/2,T-8);
+    });
+    g.strokeStyle=C.line; g.lineWidth=1; g.font=`11px ${FONTM}`; g.fillStyle=C.muted;
+    const ys=Math.max(1,Math.ceil((d.ymax-d.ymin)/9));
+    g.textAlign="right"; g.textBaseline="middle";
+    for(let v=Math.ceil(d.ymin/ys)*ys;v<=d.ymax+1e-9;v+=ys){ const y=Y(v); g.beginPath(); g.moveTo(L,y); g.lineTo(L+pw,y); g.stroke(); if(!d.simple) g.fillText(String(v).replace("-","−"),L-6,y); }
+    const span=Math.abs(d.xmax-d.xmin); const xs=[1,2,5,10,20,50].find(s=>span/s<=12)||50;
+    g.textAlign="center"; g.textBaseline="top";
+    for(let v=Math.ceil(d.xmin/xs)*xs;v<=d.xmax+1e-9;v+=xs){ const x=X(v); g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+ph); g.stroke(); if(!d.simple){ g.fillStyle=C.muted; g.fillText(String(v).replace("-","−"),x,T+ph+5); if(d.x2){ g.fillStyle=C.ink2; g.fillText(num(d.x2.f(v),1).replace("-","−"),x,T+ph+19); } } }
+    g.strokeStyle=C.muted; g.beginPath(); g.moveTo(L,T); g.lineTo(L,T+ph); g.lineTo(L+pw,T+ph); g.stroke();
+    if(d.simple){ g.beginPath(); g.moveTo(L+pw,T+ph); g.lineTo(L+pw-7,T+ph-4); g.lineTo(L+pw-7,T+ph+4); g.closePath(); g.fillStyle=C.muted; g.fill(); g.beginPath(); g.moveTo(L,T); g.lineTo(L-4,T+7); g.lineTo(L+4,T+7); g.closePath(); g.fill(); }
+    g.fillStyle=C.ink2; g.font=`12px ${FONTM}`; g.textAlign="center";
+    const xl=d.simple?d.xlab+"  →":(d.x2?`${d.xlab}  ·  2. Zeile: ${d.x2.lab}`:d.xlab);
+    g.fillText(xl,L+pw/2,T+ph+(d.x2&&!d.simple?36:d.simple?10:22));
+    if(d.simple){ g.textAlign="left"; g.fillText(d.lowlab||"niedrig",L,T+ph+10); g.textAlign="right"; g.fillText(d.highlab||"hoch",L+pw,T+ph+10); }
+    g.save(); g.translate(12,T+ph/2); g.rotate(-Math.PI/2); g.textAlign="center"; g.textBaseline="middle"; g.fillText(d.ylab,0,0); g.restore();
+    g.setLineDash([3,4]); g.strokeStyle=C.muted;
+    (d.regions||[]).forEach(r=>{ for(const xb of [r.x0,r.x1]){ if(xb<=d.xmin+1e-9||xb>=d.xmax-1e-9) continue; const x=X(xb); g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+ph); g.stroke(); } });
+    g.setLineDash([]);
+    if(d.marker!==undefined){ const x=X(d.marker); g.strokeStyle=C.acc; g.lineWidth=1.5; g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+ph); g.stroke(); g.fillStyle=C.acc; g.beginPath(); g.moveTo(x-5,T+ph); g.lineTo(x+5,T+ph); g.lineTo(x,T+ph-7); g.fill(); }
+    g.save(); g.beginPath(); g.rect(L,T,pw,ph); g.clip();
+    for(const s of d.series){
+      g.strokeStyle=cssv(s.col); g.lineWidth=s.lw||2.2; g.setLineDash(s.dash?[6,4]:[]); g.lineJoin="round"; g.beginPath();
+      s.ys.forEach((v,i)=>{ const x=X(d.xs[i]),y=Y(v); i?g.lineTo(x,y):g.moveTo(x,y); }); g.stroke();
+    }
+    g.setLineDash([]);
+    if(d.slopes){
+      g.font=`600 11px ${FONTM}`; g.textAlign="center"; g.textBaseline="bottom";
+      for(const sl of d.slopes){ const x=X(sl.x),y=Y(sl.y)-5; g.lineWidth=4; g.strokeStyle=C.surf; g.strokeText(sl.t,x,y); g.fillStyle=C.ink2; g.fillText(sl.t,x,y); }
+    }
+    g.restore();
+    // Endlabels (LaTeX als HTML-Overlay)
+    const iEnd=d.xs[0]<d.xs[d.xs.length-1]?d.xs.length-1:0;
+    const items=d.series.map(s=>({s,y:Math.max(T+8,Math.min(T+ph-8,Y(s.ys[iEnd])))})).sort((p,q)=>p.y-q.y);
+    for(let i=1;i<items.length;i++) if(items[i].y-items[i-1].y<19) items[i].y=items[i-1].y+19;
+    for(const it of items){ g.fillStyle=cssv(it.s.col); g.beginPath(); g.arc(L+pw+8,it.y,3.5,0,7); g.fill(); }
+    this.ov.style.top=cv.offsetTop+"px";
+    this.ov.innerHTML=items.map(it=>`<div style="left:${L+pw+15}px;top:${it.y}px">${K(it.s.tex)}</div>`).join("");
+    if(this.hx!==null&&this.hx>=L&&this.hx<=L+pw){
+      const xv=d.xmin+(this.hx-L)/pw*(d.xmax-d.xmin);
+      let bi=0,bd=Infinity; d.xs.forEach((v,i)=>{const dd=Math.abs(v-xv); if(dd<bd){bd=dd;bi=i;}});
+      const x=X(d.xs[bi]); g.strokeStyle=C.muted; g.lineWidth=1; g.beginPath(); g.moveTo(x,T); g.lineTo(x,T+ph); g.stroke();
+      for(const s of d.series){ const y=Y(s.ys[bi]); if(y<T||y>T+ph) continue; g.fillStyle=cssv(s.col); g.strokeStyle=C.surf; g.lineWidth=2; g.beginPath(); g.arc(x,y,4.5,0,7); g.fill(); g.stroke(); }
+      this.tip.innerHTML=d.tip(bi); this.tip.hidden=false;
+      const tw=this.tip.offsetWidth, left=x+14+tw>W?x-14-tw:x+14;
+      this.tip.style.left=left+"px"; this.tip.style.top=(cv.offsetTop+T+20)+"px";
+    }
+  }
+}
+
+/* ===================== Gitter-Animation ===================== */
+const COLS=11,ROWS=5;
+const px=c=>48+c*46, py=r=>130+r*43;
+const SURFY=py(0)-42, GASY=26, CBX=606, CBY=72, VBY=292;
+function sites(){ const L=[]; for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++) L.push({r,c,el:(r+c)%2===0?"M":"X",x:px(c),y:py(r)}); return L; }
+function siteOrder(el){ return sites().filter(s=>s.el===el&&s.r>=1&&s.r<=3&&s.c>=1&&s.c<=9).sort((a,b)=>((a.c*7+a.r*13)%11)-((b.c*7+b.r*13)%11)||a.c-b.c); }
+function interstitials(){ const L=[]; for(let r=0;r<ROWS-1;r++) for(let c=0;c<COLS-1;c++) L.push({x:px(c+0.5),y:py(r+0.5)}); return L; }
+function surfSlots(){ return [5,4,6,3,7,2,8,1,9,0,10].map(c=>({x:px(c),y:SURFY})); }
+const cbSlot=i=>({x:CBX+12+(i%7)*13,y:CBY+13+Math.floor(i/7)*4});
+const vbSlot=i=>({x:CBX+12+(i%7)*13,y:VBY+13+Math.floor(i/7)*4});
+function emptyScene(){ return {atoms:sites().map(s=>({...s,mv:null,hide:false})),extra:[],marks:[],carr:[],rev:false}; }
+function nearestFree(list,used,x,y){ let bi=-1,bd=Infinity; list.forEach((p,i)=>{ if(used.has(i)) return; const d=(p.x-x)**2+(p.y-y)**2; if(d<bd){bd=d;bi=i;} }); used.add(bi); return list[bi]; }
+function planScene(rx0){
+  let rx=integerize(cloneRx(rx0));
+  let net=netOf(rx); const D=["VM","VX","Mi","Xi","DM","MX","XM"];
+  const cre=D.reduce((s,k)=>s+Math.max(0,(net[k]||F0()).v),0), des=D.reduce((s,k)=>s+Math.max(0,-(net[k]||F0()).v),0);
+  let rev=false;
+  if(des>cre||(cre===0&&des===0&&((net.e&&net.e.v<0)||(net.h&&net.h.v<0)))){ rev=true; rx={arrow:rx.arrow,L:rx.R,R:rx.L}; net=netOf(rx); }
+  const qOf=k=>{const t=rx.R.find(t=>t.k===k)||rx.L.find(t=>t.k===k);return t?t.q:spec(k).q0;};
+  const cnt=k=>Math.min(4,Math.max(0,Math.round((net[k]||F0()).v)));
+  let nVX=cnt("VX"),nVM=cnt("VM"),nMi=cnt("Mi"),nXi=cnt("Xi"),nDM=cnt("DM");
+  let gX=Math.round(((net.X2||F0()).v)*2), gM=Math.round((net.Mg||F0()).v);
+  const E=Math.min(8,Math.max(0,Math.round((net.e||F0()).v))), H=Math.min(8,Math.max(0,Math.round((net.h||F0()).v)));
+  const ev=[];
+  let k=Math.min(nVX,nXi); for(let i=0;i<k;i++) ev.push({ty:"hop",el:"X"}); nVX-=k; nXi-=k;
+  k=Math.min(nVM,nMi); for(let i=0;i<k;i++) ev.push({ty:"hop",el:"M"}); nVM-=k; nMi-=k;
+  for(let i=0;i<nVX;i++){ if(gX>0){ev.push({ty:"gas",el:"X"});gX--;} else ev.push({ty:"surf",el:"X"}); }
+  for(let i=0;i<nVM;i++){ if(gM>0){ev.push({ty:"gas",el:"M"});gM--;} else ev.push({ty:"surf",el:"M"}); }
+  for(let i=0;i<nXi;i++){ if(gX<0){ev.push({ty:"fromgas",el:"X"});gX++;} else ev.push({ty:"fromsurf",el:"X"}); }
+  for(let i=0;i<nMi;i++){ if(gM<0){ev.push({ty:"fromgas",el:"M"});gM++;} else ev.push({ty:"fromsurf",el:"M"}); }
+  for(let i=0;i<nDM;i++) ev.push({ty:"dop"});
+  for(let i=0;i<Math.min(4,Math.max(0,-gX));i++) ev.push({ty:"gas2surf",el:"X"});
+  for(let i=0;i<Math.min(4,Math.max(0,gX));i++) ev.push({ty:"surf2gas",el:"X"});
+  for(let i=0;i<Math.min(4,Math.max(0,-gM));i++) ev.push({ty:"gas2surf",el:"M"});
+  for(let i=0;i<Math.min(4,Math.max(0,gM));i++) ev.push({ty:"surf2gas",el:"M"});
+  const sc=emptyScene(); sc.rev=rev;
+  const N=ev.length+((E||H)?1:0)||1, slot=i=>({t0:i/N,t1:(i+0.78)/N});
+  const fX=siteOrder("X"),fM=siteOrder("M"),II=interstitials(),usedI=new Set(),SS=surfSlots(); let si=0;
+  const atomAt=s=>sc.atoms.find(a=>a.r===s.r&&a.c===s.c);
+  const posD=[],negD=[];
+  const regDef=(p,q)=>{ if(q>0) posD.push(p); else if(q<0) negD.push(p); };
+  ev.forEach((e,i)=>{
+    const {t0,t1}=slot(i);
+    if(e.ty==="hop"){
+      const s=(e.el==="X"?fX:fM).shift(), ip=nearestFree(II,usedI,s.x,s.y), a=atomAt(s);
+      a.mv={t0,t1,x1:ip.x,y1:ip.y};
+      const k1=e.el==="X"?"VX":"VM", k2=e.el==="X"?"Xi":"Mi";
+      sc.marks.push({ty:"vac",x:s.x,y:s.y,t:t1,tex:spT(k1,qOf(k1)),el:e.el});
+      sc.marks.push({ty:"lab",x:ip.x,y:ip.y,t:t1,tex:spT(k2,qOf(k2))});
+      regDef(s,qOf(k1)); regDef(ip,qOf(k2));
+    } else if(e.ty==="gas"||e.ty==="surf"){
+      const s=(e.el==="X"?fX:fM).shift(), a=atomAt(s), k1=e.el==="X"?"VX":"VM";
+      if(e.ty==="gas") a.mv={t0,t1,x1:s.x+18,y1:GASY,fade:true};
+      else { const sl=SS[si++%SS.length]; a.mv={t0,t1,x1:sl.x,y1:sl.y}; }
+      sc.marks.push({ty:"vac",x:s.x,y:s.y,t:t1,tex:spT(k1,qOf(k1)),el:e.el});
+      regDef(s,qOf(k1));
+    } else if(e.ty==="fromgas"||e.ty==="fromsurf"){
+      const ip=nearestFree(II,usedI,px(5),py(2)), k2=e.el==="X"?"Xi":"Mi";
+      const start=e.ty==="fromgas"?{x:ip.x+16,y:GASY}:SS[si++%SS.length];
+      sc.extra.push({el:e.el,x0:start.x,y0:start.y,x1:ip.x,y1:ip.y,t0,t1,fadein:e.ty==="fromgas"});
+      sc.marks.push({ty:"lab",x:ip.x,y:ip.y,t:t1,tex:spT(k2,qOf(k2))});
+      regDef(ip,qOf(k2));
+    } else if(e.ty==="dop"){
+      const s=fM.shift(), a=atomAt(s), sl=SS[si++%SS.length];
+      a.mv={t0,t1:t0+(t1-t0)*0.6,x1:sl.x,y1:sl.y};
+      sc.extra.push({el:"D",x0:540,y0:GASY,x1:s.x,y1:s.y,t0:t0+(t1-t0)*0.3,t1,fadein:true});
+      sc.marks.push({ty:"lab",x:s.x,y:s.y,t:t1,tex:spT("DM",qOf("DM"))});
+      regDef(s,qOf("DM"));
+    } else if(e.ty==="gas2surf"){
+      const sl=SS[si++%SS.length];
+      sc.extra.push({el:e.el,x0:sl.x+14,y0:GASY,x1:sl.x,y1:sl.y,t0,t1,fadein:true});
+    } else if(e.ty==="surf2gas"){
+      const sl=SS[si++%SS.length];
+      sc.extra.push({el:e.el,x0:sl.x,y0:sl.y,x1:sl.x+14,y1:GASY,t0,t1,fadeout:true});
+    }
+  });
+  if(E||H){
+    const {t0,t1}=slot(ev.length), n=Math.max(E,H);
+    for(let i=0;i<n;i++){
+      const ts=t0+(t1-t0)*0.5*i/n, te=ts+(t1-t0)*0.5;
+      if(i<E){ const src=posD.length?posD[i%posD.length]:(i<H?vbSlot(i):{x:CBX+50,y:(CBY+VBY)/2}); const cb=cbSlot(i); sc.carr.push({ty:"e",x0:src.x,y0:src.y,x1:cb.x,y1:cb.y,t0:ts,t1:te}); }
+      if(i<H){
+        const v=vbSlot(i);
+        if(!(i<E&&!posD.length)){ const dst=negD.length?negD[i%negD.length]:{x:CBX+50,y:(CBY+VBY)/2}; sc.carr.push({ty:"e2",x0:v.x,y0:v.y,x1:dst.x,y1:dst.y,t0:ts,t1:te}); }
+        sc.carr.push({ty:"h",x:v.x,y:v.y,t0:te,t1:te});
+      }
+    }
+  }
+  const capped=["VX","VM","Mi","Xi","DM"].some(k=>Math.round((net[k]||F0()).v)>4)||Math.round((net.e||F0()).v)>8;
+  sc.info={ev,E,H,rev,capped};
+  return sc;
+}
+function snapScene(cur,Mo){
+  const sc=emptyScene(); sc.snap=true;
+  const ids=["VX","Xi","VM","Mi","D","e","h"].filter(id=>Mo.ids.includes(id));
+  const mx=Math.max(...ids.map(id=>cur.c[id]));
+  const n=id=>Math.max(0,Math.min(id==="e"||id==="h"?14:5,Math.round(5+(cur.c[id]-mx)/0.8)));
+  const fX=siteOrder("X"),fM=siteOrder("M"),II=interstitials(),usedI=new Set();
+  const atomAt=s=>sc.atoms.find(a=>a.r===s.r&&a.c===s.c);
+  const cnt={};
+  for(const id of ids){
+    const k=n(id); cnt[id]=k; const tx=labT(id);
+    for(let i=0;i<k;i++){
+      if(id==="VX"||id==="VM"){ const s=(id==="VX"?fX:fM).shift(); if(!s) break; atomAt(s).hide=true; sc.marks.push({ty:"vac",x:s.x,y:s.y,t:0,tex:tx,el:id==="VX"?"X":"M"}); }
+      else if(id==="Xi"||id==="Mi"){ const ip=nearestFree(II,usedI,px(1+((i*3+(id==="Xi"?0:5))%9)),py(1+(i%3))); sc.extra.push({el:id==="Xi"?"X":"M",x0:ip.x,y0:ip.y,x1:ip.x,y1:ip.y,t0:0,t1:0}); sc.marks.push({ty:"lab",x:ip.x,y:ip.y,t:0,tex:tx}); }
+      else if(id==="D"){ const s=fM.shift(); if(!s) break; atomAt(s).hide=true; sc.extra.push({el:"D",x0:s.x,y0:s.y,x1:s.x,y1:s.y,t0:0,t1:0}); sc.marks.push({ty:"lab",x:s.x,y:s.y,t:0,tex:tx}); }
+      else if(id==="e"){ const p=cbSlot(i); sc.carr.push({ty:"e",x0:p.x,y0:p.y,x1:p.x,y1:p.y,t0:0,t1:0}); }
+      else if(id==="h"){ const p=vbSlot(i); sc.carr.push({ty:"h",x:p.x,y:p.y,t0:0,t1:0}); }
+    }
+  }
+  sc.cnt=cnt;
+  return sc;
+}
+const ease=s=>s<=0?0:s>=1?1:s*s*(3-2*s);
+const foT=(x,y,tex)=>`<foreignObject x="${(x).toFixed(1)}" y="${(y).toFixed(1)}" width="110" height="40"><div xmlns="http://www.w3.org/1999/xhtml" class="fo"><span>${K(tex)}</span></div></foreignObject>`;
+function atomSVG(el,x,y,op=1){
+  const r=el==="X"?15:11, f=el==="X"?"--atX":el==="D"?"--atD":"--atM", s=el==="X"?"--atXs":el==="D"?"--atDs":"--atMs";
+  const sym=el==="X"?S.X:el==="D"?S.D:S.M;
+  return `<g opacity="${op.toFixed(3)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="var(${f})" stroke="var(${s})" stroke-width="1.5"/><text x="${x.toFixed(1)}" y="${(y+3.6).toFixed(1)}" text-anchor="middle" font-size="${sym.length>1?10:11}" font-weight="600" style="font-family:'Source Sans 3',Arial,sans-serif" fill="var(--ink)">${esc(sym)}</text></g>`;
+}
+function renderScene(sc,t0){
+  const t=sc.rev?1-t0:t0;
+  let s=`<defs><style>.sm{font-family:"JetBrains Mono",monospace;font-size:10.5px;fill:var(--muted)}</style></defs>`;
+  s+=`<rect x="16" y="6" width="540" height="44" rx="14" fill="var(--band2)"/><text x="28" y="21" class="sm">Gasphase (${esc(uniSubF(gasName()))})</text>`;
+  if(S.dop) s+=`<text x="546" y="21" class="sm" text-anchor="end">Dotierstoff ${esc(uniSubF(dopFormula()))}</text>`;
+  s+=`<line x1="20" y1="${SURFY+22}" x2="552" y2="${SURFY+22}" stroke="var(--muted)" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="552" y="${SURFY+17}" class="sm" text-anchor="end">Oberfläche</text>`;
+  s+=`<text x="${CBX+50}" y="${CBY-8}" class="sm" text-anchor="middle">Leitungsband</text><rect x="${CBX}" y="${CBY}" width="100" height="26" rx="10" fill="var(--band)" stroke="var(--gline)"/>`;
+  s+=`<rect x="${CBX}" y="${VBY}" width="100" height="26" rx="10" fill="var(--band2)" stroke="var(--gline)"/><text x="${CBX+50}" y="${VBY+42}" class="sm" text-anchor="middle">Valenzband</text>`;
+  s+=`<line x1="${CBX+50}" y1="${CBY+34}" x2="${CBX+50}" y2="${VBY-8}" stroke="var(--muted)" stroke-opacity=".4"/><text x="${CBX+58}" y="${(CBY+VBY)/2+4}" class="sm">E<tspan dy="3" font-size="8">g</tspan></text>`;
+  for(const a of sc.atoms){
+    if(a.hide) continue;
+    let x=a.x,y=a.y,op=1;
+    if(a.mv){ const p=ease((t-a.mv.t0)/(a.mv.t1-a.mv.t0)); x=a.x+(a.mv.x1-a.x)*p; y=a.y+(a.mv.y1-a.y)*p; if(a.mv.fade) op=1-Math.max(0,(p-0.55)/0.45); }
+    if(op>0.01) s+=atomSVG(a.el,x,y,op);
+  }
+  for(const e of sc.extra){
+    const raw=e.t1>e.t0?(t-e.t0)/(e.t1-e.t0):1; if(raw<0&&!sc.snap) continue;
+    const p=ease(raw), x=e.x0+(e.x1-e.x0)*p, y=e.y0+(e.y1-e.y0)*p;
+    let op=1; if(e.fadein) op=Math.min(1,0.2+raw*3); if(e.fadeout) op=1-Math.max(0,(p-0.55)/0.45);
+    if(op>0.01) s+=atomSVG(e.el,x,y,op);
+  }
+  for(const m of sc.marks){
+    const op=sc.snap?1:Math.max(0,Math.min(1,(t-m.t+0.04)/0.06)); if(op<=0) continue;
+    if(m.ty==="vac") s+=`<g opacity="${op}"><circle cx="${m.x}" cy="${m.y}" r="${m.el==="X"?14:10}" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="3 3"/>${foT(m.x+8,m.y-36,m.tex)}</g>`;
+    else s+=`<g opacity="${op}">${foT(m.x+9,m.y-36,m.tex)}</g>`;
+  }
+  for(const c of sc.carr){
+    if(c.ty==="h"){ if(!sc.snap&&t<c.t0) continue; s+=`<g><circle cx="${c.x}" cy="${c.y}" r="5" fill="var(--surface)" stroke="var(--c2)" stroke-width="1.8"/><text x="${c.x}" y="${c.y+3}" text-anchor="middle" font-size="8" fill="var(--c2)">+</text></g>`; continue; }
+    const raw=c.t1>c.t0?(t-c.t0)/(c.t1-c.t0):1;
+    if(!sc.snap&&raw<0) continue;
+    if(c.ty==="e2"&&raw>=1) continue;
+    const p=ease(raw), x=c.x0+(c.x1-c.x0)*p, y=c.y0+(c.y1-c.y0)*p;
+    s+=`<g><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="var(--c1)" stroke="var(--surface)" stroke-width="1.2"/><text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="middle" font-size="8" fill="#fff">−</text></g>`;
+  }
+  $("lat").innerHTML=s;
+}
+
+/* ===================== UI-Zustand ===================== */
+const BLD={rx:{arrow:"eq",L:[],R:[]},side:"L",last:null,auto:{L:false,R:false},sugs:[]};
+let RES=null, VIEW="rx", SCENE=null, playing=false, raf=0;
+
+function buildPalette(){
+  const row=(label,keys)=>`<div class="pal-row"><span class="eyebrow">${label}</span>${keys.map(([k,q])=>`<button type="button" class="tok" data-k="${k}" ${q!==undefined?`data-q="${q}"`:""} title="${esc(spec(k).name)}">${K(spT(k,q!==undefined?q:spec(k).q0))}</button>`).join("")}</div>`;
+  let h=row("Gitter",[["MM"],["XX"],["Vi"]]);
+  h+=row("Defekte",[["VM"],["VX"],["Mi"],["Xi"],["VX",0],["VM",0],["MX"],["XM"]].concat(S.dop?[["DM"]]:[]));
+  h+=row("Elektronisch",[["e"],["h"]]);
+  h+=row("Phasen",[].concat(S.gX?[["X2"]]:[],S.gM?[["Mg"]]:[],[["host"]],S.dop?[["dop"]]:[]));
+  $("palette").innerHTML=h;
+}
+function renderBuilder(){
+  const side=sd=>{
+    const a=BLD.rx[sd];
+    if(!a.length) return `<span class="empty">${sd==="L"?"Edukte":"Produkte"} – leer = 0</span>`;
+    return a.map((t,i)=>{
+      const sp=spec(t.k), ch=sp.cat==="def";
+      return (i?'<span class="plus">+</span>':"")+`<span class="term${BLD.auto[sd]?" auto":""}"><input class="coef" data-sd="${sd}" data-i="${i}" value="${t.c.eq(1)?"1":t.c.txt().replace("−","-")}" aria-label="Koeffizient"><span>${K(spT(t.k,t.q))}</span>${ch?`<button type="button" class="mini" data-act="qm" data-sd="${sd}" data-i="${i}" title="Ladung −1">−</button><button type="button" class="mini" data-act="qp" data-sd="${sd}" data-i="${i}" title="Ladung +1">+</button>`:""}<button type="button" class="mini" data-act="del" data-sd="${sd}" data-i="${i}" title="entfernen">×</button></span>`;
+    }).join("");
+  };
+  $("sideL").innerHTML=side("L"); $("sideR").innerHTML=side("R");
+  $("sideL").classList.toggle("active",BLD.side==="L"); $("sideR").classList.toggle("active",BLD.side==="R");
+  $("arrow").innerHTML=K(BLD.rx.arrow==="irr"?RAW`\longrightarrow`:RAW`\rightleftharpoons`);
+  const rx=BLD.rx, A=analyze(rx), empty=!rx.L.length&&!rx.R.length;
+  const bd=(ok,t,d)=>`<div class="badge ${empty?"neutral":ok?"ok":"bad"}"><b>${empty?"·":ok?"✓":"✗"} ${t}</b><span>${d}</span></div>`;
+  $("checks").innerHTML=bd(A.siteOk,"Platzverhältnis",A.siteTxt)+bd(A.massOk,"Massenerhaltung",A.massTxt)+bd(A.chargeOk,"Ladungsneutralität",A.chargeTxt)+`<div class="badge neutral"><b>Typ</b><span style="font-family:var(--f-body);font-size:13px">${esc(classify(rx))}</span></div>`;
+  $("mwg").innerHTML=mwgHTML(rx);
+  $("schottky").innerHTML=schottkyHTML(rx);
+  renderSugg();
+}
+function renderSugg(){
+  const box=$("sugg"), last=BLD.last;
+  if(!last){ box.innerHTML=""; return; }
+  if(!BLD.sugs.length){ box.innerHTML=BLD.rx[last].length&&!analyze(BLD.rx).ok?`<div class="note">Mit diesen Bausteinen allein gibt es keine passende Gegenseite. Ergänze auf derselben Seite z. B. ein Gas, ${K(RAW`\mathrm{e}^{\prime}`)} oder ${K(RAW`\mathrm{h}^{\bullet}`)}.</div>`:""; return; }
+  const other=last==="L"?"R":"L", nm=other==="L"?"linke Seite (Edukte)":"rechte Seite (Produkte)";
+  const A=analyze(BLD.rx);
+  const rows=BLD.sugs.map((s,i)=>{
+    if(s.full) return `<div class="srow glass2"><span class="tag">ganze Reaktion · ${esc(s.label)}</span><span class="m">${K(rxT(s.rx))}</span><button type="button" class="apply" data-sug="${i}">Komplett übernehmen</button></div>`;
+    const rx=other==="R"?{arrow:s.arrow||BLD.rx.arrow,L:BLD.rx.L,R:s.side}:{arrow:s.arrow||BLD.rx.arrow,L:s.side,R:BLD.rx.R};
+    const cur=BLD.auto[other]&&i===0;
+    return `<div class="srow glass2"><span class="tag">${cur?"eingesetzt":"Vorschlag"} · ${esc(s.label)}</span><span class="m">${K(rxT(rx))}</span>${cur?"":`<button type="button" class="apply" data-sug="${i}">Für ${nm} übernehmen</button>`}</div>`;
+  }).join("");
+  box.innerHTML=(A.ok&&!BLD.auto[other]?`<div class="note">Die Reaktion ist ausgeglichen. Andere passende Gegenseiten:</div>`:"")+rows;
+}
+function makeSuggestions(){
+  const last=BLD.last; if(!last){ BLD.sugs=[]; return; }
+  const other=last==="L"?"R":"L", A=BLD.rx[last];
+  if(!A.length){ BLD.sugs=[]; if(BLD.auto[other]){ BLD.rx[other]=[]; } return; }
+  BLD.sugs=suggestFor(A,last);
+  const first=BLD.sugs.find(s=>!s.full);
+  if((BLD.rx[other].length===0||BLD.auto[other])&&first){
+    const s=first; BLD.sugs=[s].concat(BLD.sugs.filter(x=>x!==s)); BLD.rx[other]=cloneSide(s.side); BLD.auto[other]=true; if(s.arrow) BLD.rx.arrow=s.arrow;
+  }
+}
+function renderTemplates(){
+  const fm=K(txtT(formula()));
+  $("tplformula").innerHTML=fm; $("symformula").innerHTML=fm;
+  const grpN={intern:"Intern (Eigenfehlordnung)",extern:`Extern (${S.X}₂)`,"extern-M":`Extern (${S.M}-Dampf)`,beide:`Beide Gase (${S.X}₂ + ${S.M})`,ionisierung:"Ionisierung",Dotierung:"Dotierung"};
+  $("tpls").innerHTML=templates().map(t=>`<button type="button" class="tpl glass2" data-id="${t.id}"><span class="tg">${grpN[t.grp]||t.grp}</span><span class="tn">${esc(t.name)}</span><span class="m">${K(rxT(t.rx))}</span><span class="note">${t.desc}</span></button>`).join("");
+}
+function renderSymtab(){
+  const m=S.zM,x=S.zX, rows=[
+    [spT("MM",0),`${esc(S.M)}<sup>${m}+</sup> auf regulärem Kationenplatz (effektiv neutral, ×)`],
+    [spT("XX",0),`${esc(S.X)}<sup>${x}−</sup> auf regulärem Anionenplatz`],
+    [spT("VM",-m),`Kationenleerstelle: es fehlen ${m} positive Ladungen → ${m}-fach negativ (′)`],
+    [spT("VX",x),`Anionenleerstelle: es fehlen ${x} negative Ladungen → ${x}-fach positiv (•)`],
+    [spT("Mi",m),`Zwischengitterkation, ${m}-fach positiv`],
+    [spT("Xi",-x),`Zwischengitteranion, ${x}-fach negativ`],
+    [spT("e",-1)+RAW`,\;`+spT("h",1),"Elektron im Leitungsband, Loch im Valenzband"]
+  ];
+  if(S.dop) rows.push([spT("DM",S.zD-m),`${esc(S.D)}<sup>${S.zD}+</sup> auf ${esc(S.M)}<sup>${m}+</sup>-Platz: effektive Ladung ${S.zD-m>0?"+":""}${S.zD-m}`]);
+  $("symtab").innerHTML="<tr><th>Symbol</th><th>Bedeutung</th></tr>"+rows.map(r=>`<tr><td class="m">${K(r[0])}</td><td>${r[1]}</td></tr>`).join("");
+}
+
+/* ---- Parameter-Controls ---- */
+const RANGES={lci:{min:-12,max:-1},lce:{min:-16,max:-2},lps:{min:-30,max:10},dm:{min:1,max:10},ld:{min:-10,max:-1}};
+function mRange(){ const a=lpM(S.lpmin),b=lpM(S.lpmax); return {min:Math.min(a,b),max:Math.max(a,b)}; }
+function syncCtl(){
+  document.body.classList.toggle("simple",simple());
+  document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===S.mode)));
+  $("modehint").textContent=simple()?"Einfach: nur Reaktionen und Tendenzen. Gleichgewichtskonstanten und Zahlenwerte sind auf Standardwerte gesetzt, das Brouwer-Diagramm ist schematisch wie in der Übung.":"Erweitert: alle Konstanten, Konzentrationen und Drücke als log-Werte einstellbar.";
+  $("iM").value=S.M; $("iX").value=S.X; $("izM").value=S.zM; $("izX").value=S.zX;
+  $("iD").value=S.D; $("izD").value=S.zD; $("idop").checked=S.dop; $("idis").value=S.dis;
+  $("lpmin").value=S.lpmin; $("lpmax").value=S.lpmax;
+  for(const id in RANGES){ const R=RANGES[id]; $("r-"+id).value=Math.round((S[id]-R.min)/(R.max-R.min)*1000); $("n-"+id).value=+S[id].toFixed(1); }
+  $("r-lp").value=Math.round((S.lp-S.lpmin)/(S.lpmax-S.lpmin)*1000); $("n-lp").value=+S.lp.toFixed(1);
+  const mr=mRange(), vm=lpM(S.lp); $("r-lpm").value=Math.round((vm-mr.min)/(mr.max-mr.min)*1000); $("n-lpm").value=+vm.toFixed(1);
+  $("r-kb").value=Math.round((S.lKB+40)/60*1000); $("n-kb").value=S.lKB;
+  $("gasX2").setAttribute("aria-pressed",String(S.gX)); $("gasMg").setAttribute("aria-pressed",String(S.gM));
+  $("gasX2").textContent=(S.gX?"✓ ":"")+S.X+"₂-Gas"; $("gasMg").textContent=(S.gM?"✓ ":"")+S.M+"-Dampf";
+  $("rnglab1").querySelector("span").textContent=`Rechenbereich log p(${S.X}₂) von`;
+  $("lplab").textContent=(simple()?`p(${S.X}₂)`:`log p(${S.X}₂)`)+(both()?` – zieht p(${S.M}) mit`:"");
+  $("lpmlab").textContent=simple()?`p(${S.M})`+(both()?` – zieht p(${S.X}₂) mit`:""):(both()?`log p(${S.M}) – zieht p(${S.X}₂) mit`:`log (p(${S.M}) / p*(${S.M})), relativ zum stöchiometrischen Punkt`);
+  $("rowX").hidden=!S.gX; $("rowM").hidden=!S.gM; $("rowKB").hidden=!both(); $("rowAx").style.display=both()?"flex":"none";
+  {const {a,b}=AB(); $("kblab").innerHTML=`log K<sub>B</sub> der Bildung ${K(RAW`${a>1?a+RAW`\,`:""}${rm(S.M)}(g) + ${new F(b,2).tex()}\,${txtT(S.X+"2")} \rightleftharpoons ${txtT(formula())}(s)`)}`;}
+  $("axX2").textContent=`p(${S.X}₂)`; $("axMg").textContent=`p(${S.M})`;
+  $("axX2").setAttribute("aria-pressed",String(S.axis!=="Mg")); $("axMg").setAttribute("aria-pressed",String(S.axis==="Mg"));
+  {const {a,b}=AB(); const rel=RAW`p_{${rm(S.M)}}^{${a}}\cdot p_{${txtT(S.X+"2")}}^{${new F(b,2).tex()}} = K_B`;
+   $("couple").innerHTML=both()?`Beide Gase stehen nur dann gleichzeitig mit dem Kristall im Gleichgewicht, wenn ${K(rel)}. Sonst wächst der Kristall oder zersetzt sich. Deshalb ist ein Druck frei wählbar, der andere folgt${simple()?"":`: jetzt log p(${esc(S.X)}₂) = ${num(S.lp,1)} und log p(${esc(S.M)}) = ${num(lpM(S.lp),1)}`}.`:"";}
+  $("defchecks").innerHTML=["VX","Xi","VM","Mi"].map(id=>`<label><input type="checkbox" data-inc="${id}" ${S.inc[id]?"checked":""}><span class="sw" style="background:var(${COL[id]})"></span>${K(labT(id))}</label>`).join("");
+  ["mue","muh","mui"].forEach(k=>{$(k).value=S[k]; $("o"+k).textContent=S[k];});
+  $("showslope").checked=S.showSlope;
+}
+function simpleDefaults(){
+  const {a,b}=AB();
+  S.lci=-5; S.lce=-9; S.dm=8; S.lps=0; S.ld=-3.5; S.lKB=(b/2)*S.lps;
+  S.mue=0; S.muh=-0.5; S.mui=-3; S.inc={VX:true,Xi:true,VM:true,Mi:true};
+}
+function modelChanged(){ if(simple()) autoRange(); }
+function wire(){
+  for(const id in RANGES){
+    const R=RANGES[id];
+    $("r-"+id).addEventListener("input",e=>{ S[id]=Math.round((R.min+e.target.value/1000*(R.max-R.min))*10)/10; $("n-"+id).value=S[id]; update(); });
+    $("n-"+id).addEventListener("change",e=>{ const v=parseFloat(String(e.target.value).replace(",",".")); if(isFinite(v)) S[id]=Math.max(R.min,Math.min(R.max,v)); syncCtl(); update(); });
+  }
+  const clampP=()=>{S.lp=Math.max(S.lpmin,Math.min(S.lpmax,S.lp));};
+  $("r-lp").addEventListener("input",e=>{ S.lp=Math.round((S.lpmin+e.target.value/1000*(S.lpmax-S.lpmin))*10)/10; syncCtl(); update(); });
+  $("n-lp").addEventListener("change",e=>{ const v=parseFloat(String(e.target.value).replace(",",".")); if(isFinite(v)){S.lp=v;clampP();} syncCtl(); update(); });
+  $("r-lpm").addEventListener("input",e=>{ const mr=mRange(); const v=Math.round((mr.min+e.target.value/1000*(mr.max-mr.min))*10)/10; S.lp=lpXfromM(v); clampP(); syncCtl(); update(); });
+  $("n-lpm").addEventListener("change",e=>{ const v=parseFloat(String(e.target.value).replace(",",".")); if(isFinite(v)){S.lp=lpXfromM(v);clampP();} syncCtl(); update(); });
+  $("r-kb").addEventListener("input",e=>{ S.lKB=Math.round((-40+e.target.value/1000*60)*2)/2; syncCtl(); update(); });
+  $("n-kb").addEventListener("change",e=>{ const v=parseFloat(String(e.target.value).replace(",",".")); if(isFinite(v)) S.lKB=Math.max(-40,Math.min(20,v)); syncCtl(); update(); });
+  document.querySelectorAll("[data-axis]").forEach(b=>b.addEventListener("click",()=>{ S.axis=b.dataset.axis; syncCtl(); update(); }));
+  const symIn=(id,key)=>$(id).addEventListener("input",e=>{ const v=e.target.value.replace(/[^A-Za-zÄÖÜäöü]/g,"").slice(0,3); if(v){ S[key]=v[0].toUpperCase()+v.slice(1); full(); } });
+  symIn("iM","M"); symIn("iX","X"); symIn("iD","D");
+  const intIn=(id,key,lo,hi)=>$(id).addEventListener("change",e=>{ const v=parseInt(e.target.value,10); if(isFinite(v)) S[key]=Math.max(lo,Math.min(hi,v)); resetBuilder(); modelChanged(); full(); loadTpl("af",false); });
+  intIn("izM","zM",1,5); intIn("izX","zX",1,3); intIn("izD","zD",1,6);
+  $("idop").addEventListener("change",e=>{ S.dop=e.target.checked; modelChanged(); full(); });
+  $("idis").addEventListener("change",e=>{ S.dis=e.target.value; modelChanged(); syncCtl(); update(); });
+  ["lpmin","lpmax"].forEach(k=>$(k).addEventListener("change",e=>{ const v=parseFloat(e.target.value); if(isFinite(v)) S[k]=v; if(S.lpmax-S.lpmin<4){ if(k==="lpmin") S.lpmax=S.lpmin+4; else S.lpmin=S.lpmax-4; } clampP(); syncCtl(); update(); }));
+  document.querySelectorAll("[data-gas]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.gas==="X2"?"gX":"gM", was=both();
+    S[k]=!S[k]; if(!S.gX&&!S.gM){ S[k]=true; return; }
+    if(both()&&!was){ const {a,b:bb}=AB(); S.lKB=simple()?(bb/2)*S.lps:Math.round((bb/2)*S.lps-5*a); }
+    if(!both()) S.axis=S.gX?"X2":"Mg";
+    full();
+  }));
+  document.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{
+    if(S.mode===b.dataset.mode) return;
+    S.mode=b.dataset.mode;
+    if(simple()){ simpleDefaults(); autoRange(); }
+    full();
+  }));
+  $("defchecks").addEventListener("change",e=>{ const id=e.target.dataset.inc; if(id){ S.inc[id]=e.target.checked; update(); } });
+  ["mue","muh","mui"].forEach(k=>$(k).addEventListener("input",e=>{ S[k]=parseFloat(e.target.value); $("o"+k).textContent=S[k]; drawCond(); }));
+  $("showslope").addEventListener("change",e=>{ S.showSlope=e.target.checked; drawBrouwer(); });
+  document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>applyPreset(b.dataset.preset)));
+  document.querySelectorAll(".tabbtn").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".tabbtn").forEach(x=>x.setAttribute("aria-selected",String(x===b)));
+    document.querySelectorAll("[data-panel]").forEach(p=>p.hidden=p.dataset.panel!==b.dataset.tab);
+    if(b.dataset.tab==="cond") drawCond(); if(b.dataset.tab==="brouwer") drawBrouwer();
+  }));
+  const setSide=sd=>{ BLD.side=sd; document.querySelectorAll("button[data-side]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.side===sd))); renderBuilder(); };
+  document.querySelectorAll("button[data-side]").forEach(b=>b.addEventListener("click",()=>setSide(b.dataset.side)));
+  ["sideL","sideR"].forEach(id=>$(id).addEventListener("click",e=>{ if(e.target===$(id)||e.target.classList.contains("empty")) setSide($(id).dataset.side); }));
+  $("palette").addEventListener("click",e=>{
+    const b=e.target.closest(".tok"); if(!b) return;
+    const k=b.dataset.k, q=b.dataset.q!==undefined?parseInt(b.dataset.q,10):spec(k).q0, sd=BLD.side;
+    if(BLD.auto[sd]){ BLD.rx[sd]=[]; BLD.auto[sd]=false; }
+    const arr=BLD.rx[sd], ex=arr.find(t=>t.k===k&&t.q===q);
+    if(ex) ex.c=ex.c.add(1); else arr.push({k,c:new F(1),q});
+    if(k==="dop") BLD.rx.arrow="irr";
+    edited(sd);
+  });
+  const eqbox=document.querySelector(".eqbox");
+  eqbox.addEventListener("click",e=>{
+    const b=e.target.closest("button.mini"); if(!b) return;
+    const sd=b.dataset.sd, arr=BLD.rx[sd], i=+b.dataset.i;
+    if(b.dataset.act==="del") arr.splice(i,1);
+    if(b.dataset.act==="qm") arr[i].q=Math.max(-6,arr[i].q-1);
+    if(b.dataset.act==="qp") arr[i].q=Math.min(6,arr[i].q+1);
+    BLD.auto[sd]=false; edited(sd);
+  });
+  eqbox.addEventListener("change",e=>{
+    const inp=e.target.closest("input.coef"); if(!inp) return;
+    const sd=inp.dataset.sd, f=parseF(inp.value), t=BLD.rx[sd][+inp.dataset.i];
+    if(f&&f.v>0) t.c=f;
+    BLD.auto[sd]=false; edited(sd);
+  });
+  $("sugg").addEventListener("click",e=>{
+    const b=e.target.closest("[data-sug]"); if(!b) return;
+    const s=BLD.sugs[+b.dataset.sug], other=BLD.last==="L"?"R":"L";
+    if(s.full){ BLD.rx=cloneRx(s.rx); BLD.last=null; BLD.sugs=[]; BLD.auto={L:false,R:false}; renderBuilder(); rebuildScene(); return; }
+    BLD.rx[other]=cloneSide(s.side); BLD.auto[other]=true; if(s.arrow) BLD.rx.arrow=s.arrow;
+    BLD.sugs=[s].concat(BLD.sugs.filter(x=>x!==s));
+    renderBuilder(); rebuildScene();
+  });
+  $("arrow").addEventListener("click",()=>{ BLD.rx.arrow=BLD.rx.arrow==="eq"?"irr":"eq"; renderBuilder(); rebuildScene(); });
+  $("bclear").addEventListener("click",()=>{ resetBuilder(); renderBuilder(); rebuildScene(); });
+  $("bswap").addEventListener("click",()=>{ const r=BLD.rx; BLD.rx={arrow:r.arrow,L:r.R,R:r.L}; BLD.last=null; BLD.sugs=[]; BLD.auto={L:false,R:false}; renderBuilder(); rebuildScene(); });
+  $("banim").addEventListener("click",()=>{ setView("rx"); playFromStart(); scrollLat(); });
+  $("tpls").addEventListener("click",e=>{ const b=e.target.closest(".tpl"); if(!b) return; loadTpl(b.dataset.id,true); });
+  $("bdom").addEventListener("click",()=>{ const pi=pairInfo(RES.cur.pos,RES.cur.neg); if(pi.t&&tplById(pi.t)) loadTpl(pi.t,true); else { setView("snap"); scrollLat(); } });
+  document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+  $("play").addEventListener("click",()=>{ if(playing) stop(); else { if(+$("scrub").value>=1000) $("scrub").value=0; play(); } });
+  $("scrub").addEventListener("input",()=>{ stop(); drawScene(); });
+}
+function resetBuilder(){ BLD.rx={arrow:"eq",L:[],R:[]}; BLD.last=null; BLD.sugs=[]; BLD.auto={L:false,R:false}; }
+function edited(sd){ BLD.last=sd; makeSuggestions(); renderBuilder(); rebuildScene(); }
+function scrollLat(){ const r=$("latcard").getBoundingClientRect(); if(r.top<0||r.top>window.innerHeight*0.6) $("latcard").scrollIntoView({behavior:"smooth",block:"start"}); }
+function loadTpl(id,anim){
+  const t=tplById(id); if(!t) return;
+  BLD.rx=cloneRx(t.rx); BLD.last=null; BLD.sugs=[]; BLD.auto={L:false,R:false};
+  renderBuilder(); rebuildScene();
+  if(anim){ setView("rx"); playFromStart(); scrollLat(); }
+}
+function setView(v){
+  VIEW=v; document.querySelectorAll("[data-view]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===v)));
+  $("scrubrow").style.visibility=v==="rx"?"visible":"hidden";
+  stop(); rebuildScene();
+}
+function rebuildScene(){
+  if(VIEW==="rx") SCENE=planScene(BLD.rx); else if(RES) SCENE=snapScene(RES.cur,RES.Mo);
+  drawScene(); latCaption();
+}
+function drawScene(){ if(SCENE) renderScene(SCENE,VIEW==="rx"?+$("scrub").value/1000:1); }
+function play(){
+  playing=true; $("play").textContent="❚❚ Pause";
+  let last=performance.now();
+  const dur=Math.max(2400,900*((SCENE&&SCENE.info?SCENE.info.ev.length:1)+1));
+  const step=now=>{ if(!playing) return; const v=Math.min(1000,+$("scrub").value+(now-last)/dur*1000); last=now; $("scrub").value=v; drawScene(); if(v>=1000) stop(); else raf=requestAnimationFrame(step); };
+  raf=requestAnimationFrame(step);
+}
+function stop(){ playing=false; cancelAnimationFrame(raf); $("play").textContent="▶ Abspielen"; }
+function playFromStart(){ stop(); $("scrub").value=0; drawScene(); play(); }
+function latCaption(){
+  if(VIEW==="snap"&&SCENE&&RES){
+    const parts=Object.entries(SCENE.cnt).filter(([,k])=>k>0).map(([id,k])=>`${k}× ${K(labT(id))}`);
+    $("latcap").innerHTML=`<b>Momentaufnahme</b>${simple()?` (${esc(levelWord(RES.ri,RES.regs.length))||"aktueller Druck"})`:` bei ${esc(axShort())} = ${num(toAx(S.lp),1)}`}: ${parts.join(", ")||"praktisch defektfrei"}. Symbolzahl logarithmisch skaliert (ein Symbol weniger ≈ 0,8 Dekaden), nur zur Orientierung.`;
+    return;
+  }
+  const rx=BLD.rx; if(!rx.L.length&&!rx.R.length){ $("latcap").innerHTML="Baue unten eine Reaktion oder wähle eine Vorlage – sie läuft dann hier im Gitter ab."; return; }
+  const I=SCENE.info, A=analyze(rx), bits=[];
+  const c=t=>I.ev.filter(e=>e.ty===t).length, ce=(t,el)=>I.ev.filter(e=>e.ty===t&&e.el===el).length;
+  if(ce("hop","X")) bits.push(`${ce("hop","X")} ${esc(S.X)} springt auf Zwischengitter`);
+  if(ce("hop","M")) bits.push(`${ce("hop","M")} ${esc(S.M)} springt auf Zwischengitter`);
+  if(ce("gas","X")) bits.push(`${ce("gas","X")} ${esc(S.X)} verlässt den Kristall als Gas`);
+  if(ce("gas","M")) bits.push(`${ce("gas","M")} ${esc(S.M)} dampft aus dem Gitter ab`);
+  if(ce("surf","X")+ce("surf","M")) bits.push(`${ce("surf","X")+ce("surf","M")} Ion(en) wandern an die Oberfläche (neue Formeleinheit)`);
+  if(ce("fromgas","X")) bits.push(`${ce("fromgas","X")} ${esc(S.X)} aus dem Gas auf Zwischengitter`);
+  if(ce("fromgas","M")) bits.push(`${ce("fromgas","M")} ${esc(S.M)} aus dem Dampf auf Zwischengitter`);
+  if(ce("fromsurf","X")+ce("fromsurf","M")) bits.push(`Ionen von der Oberfläche auf Zwischengitter`);
+  if(c("dop")) bits.push(`${c("dop")} ${esc(S.D)} besetzt ${esc(S.M)}-Plätze`);
+  if(ce("gas2surf","X")) bits.push(`${esc(S.X)} aus dem Gas baut neue Plätze an der Oberfläche`);
+  if(ce("gas2surf","M")) bits.push(`${esc(S.M)} aus dem Dampf baut neue Plätze an der Oberfläche`);
+  if(ce("surf2gas","X")) bits.push(`${esc(S.X)} geht von der Oberfläche ins Gas`);
+  if(ce("surf2gas","M")) bits.push(`${esc(S.M)} dampft von der Oberfläche ab`);
+  if(I.E) bits.push(`${I.E} e′ ins Leitungsband`);
+  if(I.H) bits.push(`${I.H} h• im Valenzband`);
+  $("latcap").innerHTML=`<b>${esc(classify(rx))}:</b> ${bits.join(" · ")||"keine Gitteränderung"}.${I.rev?" Rückreaktion: Die Animation läuft rückwärts, Defekte verschwinden.":""}${I.capped?" Große Koeffizienten sind auf 4 Symbole gekürzt.":""}${A.ok?"":" <span style=\"color:var(--bad)\">Achtung: Die Reaktion ist noch nicht ausgeglichen, das Bild ist nur schematisch.</span>"} Schematisches 2D-Gitter (Steinsalz-artig).`;
+}
+
+/* ---- Diagramme ---- */
+let PB=null,PC=null;
+const x2def=()=>both()&&!simple()?{f:v=>axM()?lpXfromM(v):lpM(v),lab:axM()?`log p(${S.X}₂)`:`log p(${S.M})`}:null;
+const simpleX=()=>axM()?`p(${S.M})`:`p(${S.X}₂)`;
+function drawBrouwer(){
+  if(!RES) return;
+  const {Mo,grid,regs}=RES, xs=grid.map(g=>toAx(g.lp)), ids=Mo.ids, sm=simple();
+  const series=ids.map(id=>({id,col:COL[id],ys:grid.map(g=>g.c[id]),tex:brT(id),lw:id==="D"?1.6:2.2,dash:id==="D"}));
+  const all=series.flatMap(s=>s.ys); const ymax=Math.ceil(Math.max(...all))+1; const ymin=Math.max(Math.floor(Math.min(...all)),ymax-20);
+  const regions=regs.map((r,i)=>({x0:toAx(r.lp0),x1:toAx(r.lp1),label:ROM[i]||String(i+1)}));
+  const slopes=[];
+  if(S.showSlope) regs.forEach(r=>{
+    const w=Math.abs(toAx(r.lp1)-toAx(r.lp0)); if(w<Math.abs(toAx(S.lpmax)-toAx(S.lpmin))*0.09) return;
+    const im=Math.round((r.i0+r.i1)/2);
+    for(const s of series){ const v=s.ys[im]; if(v<ymin+0.3||v>ymax-0.2) continue; slopes.push({x:xs[im],y:v,t:r.sl[s.id].txt()}); }
+  });
+  const xmin=Math.min(xs[0],xs[xs.length-1]),xmax=Math.max(xs[0],xs[xs.length-1]);
+  PB.set({xs,series,regions,slopes,xmin,xmax,ymin,ymax,simple:sm,marker:toAx(S.lp),
+    xlab:sm?simpleX():axName(), x2:x2def(), ylab:sm?"log [Defekt]":"log Konzentration (Platzanteil)",
+    tip:i=>{ const ri=regs.findIndex(r=>i>=r.i0&&i<=r.i1), r=regs[ri];
+      const head=sm?`Bereich ${ROM[ri]||""}`:`${esc(axShort())} = ${num(xs[i],1)} · Bereich ${ROM[ri]||""}`;
+      return `<div class="h">${head}</div>`+series.slice().sort((a,b)=>b.ys[i]-a.ys[i]).map(s=>`<div class="r"><span><span class="d" style="background:var(${s.col})"></span>${K(s.tex)}</span><b>${sm?"Steigung "+r.sl[s.id].txt():num(s.ys[i],2)}</b></div>`).join(""); }});
+  $("brtitle").innerHTML=`<b>Brouwer-Diagramm ${K(txtT(formula()))} in ${K(gasNameT())}${S.dop?" mit "+esc(S.D)+"-Dotierung":""}</b><span class="r">${sm?"schematisch":"doppellogarithmisch"} · Klick setzt p</span>`;
+  let h=`<tr><th>Bereich</th>${sm?"":`<th>${esc(axShort())} von … bis</th>`}<th style="text-align:left">Neutralität (Brouwer)</th>${ids.map(id=>`<th class="m">${K(brT(id))}</th>`).join("")}</tr>`;
+  regs.forEach((r,i)=>{ const a=toAx(r.lp0),b=toAx(r.lp1); h+=`<tr${i===RES.ri?' style="background:var(--band)"':""}><td>${ROM[i]}</td>${sm?"":`<td>${num(Math.min(a,b),1)} … ${num(Math.max(a,b),1)}</td>`}<td class="m" style="text-align:left">${K(pairNeutralT(Mo,r.A,r.B))}</td>${ids.map(id=>`<td>${r.sl[id].txt()}</td>`).join("")}</tr>`; });
+  $("slopetab").innerHTML=h;
+}
+function drawCond(){
+  if(!RES) return;
+  const {Mo,grid}=RES, xs=grid.map(g=>toAx(g.lp)), sm=simple();
+  const ion=["VX","Xi","VM","Mi"].filter(id=>Mo.ids.includes(id));
+  const se=grid.map(g=>g.c.e+S.mue), sh=grid.map(g=>g.c.h+S.muh);
+  const si=grid.map(g=>lse(ion.map(id=>Math.log10(Math.abs(Mo.ds[id].q))+g.c[id]+S.mui)));
+  const st=grid.map((g,i)=>lse([se[i],sh[i],si[i]]));
+  const series=[
+    {col:"--c1",ys:se,tex:RAW`\sigma_n\;(\mathrm{e}^{\prime})`},
+    {col:"--c2",ys:sh,tex:RAW`\sigma_p\;(\mathrm{h}^{\bullet})`},
+    {col:"--c3",ys:si,tex:RAW`\sigma_{\mathrm{ion}}`},
+    {col:"--ink",ys:st,tex:RAW`\sigma_{\mathrm{ges}}`,lw:3.2,dash:true}
+  ];
+  const all=series.flatMap(s=>s.ys), ymax=Math.ceil(Math.max(...all))+1, ymin=Math.max(Math.floor(Math.min(...all)),ymax-18);
+  PC.set({xs,series,regions:RES.regs.map((r,i)=>({x0:toAx(r.lp0),x1:toAx(r.lp1),label:ROM[i]})),xmin:Math.min(xs[0],xs[xs.length-1]),xmax:Math.max(xs[0],xs[xs.length-1]),ymin,ymax,simple:sm,marker:toAx(S.lp),
+    xlab:sm?simpleX():axName(), x2:x2def(), ylab:"log σ (relativ)",
+    tip:i=>`<div class="h">${sm?"":num(xs[i],1)}</div>`+series.map(s=>`<div class="r"><span><span class="d" style="background:var(${s.col})"></span>${K(s.tex)}</span><b>${sm?"":num(s.ys[i],2)}</b></div>`).join("")});
+  $("condtitle").innerHTML=`<b>Teilleitfähigkeiten ${K(txtT(formula()))}</b><span class="r">relativ, log · Summe = σ<sub>ges</sub></span>`;
+  $("condlead").innerHTML=`Die Summe der Teilleitfähigkeiten ${K(RAW`\sigma_j = |z_j|\,e\,c_j\,\mu_j`)} ergibt die elektrische Leitfähigkeit (VL 4).${sm?" Im einfachen Modus mit Standard-Beweglichkeiten (Elektronen > Löcher ≫ Ionen).":" Beweglichkeiten relativ, als Zehnerlogarithmus:"}`;
+}
+function renderDeriv(){
+  const {Mo,regs}=RES, {a,b,m,x}=Mo, Kc=Mo.K, X=S.X, M=S.M, sm=simple();
+  const bb=new F(b,2*a), pX=RAW`p_{${txtT(X+"2")}}`, inv=a>1?RAW`^{1/${a}}`:"";
+  const ln=(tex,note)=>`<div>${K(tex)}${!sm&&note?` <span class="note">(${note})</span>`:""}</div>`;
+  let sys=ln(RAW`K_i = [\mathrm{e}^{\prime}]\,[\mathrm{h}^{\bullet}]`,`log K<sub>i</sub> = ${num(Kc.Ki,1)}`);
+  sys+=ln(RAW`${brT("VX")} = K_R\,${pX}^{-\frac{1}{2}}\,[\mathrm{e}^{\prime}]^{-${x}}`,`log K<sub>R</sub> = ${num(Kc.KR,1)}`);
+  if(S.inc.Xi) sys+=ln(RAW`${brT("Xi")} = K_O\,${pX}^{\frac{1}{2}}\,[\mathrm{h}^{\bullet}]^{-${x}}`,`log K<sub>O</sub> = ${num(Kc.KO,1)}`);
+  if(S.inc.VM) sys+=ln(RAW`${brT("VM")} = K_{V}${inv}\,${pX}^{${bb.tex()}}\,[\mathrm{h}^{\bullet}]^{-${m}}`,`log K = ${num(Kc.KVM,1)}`);
+  if(S.inc.Mi) sys+=ln(RAW`${brT("Mi")} = K_{i,M}${inv}\,${pX}^{${bb.neg().tex()}}\,[\mathrm{e}^{\prime}]^{-${m}}`,`log K = ${num(Kc.KMi,1)}`);
+  if(S.dop&&Mo.ds.D) sys+=ln(RAW`${brT("D")} = \text{konst.}`,`= 10<sup>${num(S.ld,1)}</sup>`);
+  let couple="";
+  if(S.gM) couple=`<p class="note">${both()?"Beide Gase sind über die Bildungsreaktion gekoppelt":"Umrechnung auf den Metalldampf"}: ${K(RAW`${a>1?a+RAW`\,`:""}${rm(M)}(g) + ${new F(b,2).tex()}\,${txtT(X+"2")} \rightleftharpoons ${txtT(formula())}(s) \;\Rightarrow\; p_{${rm(M)}}^{${a}}\,${pX}^{${new F(b,2).tex()}} = K_B`)}${both()&&!sm?` (log K<sub>B</sub> = ${num(S.lKB,1)})`:""}. Steigungen gegenüber ${K(RAW`p_{${rm(M)}}`)} = Steigung gegenüber ${K(pX)} mal ${K(RAW`\left(-${new F(2*a,b).tex()}\right)`)}.</p>`;
+  let h=`<div class="reg glass2"><h3>Gleichungssystem <small>MWG aller Teilreaktionen${sm?"":" · log K aus deinen Eingaben"}</small></h3>
+  <div class="sys">${sys}</div>
+  ${sm?"":`<p class="note">Innere Gleichgewichte folgen daraus: log K<sub>AF</sub> = ${num(Kc.KAF,1)}, log K<sub>F</sub> = ${num(Kc.KF,1)}, log K<sub>S</sub> = ${num(Kc.KS,1)}, log K<sub>AS</sub> = ${num(Kc.KAS,1)}.</p>`}
+  <p class="note">Allgemeine Elektroneutralität:</p>
+  <div class="res m">${K(neutralT(Mo,Mo.ids))}</div>
+  <p class="note">Diese Summe lässt sich nicht logarithmieren. Die Brouwer-Näherung behält pro Bereich nur den größten positiven und den größten negativen Term. Dann ist jede Konzentration ein Potenzgesetz ${K(RAW`c \propto ${pVarT()}^{\,s}`)}.</p>${couple}</div>`;
+  regs.forEach((r,i)=>{
+    const pi=pairInfo(r.A,r.B), t=pi.t?tplById(pi.t):null, x0=toAx(r.lp0), x1=toAx(r.lp1);
+    const lvl=levelWord(i,regs.length);
+    h+=`<div class="reg glass2${i===RES.ri?" cur":""}"><h3>Bereich ${ROM[i]} <small>${lvl}${sm?"":` · ${esc(axShort())} von ${num(Math.min(x0,x1),1)} bis ${num(Math.max(x0,x1),1)}`}</small></h3>
+      <p><b>Neutralität (Brouwer):</b> <span class="m">${K(pairNeutralT(Mo,r.A,r.B))}</span></p>
+      ${t?`<p><b>Dominante Reaktion:</b> <span class="m">${K(rxT(t.rx))}</span></p><p class="m">${mwgHTML(t.rx,false)}</p>`:""}
+      <p class="note">${pi.txt}</p>
+      <p><b>Ergebnis:</b> <span class="m">${K(Mo.ids.map(id=>propT(id,r.sl[id])).join(RAW`,\quad `))}</span></p>
+      ${t?`<div><button class="apply" type="button" data-tpl="${t.id}">Reaktion im Gitter zeigen</button></div>`:""}
+    </div>`;
+  });
+  $("deriv").innerHTML=h;
+  $("deriv").querySelectorAll("[data-tpl]").forEach(b=>b.addEventListener("click",()=>loadTpl(b.dataset.tpl,true)));
+}
+function renderSummary(){
+  const {Mo,cur,regs,ri}=RES, X=S.X, M=S.M, sm=simple();
+  const pi=pairInfo(cur.pos,cur.neg), t=pi.t?tplById(pi.t):null, lv=levelWord(ri,regs.length);
+  const ion=["VX","Xi","VM","Mi"].filter(id=>Mo.ids.includes(id));
+  const sn=cur.c.e+S.mue, sp=cur.c.h+S.muh, si=lse(ion.map(id=>Math.log10(Math.abs(Mo.ds[id].q))+cur.c[id]+S.mui));
+  const lt=sn>=sp&&sn>=si?"n-Leitung (Elektronen)":sp>=sn&&sp>=si?"p-Leitung (Löcher)":"Ionenleitung";
+  const order=Mo.ids.slice().sort((a,b)=>cur.c[b]-cur.c[a]).slice(0,3);
+  const top=sm?K(order.map(brT).join(" > ")):K(order.map(id=>RAW`${brT(id)}\approx ${pow10T(cur.c[id])}`).join(RAW`,\;`));
+  const atm=sm?`${K(gasNameT())}${lv?" · "+esc(lv):""}`:(both()?`${K(gasNameT())}: log p(${esc(X)}₂) = ${num(S.lp,1)}, log p(${esc(M)}) = ${num(lpM(S.lp),1)}`:S.gX?`${K(txtT(X+"2"))}, log p = ${num(S.lp,1)}`:`${esc(M)}-Dampf, log(p/p*) = ${num(lpM(S.lp),1)}`);
+  $("sumgrid").innerHTML=`
+   <div class="kpi glass2"><div class="k">System</div><div class="v m">${K(txtT(formula())+(S.dop&&Mo.ds.D?" + "+txtT(dopFormula()):""))} in ${atm}</div></div>
+   <div class="kpi glass2"><div class="k">Bereich</div><div class="v">${ROM[ri]||"–"} von ${regs.length}${lv?" · "+esc(lv):""}</div></div>
+   <div class="kpi glass2"><div class="k">Neutralität (Brouwer)</div><div class="v m">${K(pairNeutralT(Mo,cur.pos,cur.neg))}</div></div>
+   <div class="kpi glass2"><div class="k">Leitungstyp</div><div class="v">${lt}</div></div>
+   <div class="kpi glass2" style="grid-column:1/-1"><div class="k">Dominante Reaktion</div><div class="v m">${t?K(rxT(t.rx)):"–"}</div></div>
+   <div class="kpi glass2" style="grid-column:1/-1"><div class="k">${sm?"Häufigste Defekte (absteigend)":"Häufigste Defekte"} · Steigungen in diesem Bereich</div><div class="v m">${top}<br>${K(Mo.ids.map(id=>propT(id,cur.sl[id])).join(RAW`,\quad `))}</div></div>`;
+  $("sumtext").innerHTML=pi.txt;
+  $("plevel").innerHTML=sm?`Bereich ${ROM[ri]||"–"}${lv?" ("+esc(lv)+")":""}`:`Bereich ${ROM[ri]||"–"}${lv?" ("+esc(lv)+")":""} · stöchiometrischer Punkt bei log p* = ${num(S.lps,1)}`;
+}
+function renderNotes(){
+  const {a,b}=AB(), m=S.zM, x=S.zX, q=S.zD-m;
+  $("formula").innerHTML=K(txtT(formula()));
+  $("crystnote").innerHTML=`${esc(S.M)}<sup>${m}+</sup> und ${esc(S.X)}<sup>${x}−</sup> ⇒ ${K(txtT(formula()))}, Platzverhältnis ${a} : ${b}. Ternäre Verbindungen (z. B. BaTiO₃) gehen im Baukasten nur über die Bausteine eines Teilgitters.`;
+  $("dopnote").innerHTML=S.dop?`${K(spT("DM",q))}: effektive Ladung ${q>0?"+":""}${q} → ${q>0?"Donor":q<0?"Akzeptor":"isovalent (keine Wirkung auf die Neutralität)"}. Verbindung ${K(txtT(dopFormula()))}.`:"aus";
+  const dn={AF:"Anti-Frenkel",F:"Frenkel",S:"Schottky",AS:"Anti-Schottky",EL:"elektronische Fehlordnung"}[S.dis];
+  $("knote").innerHTML=simple()?`Wie in den Aufgaben: „${dn} dominiert“. Alle Konstanten sind Standardwerte, nur die Tendenzen zählen.`:`Am stöchiometrischen Punkt dominiert ${dn}. Daraus werden alle Gleichgewichtskonstanten berechnet (siehe Herleitung).`;
+}
+
+/* ---- Hauptupdate ---- */
+function update(){
+  RES=compute();
+  renderNotes(); renderSummary(); drawBrouwer();
+  if(!$("c-cond").closest("[data-panel]").hidden) drawCond();
+  renderDeriv();
+  if(VIEW==="snap") rebuildScene();
+}
+function full(){
+  syncCtl(); buildPalette(); renderTemplates(); renderSymtab();
+  renderBuilder(); update(); rebuildScene();
+}
+function applyPreset(id){
+  const P=PRESETS[id]; if(!P) return;
+  const keep={mode:S.mode,mue:S.mue,muh:S.muh,mui:S.mui,showSlope:S.showSlope};
+  Object.assign(S,JSON.parse(JSON.stringify(DEF)),JSON.parse(JSON.stringify(P)),keep);
+  S.inc={VX:true,Xi:true,VM:true,Mi:true};
+  if(simple()){
+    simpleDefaults(); autoRange();
+    // Druck in den Bereich legen, in dem die Vorlage dominiert
+    const R=compute(), tgt=R.regs.find(r=>pairInfo(r.A,r.B).t===P.tpl);
+    S.lp=tgt?Math.round((tgt.lp0+tgt.lp1)/2):Math.round((S.lpmin+S.lpmax)/2);
+  } else if(P.lp===undefined) S.lp=Math.max(S.lpmin,Math.min(S.lpmax,S.lps-12));
+  document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===id)));
+  resetBuilder();
+  full();
+  loadTpl(P.tpl||"af",true);
+}
+
+/* ---- Start ---- */
+PB=new Plot("c-br"); PC=new Plot("c-cond");
+PB.onPick=v=>{ S.lp=Math.max(S.lpmin,Math.min(S.lpmax,fromAx(Math.round(v*10)/10))); syncCtl(); update(); };
+PC.onPick=PB.onPick;
+wire();
+const mq=window.matchMedia("(prefers-color-scheme: dark)"); if(mq.addEventListener) mq.addEventListener("change",()=>{drawBrouwer();drawCond();drawScene();});
+applyPreset("mx");
+const onMJ=()=>{ TXC.clear(); full(); };
+if(window.__mjReady) onMJ(); else window.addEventListener("mjready",onMJ,{once:true});
+})();
+</script>
+</body>
+</html>

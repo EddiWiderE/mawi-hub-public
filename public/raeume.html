@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Raumfinder · Mawi Hub</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mawi Hub">
+  <meta name="theme-color" content="#050506">
+  <script>try{var e=JSON.parse(localStorage.getItem('mawi-einstellungen')||'{}');if(e.akzent&&e.akzent!=='schwarzglanz')document.documentElement.dataset.akzent=e.akzent}catch(_){}</script>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/js/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="raumseite">
+  <nav class="nav" id="kopf" aria-label="Hauptnavigation"></nav>
+  <script src="/js/kopf.js"></script>
+
+  <header class="wrap lern-kopf">
+    <div class="eyebrow">Raumfinder · TU Darmstadt</div>
+    <h1>Wo ist der Raum?</h1>
+    <p class="muted">Raum eingeben (z. B. <span class="mono">L201/128</span> oder <span class="mono">S1|01 A1</span>) – Karte, Route bis zum Eingang und Tipps der Gruppe für den Weg im Gebäude.</p>
+    <form class="raum-suche" id="raum-form" autocomplete="off">
+      <input class="search" id="raum-eingabe" list="raum-liste" placeholder="Raum oder Gebäude, z. B. L2|01 128" aria-label="Raum suchen">
+      <datalist id="raum-liste"></datalist>
+      <button class="btn primary" type="submit">Finden</button>
+    </form>
+    <div class="raum-chips" id="meine-raeume" aria-label="Räume aus deinem Stundenplan"></div>
+  </header>
+
+  <main class="wrap">
+    <p class="error" id="raum-fehler" hidden></p>
+    <section class="raum-ansicht" id="raum-ansicht" hidden>
+      <div class="raum-karte-box card">
+        <div id="karte" class="raum-karte" role="region" aria-label="Karte"></div>
+        <p class="muted klein" id="karte-hinweis" hidden>Für dieses Gebäude gibt es keine Kartendaten – die Route führt zur Adresse.</p>
+        <div class="row raum-karte-leiste">
+          <button class="btn small" id="standort" type="button">📍 Mein Standort</button>
+          <span class="muted klein" id="standort-info"></span>
+        </div>
+      </div>
+      <div class="raum-info">
+        <div class="card" id="raum-kopf"></div>
+        <div class="card">
+          <h3>Route bis zum Eingang</h3>
+          <p class="muted klein" id="route-ziel"></p>
+          <div class="row raum-routen" id="routen"></div>
+        </div>
+        <div class="card" id="foto-karte" hidden></div>
+      </div>
+      <div class="card raum-wege">
+        <div class="row" style="justify-content:space-between"><h3>Weg im Gebäude</h3><span class="badge" id="wege-zahl"></span></div>
+        <p class="muted klein">Öffentliche Geschosspläne gibt es von der TU nicht – hier sammelt die Gruppe, wie man vom Eingang zum Raum kommt (Treppe, Aufzug, Flur, Schilder …).</p>
+        <div id="wege-liste" class="list"></div>
+        <form id="weg-form" class="weg-form">
+          <label class="feld voll">Deine Beschreibung<textarea id="weg-text" rows="3" maxlength="600" placeholder="z. B. Haupteingang rein, Treppe rechts in den 1. Stock, dann den Flur links bis zum Ende"></textarea></label>
+          <div class="row" style="justify-content:space-between"><span class="error" id="weg-fehler" hidden></span><button class="btn primary small" type="submit" id="weg-senden">Beschreibung speichern</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="card raum-plaene">
+      <h3>Lagepläne der TU</h3>
+      <p class="muted klein">Offizielle Übersichtspläne zum Ausdrucken (PDF, tu-darmstadt.de).</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap">
+        <a class="btn small" href="https://www.tu-darmstadt.de/media/dezernat_iv/lageplnews0809/plan_lichtwiese_2023.pdf" target="_blank" rel="noopener">Lichtwiese</a>
+        <a class="btn small" href="https://www.tu-darmstadt.de/media/dezernat_iv/lageplnews0809/plan_stadtmitte_2023.pdf" target="_blank" rel="noopener">Stadtmitte</a>
+        <a class="btn small" href="https://www.tu-darmstadt.de/universitaet/campus/gebaeudeadressen_2/index.de.jsp" target="_blank" rel="noopener">Alle Gebäudeadressen</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap" id="raum-quelle">Karte © OpenStreetMap-Mitwirkende · Adressen: TU Darmstadt</footer>
+  <script src="/js/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="/js/raeume.js"></script>
+</body>
+</html>

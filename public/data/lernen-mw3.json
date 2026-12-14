@@ -1,0 +1,2984 @@
+{
+ "kurs": "MW3",
+ "titel": "Materialwissenschaft III – Realkristalle und deren Eigenschaften",
+ "dozent": "Prof. Dr.-Ing. Karsten Durst",
+ "hinweis": "Fragen: offizieller Fragenkatalog (ohne Lösungen). Antworten sind ausgearbeitete Vorschläge – bitte mit Vorlesungsfolien abgleichen. Gewichtung: Auswertung von 10 Altklausuren (2007–2024), davon 6 im aktuellen Format (ab 2015).",
+ "klausuren": [
+  "07/08 (1)",
+  "07/08 (2)",
+  "09/10 (1)",
+  "11/12 (2)",
+  "2015",
+  "17/18",
+  "19/20",
+  "19/20 NK",
+  "20/21",
+  "2024"
+ ],
+ "neuesFormat": [
+  "2015",
+  "17/18",
+  "19/20",
+  "19/20 NK",
+  "20/21",
+  "2024"
+ ],
+ "vorlesungen": [
+  {
+   "nr": 1,
+   "titel": "Einführung",
+   "von": 1,
+   "bis": 10
+  },
+  {
+   "nr": 2,
+   "titel": "Thermodynamik der Punktdefekte",
+   "von": 11,
+   "bis": 17
+  },
+  {
+   "nr": 3,
+   "titel": "Defekte in Ionenkristallen",
+   "von": 18,
+   "bis": 25
+  },
+  {
+   "nr": 4,
+   "titel": "Externe Defektgleichgewichte",
+   "von": 26,
+   "bis": 36
+  },
+  {
+   "nr": 5,
+   "titel": "Mechanik",
+   "von": 37,
+   "bis": 45
+  },
+  {
+   "nr": 6,
+   "titel": "Versetzungen",
+   "von": 46,
+   "bis": 52
+  },
+  {
+   "nr": 7,
+   "titel": "Kräfte auf Versetzungen",
+   "von": 53,
+   "bis": 63
+  },
+  {
+   "nr": 8,
+   "titel": "Versetzungsreaktionen",
+   "von": 64,
+   "bis": 73
+  },
+  {
+   "nr": 9,
+   "titel": "Einkristallplastizität",
+   "von": 74,
+   "bis": 83
+  },
+  {
+   "nr": 10,
+   "titel": "Peierlspotential, spröde-duktil",
+   "von": 84,
+   "bis": 91
+  },
+  {
+   "nr": 11,
+   "titel": "Mischkristall- und Ausscheidungshärtung",
+   "von": 92,
+   "bis": 103
+  },
+  {
+   "nr": 12,
+   "titel": "Korn- und Phasengrenzen",
+   "von": 104,
+   "bis": 110
+  }
+ ],
+ "karten": [
+  {
+   "nr": 1,
+   "vl": 1,
+   "kurz": "Definition MaWi und Werkstofftechnik",
+   "frage": "Definieren Sie Materialwissenschaft und Werkstofftechnik",
+   "antwort": "• **Materialwissenschaft**: erforscht den Zusammenhang zwischen Aufbau (Bindung, Kristallstruktur, Defekte, Gefüge) und Eigenschaften von Materialien – eher grundlagenorientiert.\n• **Werkstofftechnik**: nutzt dieses Wissen, um Werkstoffe gezielt herzustellen, zu verarbeiten, zu prüfen und für Anwendungen auszuwählen – eher anwendungsorientiert.\n• Gemeinsamer Kern: Herstellung → Struktur/Gefüge → Eigenschaften → Anwendung (Werkstofftetraeder).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 2,
+   "vl": 1,
+   "kurz": "Themenfelder Semester 1–4",
+   "frage": "Welche große Themenfelder werden in den ersten 4 Semester besprochen?",
+   "antwort": "• MaWi I: Kristallografie, Kristallchemie, Bindung.\n• MaWi II: Thermodynamik und Kinetik des Festkörpers, Phasendiagramme, Diffusion.\n• MaWi III: Realkristalle – Defekte (Punktdefekte, Versetzungen, Grenzflächen) und Plastizität/Härtung.\n• MaWi IV: funktionale/physikalische Eigenschaften (elektrisch, magnetisch, optisch …).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 3,
+   "vl": 1,
+   "kurz": "Defektarten und Klassifikation",
+   "frage": "Welche Defekte gibt es im kristallinen Festkörper und wie können diese Defekte klassifiziert werden?",
+   "antwort": "Einteilung nach der **Dimension**:\n• 0D – Punktdefekte: Leerstellen, Zwischengitteratome, Substitutionsatome, Frenkel-/Schottky-Paare, elektronische Defekte.\n• 1D – Liniendefekte: Versetzungen (Stufe, Schraube, gemischt).\n• 2D – Flächendefekte: Korngrenzen, Phasengrenzen, Stapelfehler, Zwillingsgrenzen, Oberflächen.\n• 3D – Volumendefekte: Poren, Ausscheidungen, Einschlüsse, Risse.\nAußerdem: thermisch (Gleichgewicht, nur Punktdefekte) vs. nicht im Gleichgewicht (Versetzungen, Korngrenzen).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 4,
+   "vl": 1,
+   "kurz": "Eigenschaften über Defekte (4 Beispiele)",
+   "frage": "Welche Eigenschaften können über welche Defekte beeinflusst werden, benennen Sie 4 Beispiele!",
+   "antwort": "• Festigkeit/Härte ↔ Versetzungen, Fremdatome, Ausscheidungen, Korngrenzen (Härtungsmechanismen).\n• Diffusion/Kriechen ↔ Leerstellen (Leerstellenmechanismus).\n• Ionenleitfähigkeit ↔ Sauerstoffleerstellen in dotiertem ZrO_{2} (Lambdasonde, Brennstoffzelle).\n• Elektrische Leitfähigkeit von Halbleitern ↔ Dotieratome; Farbe ↔ Farbzentren (F-Zentren).\n• Duktilität/Zähigkeit ↔ Korngröße (Hall-Petch, spröd-duktil).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 5,
+   "vl": 1,
+   "kurz": "Einfluss der Bindung auf Eigenschaften",
+   "frage": "Welchen Einfluss hat die Bindung auf die Eigenschaften von Materialien, diskutieren Sie dies anhand von einem Beispiel?",
+   "antwort": "Bindungsstärke und -art bestimmen Schmelzpunkt, E-Modul, thermische Ausdehnung und Verformbarkeit.\n**Beispiel Metall vs. Keramik**:\n• Metallbindung ist ungerichtet → Versetzungen gleiten leicht, Metalle sind duktil.\n• Ionische/kovalente Bindung ist gerichtet bzw. ladungsabhängig → hohe Peierls-Spannung, wenige Gleitsysteme → spröde, aber hart und hochschmelzend.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 6,
+   "vl": 1,
+   "kurz": "Bindungstyp je Werkstoffklasse",
+   "frage": "Welcher Bindungstyp ist für welche Werkstoffklasse typisch?",
+   "antwort": "• Metalle: metallische Bindung (Elektronengas).\n• Keramiken: ionisch und/oder kovalent (z. B. Al_{2}O_{3} überwiegend ionisch, SiC kovalent).\n• Polymere: kovalent in der Kette, Van-der-Waals/Wasserstoffbrücken zwischen den Ketten.\n• Halbleiter: kovalent (Si, Ge), teils ionischer Anteil (GaAs).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 7,
+   "vl": 1,
+   "kurz": "Eigenschaften aus dem interatomaren Potential",
+   "frage": "Welche Eigenschaften werden durch das interatomare Potential direkt bestimmt?",
+   "antwort": "Aus dem Potential U(r) (Lennard-Jones/Morse):\n• Gleichgewichtsabstand r_{0} (Minimum) → Gitterparameter, Dichte.\n• Tiefe des Minimums → Bindungsenergie, Schmelztemperatur, Sublimationsenergie.\n• Krümmung im Minimum (d²U/dr²) → E-Modul.\n• Asymmetrie (Anharmonizität) → thermische Ausdehnung.\n• Maximum der Kraft F = −dU/dr → theoretische Festigkeit.",
+   "neu": 0,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "09/10 (1)",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "vl": 1,
+   "kurz": "Dichtest gepackte Ebenen/Richtungen, Packungsdichte",
+   "frage": "Nennen Sie die dichtest gepackten Ebenen und Richtungen für die kfz (fcc), krz (bcc) und hdp (hcp) Kristallstruktur, wie hoch ist die jeweilige Packungsdichte der Einheitszelle?",
+   "antwort": "• **kfz (fcc)**: Ebenen {111}, Richtungen ⟨110⟩, Packungsdichte 74 % (4 Atome/EZ, a = 2√2·r).\n• **krz (bcc)**: Ebenen {110}, Richtungen ⟨111⟩, Packungsdichte 68 % (2 Atome/EZ, a = 4r/√3).\n• **hdp (hcp)**: Basisebene (0001), Richtungen ⟨11-20⟩, Packungsdichte 74 % (bei ideal c/a = 1,633).\nRechnung kfz: PD = 4·(4/3)πr³ / (2√2 r)³ = π/(3√2) = 0,74.",
+   "neu": 1,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "17/18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "vl": 1,
+   "kurz": "Mikrostruktur/Gefüge",
+   "frage": "Was versteht man unter der Mikrostruktur, dem Gefüge der Werkstoffe?",
+   "antwort": "Das Gefüge beschreibt Art, Anzahl, Größe, Form, Verteilung und Orientierung der Körner und Phasen sowie die enthaltenen Defekte (Korngrenzen, Ausscheidungen, Poren) – sichtbar z. B. im Schliffbild (Licht-/Elektronenmikroskop, EBSD).\nEs entsteht durch die Herstellung (Erstarrung, Umformung, Wärmebehandlung) und bestimmt maßgeblich die mechanischen Eigenschaften.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 10,
+   "vl": 1,
+   "kurz": "Einteilung nach Korngröße",
+   "frage": "Wie kann man Werkstoffe anhand ihrer Kristallitgröße (Korngröße) einteilen?",
+   "antwort": "• Einkristall: keine Korngrenzen.\n• Grobkorn (mm-Bereich) / konventioneller Polykristall: ca. 10–100 µm.\n• Feinkorn bzw. ultrafeinkörnig (UFG): ca. 0,1–1 µm.\n• Nanokristallin: < 100 nm.\n• Amorph: keine Fernordnung (kein Kristallit).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 11,
+   "vl": 2,
+   "kurz": "Arten von Punktdefekten, gekoppelte Defekte",
+   "frage": "Welche Arten von Punktdefekten kennen Sie, gibt es gekoppelte Defekte und wie werden Sie benannt?",
+   "antwort": "• Leerstelle (unbesetzter Gitterplatz), Zwischengitteratom (Eigen- oder Fremdatom), Substitutionsatom (Fremdatom auf Gitterplatz), Antistrukturatom (in geordneten Phasen), elektronische Defekte (e′, h•).\n**Gekoppelte Defekte** (v. a. in Ionenkristallen, wegen Ladungsneutralität):\n• **Frenkel-Defekt**: Kation verlässt seinen Platz ins Zwischengitter (Leerstelle + Zwischengitteratom).\n• **Anti-Frenkel**: dasselbe für das Anion.\n• **Schottky-Defekt**: Kationen- und Anionenleerstelle im stöchiometrischen Verhältnis.\n• Divakanz, Defektkomplexe (z. B. Dotieratom + Leerstelle).",
+   "neu": 0,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "teil"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "vl": 2,
+   "kurz": "Thermodynamische Beiträge zur Leerstellenbildung",
+   "frage": "Welche thermodynamischen Beiträge bestimmen die Erzeugung von thermischen Leerstellen?",
+   "antwort": "Freie Enthalpie G = H − TS; im Gleichgewicht ist G minimal → es gibt immer eine Gleichgewichtskonzentration c_{V} > 0.\n• **Bildungsenthalpie H_{F}** (Bindungen aufbrechen, Gitterrelaxation): kostet Energie, typ. ≈ 1 eV.\n• **Bildungsentropie S_{F}** (Schwingungsentropie, Relaxation): typ. 1–3 k_{B}.\n• **Konfigurationsentropie** (Anordnungsmöglichkeiten der Leerstellen): S_{konf} = k_{B} ln W – senkt G stark bei kleinen c_{V}.\nErgebnis: **c_{V} = exp(S_{F}/k_{B}) · exp(−H_{F}/k_{B}T)**",
+   "neu": 2,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "vl": 2,
+   "kurz": "Experimentelle Bestimmung von c_{V}",
+   "frage": "Wie kann die Leerstellenkonzentration experimentell ermittelt werden?",
+   "antwort": "• **Differentielle Dilatometrie (Simmons-Balluffi)**: gleichzeitig ΔL/L (Dilatometer) und Δa/a (Hochtemperatur-Röntgenbeugung) messen → c_{V} = 3(ΔL/L − Δa/a).\n• Abschrecken und Messung des Restwiderstands (eingefrorene Leerstellen).\n• Positronenannihilation (Lebensdauer, Doppler-Verbreiterung) – Positronen werden in Leerstellen eingefangen.\n• Kalorimetrie (Anomalie der spezifischen Wärme), Dichtemessung.\nAus ln c_{V} über 1/T: Steigung −H_{F}/k_{B}, Achsenabschnitt S_{F}/k_{B}.",
+   "neu": 6,
+   "ges": 8,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "teil"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "vl": 2,
+   "kurz": "Vorteil differentieller Messung",
+   "frage": "Welchen Vorteil hat die differentielle, experimentelle Messmethode?",
+   "antwort": "Beide Messgrößen (ΔL/L und Δa/a) werden **an derselben Probe bei gleicher Temperatur** bestimmt. Die normale thermische Gitterausdehnung steckt in beiden und **fällt in der Differenz heraus** – übrig bleibt nur der Leerstellenbeitrag.\n• Absolute Messung, kein Modell und keine Annahme über H_{F}, S_{F} nötig.\n• Gleichgewichtsmessung (kein Abschrecken, keine Verluste durch Ausheilen).\n• Leerstellen und Zwischengitteratome unterscheidbar (Vorzeichen der Differenz).",
+   "neu": 6,
+   "ges": 7,
+   "klausuren": [
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "vl": 2,
+   "kurz": "Effekte beim Erwärmen (Leerstellen vs. Gitter)",
+   "frage": "Welche Effekte ergeben sich im Kristall beim Erwärmen? Welche Effekte sind auf Leerstellen, welche auf Änderungen des Kristallgitters zurückzuführen?",
+   "antwort": "• **Gitterausdehnung** (anharmonische Schwingungen): Gitterparameter a wächst → in Δa/a und ΔL/L gleichermaßen.\n• **Leerstellenbildung**: Atome wandern an die Oberfläche, es entstehen zusätzliche Gitterplätze → das Probenvolumen (ΔL/L) wächst zusätzlich, der Gitterparameter nicht (Relaxation um Leerstellen verkleinert a sogar leicht).\n→ Bei tiefen T liegen ΔL/L und Δa/a aufeinander; ab ca. 2/3 T_{S} (bei Al ≈ 700 °C nahe T_{S}) liegt ΔL/L darüber. Der Abstand ist ∝ c_{V}.",
+   "neu": 6,
+   "ges": 7,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "teil"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "vl": 2,
+   "kurz": "Simmons-Balluffi-Versuch",
+   "frage": "Wie kann die Leerstellenkonzentration mit dem Simmons-Balluffi Versuch ermittelt werden?",
+   "antwort": "Gleichzeitige Messung von\n• makroskopischer Längenänderung ΔL/L_{0} (Dilatometer) und\n• Gitterparameteränderung Δa/a_{0} (Hochtemperatur-XRD)\nan derselben Probe. Für kubische, isotrope Proben gilt ΔV/V ≈ 3ΔL/L:\n**c_{V} = 3 (ΔL/L_{0} − Δa/a_{0})**\nObere Kurve = Dilatometer, untere = Röntgen. Positive Differenz → Leerstellen dominieren (bei Zwischengitteratomen wäre sie negativ).",
+   "neu": 5,
+   "ges": 5,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "teil"
+    },
+    {
+     "k": "17/18",
+     "g": "teil"
+    },
+    {
+     "k": "19/20",
+     "g": "teil"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "vl": 2,
+   "kurz": "c_{V}(T), Al vs. W, c_{V} am Schmelzpunkt",
+   "frage": "Wie hängt die Leerstellenkonzentration von der Temperatur ab? Ergeben sich für Aluminium (Al) und Wolfram (W) unterschiedliche Leerstellenkonzentrationen? Wie hoch ist die Leerstellenkonzentration nahe dem Schmelzpunkt?",
+   "antwort": "• Arrhenius-Verlauf: c_{V} = exp(S_{F}/k_{B}) exp(−H_{F}/k_{B}T) – steigt exponentiell mit T.\n• H_{F} skaliert mit der Bindungsstärke bzw. T_{S}: Al H_{F} ≈ 0,67 eV, W H_{F} ≈ 3,6 eV. Bei gleicher absoluter Temperatur hat W also eine viel kleinere c_{V} als Al.\n• Bei der jeweiligen Schmelztemperatur sind die Werte aber ähnlich: **c_{V}(T_{S}) ≈ 10^{-4} – 10^{-3}** für alle dichtgepackten Metalle (H_{F} ≈ 8–10 k_{B}T_{S}).\n• Bei Raumtemperatur (Gleichgewicht) für Al nur ≈ 10^{-12}.",
+   "neu": 3,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "vl": 3,
+   "kurz": "Extrinsische Faktoren (Oxide, Nitride)",
+   "frage": "Durch welche extrinsischen Faktoren wird die Defektkonzentration z.B. in Oxiden (MO), Nitriden (MN) bestimmt?",
+   "antwort": "Neben der Temperatur (intrinsisch) bestimmen äußere Einflüsse die Defektkonzentration:\n• **Partialdruck der Gasphase** (p_{O2}, p_{N2}) → Oxidation/Reduktion, Nichtstöchiometrie (MO_{1±x}).\n• **Dotierung/Verunreinigungen** mit Fremdkationen anderer Wertigkeit (aliovalent) → Ladungsausgleich über Leerstellen oder elektronische Defekte.\n• Abschrecken (eingefrorene Hochtemperatur-Defekte), Bestrahlung.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 19,
+   "vl": 3,
+   "kurz": "Anion/Kation, Rolle der Ladung",
+   "frage": "Was ist ein Anion, ein Kation und welche Rolle spielt die Ladung im Gitter bezüglich der Defektkonzentration?",
+   "antwort": "• Kation: positiv geladenes Ion (meist Metall, z. B. Zr^{4+}); Anion: negativ geladenes Ion (z. B. O^{2-}).\n• Im Ionenkristall muss **Ladungsneutralität** gelten: Defekte entstehen nur in Kombinationen, deren effektive Ladungen sich ausgleichen (Frenkel-, Schottky-Paare, Dotierung + Kompensationsdefekt).\n• Effektive Ladung = Ladung am Defektplatz minus Ladung des ideal besetzten Platzes (Kröger-Vink: • positiv, ′ negativ, × neutral).\n• Deshalb hängen die Konzentrationen der Defekte voneinander ab (Massenwirkungsgesetz + Neutralitätsbedingung).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 20,
+   "vl": 3,
+   "kurz": "Frenkel-Defekt in Kröger-Vink",
+   "frage": "Bennen sie Defektreaktionen eines Frenkeldefekts mittels der Kröger-Vink Notation.",
+   "antwort": "Notation: A_{S}^{C} – A = Spezies (V = Leerstelle), S = Platz (i = Zwischengitter), C = effektive Ladung (• positiv, ′ negativ, × neutral).\n• **Frenkel** (Kation, z. B. in AgCl): Ag_{Ag}^{×} ⇌ V_{Ag}^{′} + Ag_{i}^{•}\n• Für ein Metalloxid MO: M_{M}^{×} ⇌ V_{M}^{′′} + M_{i}^{••}\n• **Anti-Frenkel** (Anion, z. B. ZrO_{2}): O_{O}^{×} ⇌ V_{O}^{••} + O_{i}^{′′}\nMassenwirkungsgesetz: K_{F} = [V_{M}^{′′}][M_{i}^{••}]",
+   "neu": 5,
+   "ges": 7,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "vl": 3,
+   "kurz": "Massenwirkungsgesetz → Defektkonzentration",
+   "frage": "Was ist das Massenwirkungsgesetz und wie können daraus Defektkonzentrationen abgeleitet werden?",
+   "antwort": "Für eine Defektreaktion im Gleichgewicht ist das Produkt der Konzentrationen (Aktivitäten) der Produkte durch das der Edukte konstant:\nK = Π[Produkte]/Π[Edukte] = exp(−ΔG/k_{B}T)\nVorgehen:\n• Reaktionen in Kröger-Vink aufstellen, je ein MWG formulieren.\n• Elektroneutralitätsbedingung aufschreiben und auf den dominierenden Term vereinfachen (Brouwer-Näherung).\n• Gleichungssystem lösen → Konzentration als Funktion von T und p_{O2}.\nBeispiel Frenkel: K_{F} = [V][I], mit [V] = [I] folgt [V] = K_{F}^{1/2}.",
+   "neu": 0,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "vl": 3,
+   "kurz": "Dotierung mit Defektreaktionen",
+   "frage": "Wie kann die Defektkonzentration durch Dotierung geändert werden, erläutern Sie dies anhand eines Beispiels mit den zugehörigen Defektreaktionen!",
+   "antwort": "Aliovalentes Fremdion erzwingt einen ladungskompensierenden Defekt.\n**Beispiel ZrO_{2} mit CaO** (Ca^{2+} auf Zr^{4+}-Platz):\nCaO →(ZrO_{2}) Ca_{Zr}^{′′} + V_{O}^{••} + O_{O}^{×}\n→ pro Ca eine Sauerstoffleerstelle → hohe O^{2-}-Ionenleitfähigkeit, stabilisiert zudem die kubische Phase (Lambdasonde, SOFC).\n**Beispiel NaCl mit CaCl_{2}**: CaCl_{2} →(NaCl) Ca_{Na}^{•} + V_{Na}^{′} + 2 Cl_{Cl}^{×}\nDotierung verschiebt die Gleichgewichte: die Kompensationsdefekte werden zur Majorität, die Partnerdefekte (MWG!) werden zurückgedrängt.",
+   "neu": 5,
+   "ges": 7,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "vl": 3,
+   "kurz": "Schottky- vs. Kröger-Vink-Notation",
+   "frage": "Was unterscheidet die Schottky Notation von der Kröger-Vink-Notation? Formulieren Sie einen Schottkydefekt in beiden Notationen.",
+   "antwort": "• Schottky-Notation: schreibt die **tatsächlichen** (absoluten) Ladungen der Bausteine, Leerstellen als □; unübersichtlich bei Ladungsbilanzen.\n• Kröger-Vink: **effektive Ladung relativ zum ungestörten Gitter**, dadurch sind Ladungs-, Platz- und Massenbilanz direkt prüfbar.\n**Schottky-Defekt in MO** (Kröger-Vink): null ⇌ V_{M}^{′′} + V_{O}^{••}\nin NaCl: null ⇌ V_{Na}^{′} + V_{Cl}^{•}\n(Schottky-Schreibweise: M^{2+} und O^{2-} verlassen ihre Plätze und lagern an der Oberfläche an, zurück bleiben zwei Lücken □.)",
+   "neu": 0,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "vl": 3,
+   "kurz": "Gleichgewichtskonstante, thermodynamische Beiträge",
+   "frage": "Wovon hängt die Gleichgewichtskonstante einer Defektreaktion ab? Welche thermodynamischen Beiträge bestimmen die Defektkonzentration?",
+   "antwort": "K = exp(−ΔG°/k_{B}T) = exp(ΔS°/k_{B}) · exp(−ΔH°/k_{B}T)\n• Hängt nur von der **Temperatur** ab (und von der Reaktion), nicht von den Konzentrationen.\n• Enthalpie ΔH: Bildungsenergie des Defektpaares (Bindungen, Coulomb-Energie, Relaxation).\n• Entropie ΔS: Schwingungsentropie; die Konfigurationsentropie steckt im MWG selbst (Konzentrationen).\n• Höhere T → größeres K → mehr Defekte.",
+   "neu": 0,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "09/10 (1)",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "vl": 3,
+   "kurz": "Elektronische Defekte, Leitfähigkeit",
+   "frage": "Was sind elektronische Defekte und welche Relevanz haben diese für die Leitfähigkeit?",
+   "antwort": "• Elektronen e′ im Leitungsband und Löcher h• im Valenzband; entstehen intrinsisch über die Bandlücke (null ⇌ e′ + h•, K_{i} = n·p) oder durch Redoxreaktionen mit der Gasphase/Dotierung.\n• Leitfähigkeit: σ = Σ c_{i} q_{i} μ_{i} – elektronische Ladungsträger haben eine viel größere Beweglichkeit als Ionen.\n• Schon kleine Konzentrationen e′/h• bestimmen deshalb die Leitfähigkeit: n-Leitung bei niedrigem p_{O2}, p-Leitung bei hohem p_{O2}, dazwischen ggf. Ionenleitung.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 26,
+   "vl": 4,
+   "kurz": "Reduktion von MO",
+   "frage": "Erläutern Sie die Reduktion eines Oxids (MO) in reduzierender Atmosphäre. Welche Reaktionen können ablaufen?",
+   "antwort": "In reduzierender Atmosphäre (niedriges p_{O2}) gibt das Oxid Sauerstoff ab, zurück bleiben Sauerstoffleerstellen und Elektronen:\nO_{O}^{×} ⇌ V_{O}^{••} + 2e′ + ½ O_{2}(g)\nAlternativ (bei Metallüberschuss über Zwischengitter): M_{M}^{×} + O_{O}^{×} ⇌ M_{i}^{••} + 2e′ + ½ O_{2}\nFolge: Nichtstöchiometrie MO_{1−x}, n-Leitung, ggf. Farbe; K_{R} = [V_{O}^{••}] n² p_{O2}^{1/2}.",
+   "neu": 1,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "09/10 (1)",
+     "g": "teil"
+    },
+    {
+     "k": "2015",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "vl": 4,
+   "kurz": "Gasphase beeinflusst Defektgleichgewicht",
+   "frage": "Wie kann die Reaktion mit einer Gasphase das Defektgleichgewicht beeinflussen?",
+   "antwort": "Sauerstoff wird ein- oder ausgebaut, dabei entstehen ionische **und** elektronische Defekte:\n• Oxidation (hohes p_{O2}): ½ O_{2} ⇌ O_{i}^{′′} + 2h• bzw. ½ O_{2} + V_{O}^{••} ⇌ O_{O}^{×} + 2h•\n• Reduktion (niedriges p_{O2}): O_{O}^{×} ⇌ V_{O}^{••} + 2e′ + ½ O_{2}\nÜber die MWG-Konstanten dieser Reaktionen wird p_{O2} Teil der Gleichgewichte; zusammen mit intrinsischen Reaktionen (Frenkel, n·p = K_{i}) und der Neutralitätsbedingung ergeben sich Defektkonzentrationen ∝ p_{O2}^{±1/n} → Brouwer-Diagramm.",
+   "neu": 6,
+   "ges": 8,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "vl": 4,
+   "kurz": "Brouwer-Diagramm herleiten (Frenkel in MO)",
+   "frage": "Leiten Sie das Brouwer-Diagramm für eine Frenkelreaktion eines Metalloxids (MO) ab.",
+   "antwort": "Neutralität: 2[M_{i}^{••}] + p = 2[V_{M}^{′′}] + n\nReaktionen: Frenkel M_{M}^{×} ⇌ M_{i}^{••} + V_{M}^{′′} (K_{F}); intrinsisch null ⇌ e′ + h• (K_{i}); Redox, z. B. M_{M}^{×} + O_{O}^{×} ⇌ M_{i}^{••} + 2e′ + ½O_{2} (K_{R}).\n**Brouwer-Näherung**: Neutralität je p_{O2}-Bereich auf zwei dominierende Terme reduzieren:\n• niedrig: n = 2[M_{i}^{••}] → 4[M_{i}]³ = K_{R} p^{-1/2} → [M_{i}], n ∝ p_{O2}^{-1/6}, [V_{M}] ∝ p^{+1/6}\n• mittel: [M_{i}] = [V_{M}] = K_{F}^{1/2} (unabhängig von p_{O2}); n ∝ p^{-1/4}, p ∝ p^{+1/4}\n• hoch: p = 2[V_{M}^{′′}] → [V_{M}], p ∝ p_{O2}^{+1/6}\nIm log-log-Diagramm ergeben sich Geradenstücke mit diesen Steigungen.",
+   "neu": 6,
+   "ges": 6,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "vl": 4,
+   "kurz": "Steigungen im Brouwer-Diagramm",
+   "frage": "Wodurch ergibt sich die Steigung der Änderung der Defekte als Funktion des Sauerstoffpartialdrucks?",
+   "antwort": "Die Steigung ergibt sich aus dem **Exponenten von p_{O2}** in der kombinierten MWG + Neutralitätsbedingung:\n• Redoxreaktion liefert den Faktor p_{O2}^{±1/2} (½ O_{2} pro Reaktion).\n• Die Neutralität koppelt Defekte mit unterschiedlicher Stöchiometrie: n = 2[V_{O}^{••}] → [V]·(2[V])² ∝ p^{-1/2} → [V] ∝ p^{-1/6}.\n• Im mittleren Bereich (ionische Defekte fixiert): n² ∝ p^{-1/2} → n ∝ p^{-1/4}.\nTypische Steigungen: ±1/6 (zweifach geladene Defekte als Majorität), ±1/4 (elektronische Minoritäten im Mittelbereich, oder einfach geladene Defekte), 0 (intrinsisch fixiert).",
+   "neu": 5,
+   "ges": 5,
+   "klausuren": [
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "vl": 4,
+   "kurz": "Brouwer-Näherungen (niedrig/mittel/hoch)",
+   "frage": "Welche Brouwer-Näherungen gibt es bei niedrigen, mittleren und hohem Sauerstoffpartialdruck?",
+   "antwort": "Beispiel ZrO_{2} (Anti-Frenkel dominant), Neutralität: 2[V_{O}^{••}] + p = 2[O_{i}^{′′}] + n\n• **niedriges p_{O2}** (Reduktion): n = 2[V_{O}^{••}] → [V_{O}^{••}], n ∝ p_{O2}^{-1/6}; [O_{i}^{′′}] ∝ p^{+1/6}\n• **mittleres p_{O2}** (intrinsisch): [V_{O}^{••}] = [O_{i}^{′′}] = K_{AF}^{1/2} (konstant); n ∝ p^{-1/4}, p ∝ p^{+1/4}\n• **hohes p_{O2}** (Oxidation): p = 2[O_{i}^{′′}] → [O_{i}^{′′}], p ∝ p_{O2}^{+1/6}; [V_{O}^{••}] ∝ p^{-1/6}\nIn I und III hängen alle Konzentrationen von p_{O2} ab, in II nur die elektronischen.",
+   "neu": 6,
+   "ges": 7,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "teil"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "vl": 4,
+   "kurz": "Leitfähigkeit vs. p_{O2}",
+   "frage": "Wieso ändert sich die elektrische Leitfähigkeit bei Änderung des Sauerstoffpartialdrucks?",
+   "antwort": "σ = e(nμ_{n} + pμ_{p}) + Σ z_{i}e c_{i}μ_{i}. Da sich n und p mit p_{O2} ändern (Brouwer-Diagramm), ändert sich auch die Leitfähigkeit:\n• niedriges p_{O2}: n-Leitung, σ ∝ p_{O2}^{-1/6} (bzw. −1/4)\n• mittleres p_{O2}: Ionenleitung dominiert (konstant) – Plateau, ggf. Minimum der elektronischen Leitfähigkeit\n• hohes p_{O2}: p-Leitung, σ ∝ p_{O2}^{+1/6} (bzw. +1/4)\n→ Anwendung: resistive Sauerstoffsensoren, Ermittlung des Defektmodells aus Steigungen.",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "17/18",
+     "g": "teil"
+    },
+    {
+     "k": "19/20",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "vl": 4,
+   "kurz": "Temperaturerhöhung/-erniedrigung",
+   "frage": "Was passiert bei einer Temperaturerhöhung, Erniedrigung?",
+   "antwort": "• Alle Gleichgewichtskonstanten K = exp(−ΔG/k_{B}T) nehmen mit T zu → mehr Defekte, die Kurven im Brouwer-Diagramm verschieben sich nach oben.\n• Der mittlere (intrinsische) Bereich ändert seine Breite, weil die Konstanten unterschiedliche Aktivierungsenthalpien haben – die Bereichsgrenzen verschieben sich auf der p_{O2}-Achse.\n• Abkühlen/Abschrecken: Defekte können einfrieren (kein Gleichgewicht mehr, Diffusion zu langsam).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 33,
+   "vl": 4,
+   "kurz": "Dotiereffekte im Bändermodell",
+   "frage": "Diskutieren Sie Dotiereffekte bei der elektronischen Leitfähigkeit anhand des Bändermodels.",
+   "antwort": "• **Donatoren** (höherwertiges Fremdatom, z. B. P in Si, Nb^{5+} in TiO_{2}): Donatorniveau knapp unter dem Leitungsband, gibt Elektronen ab → n-Leitung.\n• **Akzeptoren** (niederwertig, z. B. B in Si, Ca^{2+} in ZrO_{2}): Akzeptorniveau knapp über dem Valenzband, nimmt Elektronen auf → Löcher, p-Leitung (oder ionische Kompensation über V_{O}^{••}).\n• Fermi-Niveau verschiebt sich zum Leitungs- bzw. Valenzband; Ladungsträgerdichte und Leitfähigkeit steigen um Größenordnungen.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 34,
+   "vl": 4,
+   "kurz": "Intermetallische Phase",
+   "frage": "Was ist eine intermetallische Phase?",
+   "antwort": "Verbindung aus zwei oder mehr Metallen mit einer **eigenen, geordneten Kristallstruktur**, die sich von denen der Komponenten unterscheidet (z. B. Ni_{3}Al – L1_{2}, NiAl – B2, TiAl, Fe_{3}Al).\n• Feste Stöchiometrie oder Homogenitätsbereich.\n• Gemischte metallische/kovalente/ionische Bindung → hohe Festigkeit und Schmelzpunkt, oft spröde bei RT.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 35,
+   "vl": 4,
+   "kurz": "Defekte in intermetallischen Phasen",
+   "frage": "Welche Defekte können in intermetallischen Phasen auftreten?",
+   "antwort": "• **Antistrukturatome** (A auf B-Platz und umgekehrt) – Unordnung.\n• **Strukturleerstellen** (konstitutionelle Leerstellen), z. B. in NiAl auf der Ni-Seite.\n• Thermische Leerstellen, Tripeldefekte (2 V_{Ni} + Ni_{Al}).\n• Antiphasengrenzen (APB) und Superversetzungen (Burgersvektor doppelt so lang, gekoppelte Partialversetzungen).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 36,
+   "vl": 4,
+   "kurz": "Defekte in IP: Eigenschaften, Nichtstöchiometrie",
+   "frage": "Wie beeinflussen die Defekte in intermetallischen Phasen ihre Eigenschaften? Was kann bei einer nicht-stöchiometrischen Zusammensetzung der IP auftreten?",
+   "antwort": "• Abweichungen von der Stöchiometrie werden durch **Antistrukturatome** oder **Strukturleerstellen** ausgeglichen (z. B. Ni-armes NiAl: Leerstellen auf Ni-Plätzen).\n• Folgen: Änderung von Gitterparameter und Dichte, Festigkeits-/Härteanstieg (Mischkristall-/Ordnungseffekte), stark veränderte Diffusion, Ordnungsgrad sinkt.\n• Bei großer Abweichung: Ausscheidung einer Zweitphase.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 37,
+   "vl": 5,
+   "kurz": "Spannung, Dehnung",
+   "frage": "Was ist Spannung, Dehnung?",
+   "antwort": "• **Spannung** σ = F/A: Kraft pro Fläche (Einheit Pa = N/m²). Normalspannung senkrecht zur Fläche, Schubspannung τ parallel dazu.\n• **Dehnung** ε = Δl/l_{0}: relative Längenänderung (dimensionslos); Scherung γ = Winkeländerung (tan γ ≈ γ).\n• Technisch: bezogen auf Ausgangsgrößen (F/A_{0}, Δl/l_{0}); wahr: auf aktuelle Größen (σ_{w} = F/A, φ = ln(l/l_{0})).",
+   "neu": 0,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 38,
+   "vl": 5,
+   "kurz": "Komponenten Spannungs-/Dehnungstensor",
+   "frage": "Welche und wie viele Komponenten hat der Spannungstensor, der Dehnungstensor?",
+   "antwort": "Beide sind symmetrische Tensoren 2. Stufe mit 3×3 = 9 Komponenten, davon **6 unabhängig** (3 Normal-, 3 Schubkomponenten):\nσ = [σ_{xx} τ_{xy} τ_{xz}; τ_{yx} σ_{yy} τ_{yz}; τ_{zx} τ_{zy} σ_{zz}]\nε analog mit ε_{ij} (Achtung: ε_{xy} = γ_{xy}/2).",
+   "neu": 1,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 39,
+   "vl": 5,
+   "kurz": "Symmetrie der Tensoren",
+   "frage": "Wieso sind die Tensoren symmetrisch?",
+   "antwort": "**Momentengleichgewicht** am Volumenelement: Damit sich ein infinitesimaler Würfel nicht dreht, müssen die Schubspannungen paarweise gleich sein: τ_{xy} = τ_{yx}, τ_{xz} = τ_{zx}, τ_{yz} = τ_{zy} (Satz der zugeordneten Schubspannungen).\nDer Dehnungstensor ist symmetrisch, weil reine Starrkörperrotationen (antisymmetrischer Anteil des Verschiebungsgradienten) keine Verformung sind.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 40,
+   "vl": 5,
+   "kurz": "Hauptnormalspannungen, Mohrscher Kreis",
+   "frage": "Was sind die Hauptnormalspannungen und in welcher Orientierung treten die max. Schubspannungen auf? Diskutieren sie dies mit Hilfe des Mohrschen Spannungskreis.",
+   "antwort": "In einem gedrehten Koordinatensystem (Hauptachsen) verschwinden alle Schubspannungen; die verbleibenden Normalspannungen sind die **Hauptnormalspannungen**:\n**σ_{1,2} = (σ_{x}+σ_{y})/2 ± √( ((σ_{x}−σ_{y})/2)² + τ_{xy}² )**, Winkel tan 2φ = 2τ_{xy}/(σ_{x}−σ_{y})\n• Mohrscher Kreis: Mittelpunkt (σ_{x}+σ_{y})/2, Radius = τ_{max}.\n• Maximale Schubspannung τ_{max} = (σ_{1}−σ_{2})/2 tritt in Ebenen **unter 45°** zu den Hauptachsen auf.",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 41,
+   "vl": 5,
+   "kurz": "Hookesches Gesetz (isotrop)",
+   "frage": "Beschreiben Sie das Hookesche Gesetz für den Fall der isotropen Elastizität. Welche prinzipiellen Belastungszustände können unterschieden werden?",
+   "antwort": "Linear-elastisch, isotrop:\n• einachsig: σ = E·ε, Querdehnung ε_{q} = −ν ε\n• Schub: τ = G·γ\n• allgemein: ε_{x} = [σ_{x} − ν(σ_{y}+σ_{z})]/E usw.; γ_{xy} = τ_{xy}/G\n• Kompression: p = −K·ΔV/V\nZusammenhang: G = E/(2(1+ν)), K = E/(3(1−2ν)).\nBelastungszustände: einachsiger Zug/Druck, reiner Schub, hydrostatischer Druck (ebener/räumlicher Spannungszustand als Kombination).",
+   "neu": 0,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "07/08 (1)",
+     "g": "voll"
+    },
+    {
+     "k": "09/10 (1)",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 42,
+   "vl": 5,
+   "kurz": "Zugstab, Anzahl elastischer Konstanten",
+   "frage": "Beschreiben sie die Formänderung eines Zugstabes, wie viele elastische Konstanten werden für elastisch isotrope Materialien benötigt? Wie viele Konstanten sind ausreichend zur Beschreibung von kubischen (fcc, hcp, bcc) Metallen?",
+   "antwort": "• Zugstab: verlängert sich in Lastrichtung (ε = σ/E) und wird quer dünner (ε_{q} = −νε).\n• Isotrope Werkstoffe: **2 unabhängige Konstanten** (z. B. E und ν; G und K folgen daraus).\n• Kubische Kristalle (kfz, krz): **3 Konstanten** C_{11}, C_{12}, C_{44} (Anisotropiefaktor A = 2C_{44}/(C_{11}−C_{12})).\n• Hexagonal (hdp): 5 Konstanten. (Allgemein triklin: 21.)",
+   "neu": 1,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 43,
+   "vl": 5,
+   "kurz": "σ-ε-Diagramm je Werkstoffklasse",
+   "frage": "Beschreiben sie das Spannungs-Dehnungs-Diagramm für unterschiedliche Werkstoffklassen.",
+   "antwort": "• **Keramik/Glas**: linear-elastisch bis zum Sprödbruch, hohe Festigkeit unter Druck, keine plastische Verformung.\n• **Metalle**: elastischer Bereich → Fließgrenze (R_{p0,2} oder ausgeprägte Streckgrenze mit Lüdersbereich bei Stahl) → Verfestigung → Zugfestigkeit R_{m} → Einschnürung → Bruch.\n• **Polymere**: stark temperatur- und zeitabhängig; spröd (unterhalb T_{g}), duktil mit Fließen/Kaltverstrecken (teilkristallin) oder gummielastisch (Elastomere, große reversible Dehnung).",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 44,
+   "vl": 5,
+   "kurz": "Kennwerte Legierungen/Reinmetalle",
+   "frage": "Erläutern Sie die wesentlichen Kennwerte für Legierungen und Reinmetalle!",
+   "antwort": "• E-Modul, Streckgrenze R_{e} bzw. Dehngrenze R_{p0,2} (kein ausgeprägtes Fließen bei Reinmetallen/kfz), Zugfestigkeit R_{m}, Gleichmaßdehnung A_{g}, Bruchdehnung A, Brucheinschnürung Z.\n• Reinmetalle: niedrige Fließgrenze, starke Verfestigung, hohe Duktilität.\n• Legierungen: durch Härtungsmechanismen höhere R_{p0,2} und R_{m}, meist geringere Bruchdehnung; Verhältnis R_{p0,2}/R_{m} steigt.\n• Ludwik/Hollomon: σ_{w} = K·φ^{n} (n = Verfestigungsexponent, entspricht der wahren Gleichmaßdehnung).",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 45,
+   "vl": 5,
+   "kurz": "Einschnürung im Zugversuch",
+   "frage": "Welche Bedeutung hat die Einschnürung beim Zugversuch?",
+   "antwort": "• Ab der Zugfestigkeit R_{m} nimmt die Querschnittsabnahme schneller zu, als die Verfestigung die Spannung steigert → die Verformung lokalisiert sich (Instabilität, Considère: dσ_{w}/dφ = σ_{w}).\n• Gleichmaßdehnung endet; danach dreiachsiger Spannungszustand im Hals, technische Spannung sinkt, wahre Spannung steigt weiter.\n• Brucheinschnürung Z ist ein Maß für die Duktilität; für Ludwik gilt: wahre Gleichmaßdehnung φ_{g} = n.",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "teil"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 46,
+   "vl": 6,
+   "kurz": "Versetzung und plastische Verformung",
+   "frage": "Was ist eine Versetzung und welche Bedeutung haben Versetzungen für die plastische Verformung von kristallinen Materialien?",
+   "antwort": "Eine Versetzung ist ein **linienförmiger Gitterfehler**, der den abgeglittenen vom nicht abgeglittenen Bereich einer Gleitebene trennt.\n• Plastische Verformung von Kristallen erfolgt durch **Bewegung von Versetzungen**: Es werden nicht alle Bindungen gleichzeitig gebrochen, sondern nur die an der Versetzungslinie – deshalb liegt die reale Schubfestigkeit um Faktor 10³–10⁴ unter der theoretischen.\n• Jede durchlaufende Versetzung verschiebt den Kristall um einen Burgersvektor (Stufe an der Oberfläche).\n• Härtung = Behinderung der Versetzungsbewegung.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 47,
+   "vl": 6,
+   "kurz": "Theoretische Schubfestigkeit (Frenkel/Peierls)",
+   "frage": "Was ist die theoretische Schubfestigkeit ausgehend von dem Peierls Model der Gleitebene?",
+   "antwort": "Modell: zwei Atomlagen werden starr gegeneinander verschoben, die Schubspannung ist sinusförmig periodisch:\nτ = τ_{th} sin(2πx/b); für kleine x gilt Hooke τ = G·x/a →\n**τ_{th} = G·b/(2πa) ≈ G/2π ≈ G/10** (realistischer mit genauerem Potential ≈ G/30)\nGemessene kritische Schubspannungen reiner Metalle liegen bei ≈ 10^{-4}–10^{-5} G → Beweis für Versetzungen.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 48,
+   "vl": 6,
+   "kurz": "Arten von Versetzungen",
+   "frage": "Welche Arten von Versetzungen gibt es?",
+   "antwort": "• **Stufenversetzung**: eingeschobene Halbebene; Burgersvektor ⊥ Linienrichtung (b ⊥ s). Gleitet nur in einer Ebene, kann klettern.\n• **Schraubenversetzung**: Gitterebenen bilden eine Wendel; b ∥ s. Keine feste Gleitebene → kann quergleiten.\n• **Gemischte Versetzung**: beliebiger Winkel; Versetzungsringe sind abschnittsweise Stufe, Schraube und gemischt.\n• Außerdem: vollständige vs. Partialversetzungen (Shockley, Frank).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 49,
+   "vl": 6,
+   "kurz": "Parameter zur Beschreibung von Versetzungen",
+   "frage": "Welche Parameter können zur Beschreibung von Versetzungen genutzt werden?",
+   "antwort": "• **Burgersvektor b** (Betrag und Richtung der Gitterverschiebung).\n• **Linienrichtung s** (Tangenteneinheitsvektor) → Charakter: Winkel zwischen b und s.\n• **Gleitebene** (aufgespannt von b und s; Normale n = b × s).\n• **Versetzungsdichte ρ** (Linienlänge pro Volumen, m/m³ = m^{-2}): ausgeheilt ≈ 10^{10} m^{-2}, stark verformt ≈ 10^{15}–10^{16} m^{-2}.\n• Linienenergie/-spannung, Beweglichkeit/Geschwindigkeit.",
+   "neu": 0,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "11/12 (2)",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 50,
+   "vl": 6,
+   "kurz": "Burgersvektor",
+   "frage": "Was ist der Burgersvektor?",
+   "antwort": "Der Vektor, der einen **Burgers-Umlauf** um die Versetzung (der im ungestörten Gitter geschlossen wäre) schließt – Betrag und Richtung der Verschiebung, die die Versetzung erzeugt.\n• Er ist entlang der ganzen Versetzungslinie konstant (Invariante); Versetzungen können nicht im Kristall enden.\n• Vollständige Versetzungen: kürzester Gittertranslationsvektor:\n– kfz: b = a/2⟨110⟩, |b| = a/√2\n– krz: b = a/2⟨111⟩, |b| = a√3/2\n– hdp: b = a/3⟨11-20⟩, |b| = a\nBeispiel Ni (kfz, a = 3,524 Å): b = 2,49 Å.",
+   "neu": 4,
+   "ges": 5,
+   "klausuren": [
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 51,
+   "vl": 6,
+   "kurz": "Gleitsysteme fcc/bcc/hcp",
+   "frage": "Was sind Gleitsysteme im kristallinen Gitter? Benennen Sie diese für fcc, bcc, hcp Materialien!",
+   "antwort": "Gleitsystem = Gleitebene + Gleitrichtung (meist dichtest gepackte Ebene und Richtung).\n• **kfz**: {111}⟨110⟩ – 4 Ebenen × 3 Richtungen = **12** Gleitsysteme → sehr duktil.\n• **krz**: {110}⟨111⟩ (12), zusätzlich {112}⟨111⟩ (12) und {123}⟨111⟩ (24) → bis 48; keine dichtest gepackte Ebene, stark temperaturabhängig.\n• **hdp**: Basisgleitung (0001)⟨11-20⟩ – nur **3** Systeme (2 unabhängig) → oft spröde; ggf. Prismen-/Pyramidengleitung.\n(Von-Mises: für beliebige Formänderung im Polykristall braucht man 5 unabhängige Gleitsysteme.)",
+   "neu": 6,
+   "ges": 8,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 52,
+   "vl": 6,
+   "kurz": "Nachweis von Versetzungen",
+   "frage": "Wie können Versetzungen nachgewiesen werden?",
+   "antwort": "• **TEM** (Beugungskontrast, direkte Abbildung der Linien; g·b = 0 Auslöschung zur Bestimmung von b).\n• **Ätzgrübchen** an den Durchstoßpunkten (Lichtmikroskop).\n• Dekoration mit Fremdatomen/Ausscheidungen (z. B. in transparenten Kristallen).\n• Röntgentopografie, Linienverbreiterung in XRD, HRTEM (atomar), Gleitstufen an der Oberfläche.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 53,
+   "vl": 7,
+   "kurz": "Bewegung Schraube vs. Stufe",
+   "frage": "Beschreiben sie die Bewegung einer Schrauben-, einer Stufenversetzung. Was ist in beiden Fällen gleich, was unterschiedlich?",
+   "antwort": "• **Gleich**: beide werden durch die Schubspannung in Richtung von b angetrieben, beide verschieben den Kristall um b, Gleiten ist konservativ (ohne Diffusion).\n• **Stufe**: bewegt sich **in Richtung von b** (senkrecht zur Linie), nur in ihrer festen Gleitebene; kann außerdem **klettern** (nichtkonservativ, über Leerstellendiffusion, hohe T).\n• **Schraube**: bewegt sich **senkrecht zu b** (und senkrecht zur Linie); da b ∥ s, ist die Gleitebene nicht festgelegt → **Quergleiten** möglich, kein Klettern.",
+   "neu": 0,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 54,
+   "vl": 7,
+   "kurz": "Kraft auf Versetzungen (Peach-Köhler)",
+   "frage": "Welche Kraft wirkt auf eine Versetzungslinie beim Anliegen einer Schubspannung bzw. eines dreidimensionalen Spannungszustands an ein Volumenelement?",
+   "antwort": "• Bei reiner Schubspannung τ in der Gleitebene: **F/L = τ·b** (senkrecht zur Linie, in der Gleitebene).\n• Allgemeiner Spannungszustand – Peach-Köhler-Gleichung:\n**F/L = (σ·b) × s**\nσ = Spannungstensor am Ort der Versetzung, b = deren Burgersvektor, s = Linienrichtung.\n• Komponente in der Gleitebene → Gleitkraft; Komponente senkrecht dazu → Kletterkraft (nur Stufe).",
+   "neu": 6,
+   "ges": 8,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 55,
+   "vl": 7,
+   "kurz": "Spannungskomponenten aus Tensorschreibweise",
+   "frage": "Berechnen Sie die Spannungskomponenten ausgehend von einer Tensor Schreibweise! Welche Unterschiede gibt es bei den Schrauben und Stufenversetzungen?",
+   "antwort": "**Schraube** (Linie ∥ z, b = b·e_{z}): nur Schubanteile, rotationssymmetrisch\nτ_{θz} = Gb/(2πr) ⇒ σ_{xz} = −Gb/(2π)·y/(x²+y²), σ_{yz} = +Gb/(2π)·x/(x²+y²), alle anderen 0.\n**Stufe** (Linie ∥ z, b = b·e_{x}), D = Gb/(2π(1−ν)):\nσ_{xx} = −D·y(3x²+y²)/(x²+y²)², σ_{yy} = D·y(x²−y²)/(x²+y²)², σ_{xy} = D·x(x²−y²)/(x²+y²)², σ_{zz} = ν(σ_{xx}+σ_{yy})\n→ Stufe hat Normal- **und** Schubspannungen (Druck über, Zug unter der Gleitebene), Schraube nur Schub.\nDamit über Peach-Köhler die Kraft einer Versetzung auf eine andere berechnen: F/L = (σ·b_{2}) × s_{2}.",
+   "neu": 6,
+   "ges": 8,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 56,
+   "vl": 7,
+   "kurz": "Spannungsfelder um den Versetzungskern",
+   "frage": "Welche Spannungsfelder gibt es im Kristall um den Versetzungskern, wie ist die Abstandsabhängigkeit?",
+   "antwort": "• Langreichweitige elastische Spannungsfelder, **σ ∝ 1/r** (Abstand von der Linie).\n• Schraube: reiner Schub, rotationssymmetrisch (τ = Gb/2πr).\n• Stufe: Druckspannung auf der Seite der eingeschobenen Halbebene, Zugspannung gegenüber; zusätzlich Schub.\n• Im **Kern** (r < r_{0} ≈ b … 5b) divergiert die lineare Elastizität → dort nicht anwendbar; nach außen begrenzt durch Abstand zu anderen Versetzungen (R ≈ 1/√ρ).",
+   "neu": 6,
+   "ges": 6,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 57,
+   "vl": 7,
+   "kurz": "Analytisch: Volterra-Messer",
+   "frage": "Wie können Sie die Spannungsfelder analytisch berechnen? Argumentieren Sie mit Volterras Messer.",
+   "antwort": "Gedankenexperiment nach Volterra: Einen elastischen Hohlzylinder entlang einer Halbebene aufschneiden, die Schnittufer um den Burgersvektor gegeneinander verschieben und wieder verkleben:\n• Verschiebung **parallel zur Zylinderachse** → Schraubenversetzung.\n• Verschiebung **senkrecht zur Achse** (in der Schnittebene) → Stufenversetzung.\nMit linearer Elastizitätstheorie ergeben sich die Spannungsfelder (∝ 1/r); der innere Hohlraum (r_{0}) steht für den Kern.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 58,
+   "vl": 7,
+   "kurz": "Versetzungskern",
+   "frage": "Was ist der Versetzungskern?",
+   "antwort": "Bereich von wenigen Atomabständen (r_{0} ≈ b … 5b) um die Versetzungslinie, in dem die Verzerrungen so groß sind, dass die lineare Elastizitätstheorie versagt (Spannungen würden divergieren).\n• Struktur nur atomistisch beschreibbar (planar in kfz, nicht-planar/aufgefächert bei Schrauben in krz → hohe Peierls-Spannung).\n• Kernenergie ≈ 10 % der Linienenergie; Kern ist bevorzugter Diffusionspfad (Pipe-Diffusion) und Ort für Fremdatome.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 59,
+   "vl": 7,
+   "kurz": "Energie (Linienenergie) einer Versetzung",
+   "frage": "Welche Energie hat eine Versetzung, welche Einheit hat diese Energie pro Einheitslänge?",
+   "antwort": "Elastische Energie pro Länge:\n• Schraube: E/L = Gb²/(4π) · ln(R/r_{0})\n• Stufe: E/L = Gb²/(4π(1−ν)) · ln(R/r_{0})  (≈ 1,5 × Schraube)\nFaustformel: **E/L ≈ ½ Gb²** (≈ Linienspannung T). Einheit: **J/m** (bzw. eV/m); typisch einige eV pro Atomabstand.\nWichtig: E ∝ b² → kurze Burgersvektoren sind energetisch günstig (Frank-Regel).",
+   "neu": 1,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 60,
+   "vl": 7,
+   "kurz": "Versetzungsreaktionen (energetisch)",
+   "frage": "Welche Versetzungsreaktionen können ausgehend von der energetischen Betrachtung ablaufen?",
+   "antwort": "Eine Reaktion b_{1} → b_{2} + b_{3} (oder Vereinigung b_{1} + b_{2} → b_{3}) läuft ab, wenn\n• Burgersvektoren erhalten bleiben: b_{1} = b_{2} + b_{3}\n• die Energie sinkt: **b_{1}² > b_{2}² + b_{3}²** (Frank-Regel)\nBeispiele: Aufspaltung im kfz a/2[101] → a/6[211] + a/6[1-12]; Lomer-Reaktion a/2[101] + a/2[0-11] → a/2[110]; Annihilation b + (−b) → 0.",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 61,
+   "vl": 7,
+   "kurz": "Versetzungen als thermische Defekte?",
+   "frage": "Sind Versetzungen thermische Defekte?",
+   "antwort": "**Nein.** Die Linienenergie ist sehr groß (einige eV pro Atomabstand), die Konfigurationsentropie einer Linie dagegen klein → ΔG = ΔH − TΔS ist für jede realistische Temperatur positiv.\nVersetzungen sind daher **keine Gleichgewichtsdefekte**; sie entstehen bei Erstarrung, Verformung und Spannungen und können durch Glühen (Erholung, Rekristallisation) reduziert, aber nie thermisch erzeugt werden.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 62,
+   "vl": 7,
+   "kurz": "Frank-Regel",
+   "frage": "Was ist die Franksche Regel?",
+   "antwort": "Da die Linienenergie ∝ b² ist, ist eine Versetzungsreaktion energetisch günstig, wenn die Summe der Quadrate der Burgersvektoren abnimmt:\n**b_{1}² > b_{2}² + b_{3}²** → Aufspaltung/Reaktion läuft ab\nb_{1}² < b_{2}² + b_{3}² → läuft nicht ab (Vereinigung bevorzugt)\nGleichheit → indifferent.\nBeispiel kfz: a²/2 > a²/6 + a²/6 = a²/3 ✓ → Aufspaltung in Shockley-Partialversetzungen.",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "teil"
+    },
+    {
+     "k": "17/18",
+     "g": "teil"
+    },
+    {
+     "k": "2024",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 63,
+   "vl": 7,
+   "kurz": "Wichtige Versetzungsgleichungen",
+   "frage": "Benennen Sie aus ihrer Sicht wichtige Gleichungen zur Beschreibung von Versetzungen!",
+   "antwort": "• Orowan: **γ̇ = ρ_{m}·b·v̄** (Abgleitgeschwindigkeit) bzw. γ = ρ b x̄ (Abgleitung, mittlerer Laufweg)\n• Peach-Köhler: F/L = (σ·b) × s; bei Schub F/L = τb\n• Linienenergie/-spannung: E/L ≈ T ≈ ½Gb²\n• Taylor-Härtung: τ = τ_{0} + αGb√ρ\n• Frank-Read-Quelle/Orowan-Spannung: τ ≈ Gb/L\n• Schmid: τ = σ cos φ cos λ\n• Frank-Regel: b_{1}² > b_{2}² + b_{3}²",
+   "neu": 5,
+   "ges": 6,
+   "klausuren": [
+    {
+     "k": "11/12 (2)",
+     "g": "teil"
+    },
+    {
+     "k": "2015",
+     "g": "teil"
+    },
+    {
+     "k": "17/18",
+     "g": "teil"
+    },
+    {
+     "k": "19/20",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "teil"
+    },
+    {
+     "k": "2024",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 64,
+   "vl": 8,
+   "kurz": "Wechselwirkung von Versetzungen untereinander",
+   "frage": "Beschreiben sie die Wechselwirkung von Versetzungen untereinander!",
+   "antwort": "Über ihre Spannungsfelder (Peach-Köhler):\n• Gleichsinnige Versetzungen auf derselben Gleitebene **stoßen sich ab**, entgegengesetzte **ziehen sich an** (und annihilieren).\n• Parallele Stufen auf benachbarten Ebenen ordnen sich in stabilen Konfigurationen an (übereinander bzw. unter 45°).\n• Parallele Schraube und Stufe wechselwirken nicht (Kraft = 0).\n• Sich schneidende Versetzungen bilden Sprünge (Jogs) und Kinken; Reaktionen zu unbeweglichen Versetzungen (Lomer-Cottrell).\n• Versetzungsaufstau vor Hindernissen (Pile-up).",
+   "neu": 1,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 65,
+   "vl": 8,
+   "kurz": "Konsequenz für die Festigkeit",
+   "frage": "Welche Konsequenzen ergeben sie daraus bezüglich der Festigkeit von Materialien?",
+   "antwort": "Die gegenseitige Behinderung der Versetzungen ist die Ursache der **Kaltverfestigung**: Mit der Verformung steigt die Versetzungsdichte ρ, die Abstände werden kleiner, die inneren Spannungen größer.\n**Taylor-Gleichung: τ = τ_{0} + αGb√ρ** (α ≈ 0,2–0,5)\nZusätzlich: Waldversetzungen, Sprünge und Lomer-Cottrell-Locks wirken als Hindernisse → Verfestigung, aber sinkende Duktilität.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 66,
+   "vl": 8,
+   "kurz": "Stabile/metastabile Anordnungen, Annihilation",
+   "frage": "Welche stabile, metastabilen Versetzungsanordnungen kennen Sie, wann findet Annihilation statt?",
+   "antwort": "• Zwei **gleichsinnige** (parallele) Stufen auf benachbarten Ebenen: stabil **übereinander** (senkrecht zur Gleitebene) → Kleinwinkelkorngrenze (Polygonisation).\n• Zwei **antiparallele** Stufen: stabil **unter 45°** zueinander → Versetzungsdipol.\n• Antiparallele Versetzungen auf **derselben Gleitebene** ziehen sich an und **annihilieren** (die Halbebenen ergänzen sich); auf eng benachbarten Ebenen bleibt eine Leerstellen- oder Zwischengitteratomreihe.\n• Schrauben können durch Quergleiten zur Annihilation zusammenfinden (dynamische Erholung).",
+   "neu": 2,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 67,
+   "vl": 8,
+   "kurz": "Versetzungen im kristallografischen Gitter",
+   "frage": "Beschreiben Sie die Versetzungen im kristallographischen Gitter!",
+   "antwort": "Burgersvektoren vollständiger Versetzungen sind kurze Gittertranslationen (kfz a/2⟨110⟩, krz a/2⟨111⟩, hdp a/3⟨11-20⟩). Gleitebenen sind die dichtest gepackten Ebenen ({111} in kfz).\nIm kfz-Gitter (Stapelfolge ABCABC) laufen die Atome beim Gleiten nicht direkt über die Hügel, sondern im Zickzack durch die Täler → die Versetzung spaltet in **Shockley-Partialversetzungen** a/6⟨112⟩ mit Stapelfehler auf. Beschreibung der Gleitsysteme mit dem **Thompson-Tetraeder**.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 68,
+   "vl": 8,
+   "kurz": "Reaktionen in einer Gleitebene",
+   "frage": "Welche Versetzungsreaktionen können in einer Gleitebene ablaufen? Welche sind energetisch ungünstig?",
+   "antwort": "In derselben {111}-Ebene (kfz):\n• **Aufspaltung** a/2⟨110⟩ → a/6⟨211⟩ + a/6⟨121⟩ (Shockley): günstig (a²/2 > a²/3).\n• **Vereinigung** zweier Partialversetzungen zur vollständigen: ungünstig ohne äußere Spannung (Einschnürung kostet Energie, nur unter Spannung beim Quergleiten).\n• Zwei vollständige Versetzungen unter 60° vereinigen sich: a/2[10-1] + a/2[01-1]… → Ergebnis mit b² = a² oder größer → **energetisch ungünstig** (z. B. a/2[110] + a/2[101] → a/2[211], b² = 3a²/2 > a²).\n• Antiparallele: Annihilation (günstig).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 69,
+   "vl": 8,
+   "kurz": "Thompson-Tetraeder",
+   "frage": "Beschreiben sie das Thompson Tetraeder!",
+   "antwort": "Ein Tetraeder ABCD aus den vier {111}-Ebenen des kfz-Gitters (Ecken auf Würfelecken/Flächenmitten der Elementarzelle):\n• **Flächen** = die 4 Gleitebenen {111} (gegenüber der Ecke benannt: a, b, c, d).\n• **Kanten** (z. B. AB, BC …) = die 6 Gleitrichtungen a/2⟨110⟩ → 12 Gleitsysteme.\n• Verbindung Ecke–Flächenmitte (z. B. Aδ) = Shockley-Partialversetzungen a/6⟨112⟩; Ecke–gegenüberliegende Flächenmitte (Aα) = Frank-Partial a/3⟨111⟩; δα (Stair-rod) = a/6⟨110⟩.\nPraktisch: Gleitrichtungen einer Ebene ablesen (n·b = 0), Reaktionen und Aufspaltungen schreiben (z. B. BC → Bδ + δC), Lomer-Cottrell-Lock konstruieren.",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 70,
+   "vl": 8,
+   "kurz": "Lomer-Sperre",
+   "frage": "Was ist eine Lomer Sperre?",
+   "antwort": "Zwei Versetzungen auf **verschiedenen** {111}-Gleitebenen treffen sich an der Schnittlinie und reagieren, z. B. a/2[101] + a/2[0-11] → **a/2[110]** (b² sinkt von a² auf a²/2).\nDer resultierende Burgersvektor liegt in keiner der beiden Gleitebenen, sondern in (001) – keine Gleitebene im kfz → die Versetzung ist **unbeweglich (sessil)**.\nSind die Versetzungen aufgespalten, entsteht das **Lomer-Cottrell-Lock** (zwei Shockleys + Stair-rod). Wirkt als starkes Hindernis → Ursache der starken Verfestigung im Bereich II.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 71,
+   "vl": 8,
+   "kurz": "Partialversetzungen, Aufspaltung im fcc",
+   "frage": "Was sind Partialversetzungen und warum spalten vollständige Versetzungen im fcc Gitter in Partialversetzungen auf?",
+   "antwort": "**Partialversetzungen** haben einen Burgersvektor, der **kein vollständiger Gittervektor** ist; zwischen ihnen liegt ein Stapelfehler.\nIm kfz spaltet a/2[101] in (−111) auf:\n**a/2[101] → a/6[211] + a/6[1-12]** (Shockley-Partials)\nBegründung: Frank-Regel a²/2 > a²/6 + a²/6 = a²/3 → Energiegewinn; zudem gleiten die Atome so im Zickzack über die \"Täler\" der dichtest gepackten Ebene (energetisch günstigerer Weg).\nZwischen den Partials: intrinsischer Stapelfehler (…ABC|BCA…, lokal hdP).",
+   "neu": 3,
+   "ges": 5,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 72,
+   "vl": 8,
+   "kurz": "Stapelfehlerenergie, Aufspaltweite",
+   "frage": "Was ist die Stapelfehlerenergie und wie ergibt sich aus ihr die Aufspaltweite der Versetzungen?",
+   "antwort": "• Der Stapelfehler zwischen den Partials kostet die **Stapelfehlerenergie γ_{SF}** (J/m²) pro Fläche – wirkt wie eine anziehende Kraft γ_{SF} pro Länge.\n• Die Partials stoßen sich elastisch ab (F ∝ Gb_{p}²/(2πd)).\n• Gleichgewicht: **d ≈ Gb_{p}²/(2πγ_{SF})** (genauer mit Faktor (2−ν)/(8π(1−ν))).\n• Kleine γ_{SF} → weite Aufspaltung: Cu ≈ 45 mJ/m² (d ≈ 6–8 b), Ag ≈ 20, austenitischer Stahl ≈ 20; Al ≈ 165 mJ/m² (kaum aufgespalten).",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 73,
+   "vl": 8,
+   "kurz": "Folgen für das Verfestigungsverhalten",
+   "frage": "Welche Konsequenzen ergeben sich für das Verfestigungsverhalten von Metallen ausgehend von den Versetzungsreaktionen?",
+   "antwort": "• Aufgespaltene Versetzungen können **schwer quergleiten** (müssen erst einschnüren) → Schrauben umgehen Hindernisse schlechter → dynamische Erholung (Bereich III) setzt später ein → **stärkere Verfestigung** bei niedriger γ_{SF} (Cu, Messing, austenitischer Stahl).\n• Hohe γ_{SF} (Al, Ni): leichtes Quergleiten, frühe Erholung, Zellstrukturen, geringere Verfestigung.\n• Lomer-Cottrell-Locks und Schneidprozesse (Sprünge) erzeugen unbewegliche Hindernisse → linearer Verfestigungsbereich II.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 74,
+   "vl": 9,
+   "kurz": "Einkristall, plastische Verformung",
+   "frage": "Was ist ein Einkristall und wie findet die plastische Verformung von Einkristallen statt?",
+   "antwort": "Ein Einkristall ist ein Festkörper mit durchgehend einheitlicher Gitterorientierung (keine Korngrenzen).\nPlastische Verformung durch **Abgleiten auf kristallografischen Gleitsystemen**, sobald die aufgelöste Schubspannung die kritische Schubspannung τ_{c} erreicht (Schmid). Sichtbar als Gleitlinien/-bänder an der Oberfläche; das Verhalten ist stark **orientierungsabhängig**. Daneben: Zwillingsbildung.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 75,
+   "vl": 9,
+   "kurz": "Orientierung → Fließverhalten",
+   "frage": "Wie beeinflusst die Orientierung das Fließverhalten eines Einkristalls?",
+   "antwort": "Die Lage der Zugachse zum Kristall bestimmt über den **Schmid-Faktor** m = cos φ · cos λ, welche Schubspannung auf jedem Gleitsystem wirkt:\n• Fließbeginn bei σ_{F} = τ_{c}/m_{max} → Orientierungen mit m ≈ 0,5 fließen früh, solche mit kleinem m erst bei hoher Spannung.\n• Anzahl gleichzeitig aktiver Gleitsysteme hängt von der Orientierung ab: Einfachgleitung (Mitte des Standarddreiecks) vs. Mehrfachgleitung (Ecken/Kanten) → Länge von Bereich I und Verfestigung.",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 76,
+   "vl": 9,
+   "kurz": "Standardorientierungsdreieck",
+   "frage": "Was ist das Standardorientierungsdreieck?",
+   "antwort": "Stereografischer Ausschnitt mit den Ecken **[001], [011], [-111]** (kubisch). Wegen der Symmetrie lässt sich jede Zugachsenorientierung in dieses Dreieck abbilden (48 gleichwertige Dreiecke).\n• Für alle Orientierungen im Inneren ist dasselbe Gleitsystem (das primäre System) am höchsten beansprucht → **Einfachgleitung**.\n• Auf den Kanten: 2 gleich beanspruchte Systeme; in den Ecken: [001] 8 Systeme, [-111] 6, [011] 4.\n• Die Zugachse rotiert bei Einfachgleitung zur Gleitrichtung hin, bis sie die Kante [001]–[-111] erreicht (Doppelgleitung).",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 77,
+   "vl": 9,
+   "kurz": "Eck- und mittelorientierte Einkristalle",
+   "frage": "Nutzen Sie den Thomson-Tetraeder um das Gleitverhalten von eck- und mittelorientierten Einkristallen zu erläutern.",
+   "antwort": "• **Mittelorientiert**: nur ein Gleitsystem mit hohem m (≈ 0,5) → niedrige Fließspannung, langer Bereich I (easy glide), dann II und III.\n• **Eckorientiert**: mehrere gleichwertige Systeme von Anfang an aktiv (aus dem Thompson-Tetraeder: z. B. [001] – 8 Systeme mit m = 0,41; [-111] – 6 Systeme mit m = 0,27) → Versetzungen verschiedener Systeme schneiden sich sofort, Lomer-Cottrell-Locks → kein Bereich I, sofort steile Verfestigung (Bereich II), höhere Fließspannung.\n• Kantenorientiert: zwei Systeme, kurzer Bereich I.",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 78,
+   "vl": 9,
+   "kurz": "Schmidsches Schubspannungsgesetz",
+   "frage": "Was ist das Schmidsche Schubspannungsgesetz und welche Werte kann der Schmidfaktor annehmen?",
+   "antwort": "Versetzungen werden nur durch die **aufgelöste Schubspannung** in der Gleitebene in Gleitrichtung bewegt:\n**τ = σ · cos φ · cos λ = m·σ**\n• φ = Winkel Zugachse ↔ Gleitebenen**normale**, λ = Winkel Zugachse ↔ **Gleitrichtung**\n• cos ∠(u,v) = u·v / (|u||v|)\n• **Schmidfaktor m = cos φ cos λ, 0 ≤ m ≤ 0,5** (Maximum bei φ = λ = 45°).\n• Fließen beginnt, wenn im System mit größtem m τ = τ_{c} (kritische Schubspannung) erreicht wird.\nBeispiel: Zug in [211], Ebene (1-11): cos φ = 2/√18 = 0,471; für [110] cos λ = 3/√12 = 0,866 → m = 0,408.",
+   "neu": 6,
+   "ges": 8,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 79,
+   "vl": 9,
+   "kurz": "Rotation bei Einfachgleitung",
+   "frage": "Warum rotiert ein Einkristall bei Einfachgleitung?",
+   "antwort": "Beim Abgleiten verschieben sich die Kristallblöcke entlang der Gleitrichtung. Da die Probe in der Zugmaschine eingespannt ist (Zugachse bleibt raumfest/in der Mitte), muss sich das **Kristallgitter relativ zur Zugachse drehen**:\n• Im Zugversuch dreht die **Gleitrichtung zur Zugachse hin** (λ wird kleiner).\n• Dadurch ändert sich m: das primäre System wird weniger, ein konjugiertes System stärker beansprucht → bei Erreichen der Symmetriekante Doppelgleitung (Beginn Bereich II).\n(Im Druckversuch dreht die Gleitebenennormale zur Druckachse.)",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 80,
+   "vl": 9,
+   "kurz": "3-Bereichskurve",
+   "frage": "Beschreiben Sie die 3-Bereichskurve bei der Einkristallplasitizität! Von welchen Materialparametern werden die verschiedenen Bereiche beeinflusst?",
+   "antwort": "τ über der Abgleitung γ eines kfz-Einkristalls:\n• **Bereich I (easy glide)**: Einfachgleitung, Versetzungen laufen weit ohne Wechselwirkung → geringe Verfestigung θ_{I} ≈ G/10⁴. Länge abhängig von **Orientierung**, Reinheit, Probengröße, γ_{SF}.\n• **Bereich II (lineare Verfestigung)**: Mehrfachgleitung, Schneiden, Lomer-Cottrell-Locks → hohe, nahezu **temperaturunabhängige** Verfestigung θ_{II} ≈ G/300.\n• **Bereich III (dynamische Erholung)**: Quergleiten der Schrauben, Annihilation → abnehmende (parabolische) Verfestigung. Beginn τ_{III} hängt stark von **Temperatur** und **Stapelfehlerenergie** ab (früh bei hoher γ_{SF}, z. B. Al).",
+   "neu": 3,
+   "ges": 5,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "11/12 (2)",
+     "g": "voll"
+    },
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 81,
+   "vl": 9,
+   "kurz": "Stapelfehlerenergie, Temperatur",
+   "frage": "Welchen Zusammenhang gibt es zwischen Stapelfehlerenergie und Verhalten von Einkristallen, welchen Einfluss hat die Temperatur und wieso entstehen dabei Zusammenhänge?",
+   "antwort": "• Niedrige γ_{SF} → weit aufgespaltene Versetzungen → Quergleiten erschwert (Einschnürung der Partials nötig, thermisch aktiviert).\n• Der **Bereich III** beginnt erst, wenn Quergleiten möglich wird: τ_{III} ist hoch bei niedriger γ_{SF} (Cu, Ag) und niedrig bei hoher γ_{SF} (Al).\n• Höhere Temperatur erleichtert das Einschnüren/Quergleiten (thermische Aktivierung) → τ_{III} sinkt mit steigender T, Verfestigung nimmt ab.\n• Zusammenhang über die Aktivierungsenergie der Einschnürung, die mit sinkender γ_{SF} steigt.",
+   "neu": 0,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 82,
+   "vl": 9,
+   "kurz": "Frank-Read-Quelle",
+   "frage": "Was ist die Frank-Read Quelle und wie kann diese entstehen?",
+   "antwort": "Versetzungsquelle zur **Vervielfachung** von Versetzungen:\n• Ein Versetzungssegment der Länge L ist an beiden Enden verankert (Knoten, Ausscheidungen, Sprünge zu anderen Ebenen).\n• Unter Schubspannung wölbt es sich aus (Linienspannung T ≈ ½Gb² hält dagegen); kritisch ist der Halbkreis: **τ_{c} ≈ Gb/L** (genauer 2T/(bL)).\n• Danach wächst die Schleife instabil weiter, umläuft die Ankerpunkte; die Segmente dahinter haben entgegengesetztes Vorzeichen und **annihilieren** → ein geschlossener Versetzungsring wird abgegeben, das Ausgangssegment ist wiederhergestellt.\n• Entstehung: Versetzung mit Sprüngen, Netzwerkknoten, an Ausscheidungen festgehaltene Segmente.",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 83,
+   "vl": 9,
+   "kurz": "Aussenden von Versetzungsringen",
+   "frage": "Wiese können Versetzungsringe von einer Quelle ausgesendet werden?",
+   "antwort": "Nach jeder Abgabe eines Rings ist das verankerte Segment wieder im Ausgangszustand → die Quelle kann **immer wieder** Ringe aussenden, solange die Spannung τ ≥ Gb/L anliegt.\nBegrenzung: Die ausgesandten Ringe stauen sich an Hindernissen (Korngrenzen) auf; ihr **Rückspannungsfeld** wirkt auf die Quelle zurück, bis τ_{eff} < τ_{c} → Quelle stoppt (bis Aufstau abgebaut wird). Daher viele Ringe pro Quelle → Versetzungsmultiplikation, ρ steigt.",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 84,
+   "vl": 10,
+   "kurz": "Potential der Gleitebene",
+   "frage": "Beschreiben sie das Potential einer Gleitebene, wie hängt das Potenzial von der Packungsdichte, von der Gitterstruktur ab?",
+   "antwort": "Beim Verschieben einer Versetzung um einen Gitterabstand ändert sich die Energie periodisch (Peierls-Potential).\n• Hängt vom **Abstand der Gleitebenen d** und vom **Atomabstand in Gleitrichtung b** ab: τ_{P} ∝ G·exp(−2πd/((1−ν)b)) → dicht gepackte Ebenen (großes d) und kurze b → kleines Potential.\n• **kfz**: dichteste Ebenen {111}, breiter Versetzungskern → sehr niedrige Peierls-Spannung.\n• **krz**: keine dichtest gepackte Ebene, Schrauben mit nicht-planarem Kern → hohe Peierls-Barriere.\n• Kovalente/ionische Kristalle: gerichtete Bindung, schmaler Kern → sehr hoch.",
+   "neu": 0,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "07/08 (2)",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 85,
+   "vl": 10,
+   "kurz": "Peierlspotential, Peierlskraft",
+   "frage": "Was ist das Peierlspotential und wie ergibt sich daraus die Peierlskraft?",
+   "antwort": "• Das **Peierlspotential** ist die periodische Energie der Versetzungslinie in Abhängigkeit von ihrer Lage im Gitter (Periode = Gitterabstand).\n• Die **Peierlskraft** ist die maximale Steigung dieses Potentials – die Kraft (bzw. Peierls-Spannung τ_{P}), die bei T = 0 K nötig ist, um eine gerade Versetzung über die Barriere zu schieben (Gitterreibung):\nτ_{P} ≈ (2G/(1−ν)) · exp(−2πw/b), w = Versetzungsbreite.\nBreite Versetzungen (Metalle, kfz) → kleines τ_{P}; schmale (Keramik, krz-Schrauben) → großes τ_{P}.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 86,
+   "vl": 10,
+   "kurz": "Konsequenz für die Festigkeit",
+   "frage": "Welche Konsequenzen ergeben sie daraus bezüglich der Festigkeit von Materialien?",
+   "antwort": "• Hohe Peierls-Spannung → hohe Gitterreibung → hohe Fließgrenze, besonders bei tiefen Temperaturen (thermisch aktivierte Überwindung).\n• Daraus folgt die **starke Temperaturabhängigkeit** der Festigkeit von krz-Metallen, Halbleitern und Keramiken, während kfz-Metalle kaum temperaturabhängig sind.\n• Bei sehr hoher τ_{P} (Keramik): Versetzungen praktisch unbeweglich → spröde.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 87,
+   "vl": 10,
+   "kurz": "T-Abhängigkeit der Fließspannung fcc/bcc",
+   "frage": "Beschreiben Sie die Temperaturabhängigkeit der Fließspannung für fcc und bcc Materialien!",
+   "antwort": "• **kfz**: Fließspannung nur **schwach** temperaturabhängig (geringe Peierls-Barriere, planare Kerne); hauptsächlich athermischer Anteil (∝ G(T)). Verfestigung nimmt bei tiefen T zu.\n• **krz**: Fließspannung steigt bei tiefen T **stark** an (unterhalb ca. 0,2 T_{S}): Schraubenversetzungen müssen die hohe Peierls-Barriere durch thermisch aktivierte Kink-Paar-Bildung überwinden. Oberhalb einer Knietemperatur T_{0} nur noch athermischer Anteil.\n• Daraus: τ = τ*(T, ε̇) (thermisch) + τ_{G} (athermisch).",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 88,
+   "vl": 10,
+   "kurz": "Thermische und athermische Spannung",
+   "frage": "Was ist die thermische und was ist die athermische Spannung?",
+   "antwort": "Fließspannung τ = τ* + τ_{G}\n• **Thermische Spannung τ***: zur Überwindung **kurzreichweitiger** Hindernisse (Peierls-Barriere, Fremdatome, Waldversetzungen), die thermische Schwankungen mithelfen können zu überwinden → hängt von T und Dehnrate ab, verschwindet oberhalb T_{0}.\n• **Athermische Spannung τ_{G}**: zur Überwindung **langreichweitiger** Spannungsfelder (andere Versetzungen, große Ausscheidungen) – Barriere zu groß für thermische Aktivierung → nur über G(T) schwach temperaturabhängig.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 89,
+   "vl": 10,
+   "kurz": "Kink-Paar-Mechanismus",
+   "frage": "Was ist der Kink-Paar Mechanismus bei der Verformung von bcc Materialien?",
+   "antwort": "In krz-Metallen liegen Schraubenversetzungen in tiefen Tälern des Peierls-Potentials (nicht-planarer Kern). Statt die ganze Linie gleichzeitig über die Barriere zu heben, wird thermisch aktiviert ein kurzes Stück ins nächste Tal geschoben → es entsteht ein **Paar von Kinken** (Stufen in der Linie).\nDie Kinken laufen danach leicht seitlich auseinander und verschieben so die gesamte Versetzung um einen Gitterabstand.\nFolge: Versetzungsgeschwindigkeit und Fließspannung **stark temperatur- und dehnratenabhängig** (Arrhenius).",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 90,
+   "vl": 10,
+   "kurz": "Spröde-duktil-Übergang",
+   "frage": "Welche Konsequenzen ergeben sich daraus für den spröde-duktil Übergang?",
+   "antwort": "Bei krz-Metallen (und Keramik) steigt die Fließspannung bei tiefen T stark an, die Bruchspannung (Spaltbruch) kaum. Unterhalb der **Übergangstemperatur** liegt die Fließspannung über der Spaltbruchspannung → **Sprödbruch** statt plastischer Verformung (Kerbschlagarbeit fällt steil ab).\n• kfz-Metalle zeigen keinen solchen Übergang → für Tieftemperatur (LNG, Kryotechnik) austenitische Stähle, Al, Cu, Ni.\n• Absenken der Übergangstemperatur: **Feinkorn**, Reinheit (wenig C, N, P), Legieren mit Ni, geringere Dehnrate.",
+   "neu": 1,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "19/20",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 91,
+   "vl": 10,
+   "kurz": "σ-ε fcc/bcc vs. T, Verfestigung",
+   "frage": "Wie hängen Spannungs-Dehnungs-Diagramme von fcc und bcc Metalle von der Temperatur ab? Diskutieren Sie die Temperaturabhängigkeit der Fließspannung, sowie die Temperaturabhängigkeit des Verfestigungsverhaltens.",
+   "antwort": "Kurven bei −100 °C, RT, 200 °C:\n• **kfz** (Cu, Al): Fließbeginn fast gleich; bei tiefer T **stärkere Verfestigung** und höhere Bruchdehnung/Zugfestigkeit (Erholung/Quergleiten erschwert). Mit steigender T flachere Kurven.\n• **krz** (Fe, W): Fließspannung bei tiefer T **stark erhöht**, Verfestigung gering; bei −100 °C ggf. Sprödbruch nach wenig Dehnung; mit steigender T sinkt die Fließgrenze deutlich, Duktilität steigt.\n→ Tieftemperaturanwendungen: kfz-Werkstoffe.",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 92,
+   "vl": 11,
+   "kurz": "WW Versetzung – Fremdatom",
+   "frage": "Welche Wechselwirkung zwischen Versetzungen und Fremdatomen kennen Sie?",
+   "antwort": "• **Parelastische WW** (Größeneffekt): Fremdatom mit anderem Atomradius verzerrt das Gitter (hydrostatisches Spannungsfeld) – wechselwirkt mit dem hydrostatischen Anteil des Stufenfelds (große Atome auf die Zugseite, kleine auf die Druckseite).\n• **Dielastische WW** (Moduleffekt): Fremdatom mit anderem Schubmodul ändert die lokale elastische Energie – wirkt auf Stufe **und** Schraube.\n• Chemische WW (Suzuki: Anreicherung im Stapelfehler), elektrische WW, Ordnungs-WW.\n• Interstitielle Atome mit tetragonaler Verzerrung (C, N in α-Fe) wechselwirken auch mit Schrauben (Snoek, Cottrell-Wolken).",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 93,
+   "vl": 11,
+   "kurz": "Ursache der WW (para-/dielastisch)",
+   "frage": "Worauf beruht die Wechselwirkung von Versetzungen mit Fremdatomen?",
+   "antwort": "Beide beruhen auf **elastischen Wechselwirkungen**: Das Fremdatom ändert die Energie im Spannungsfeld der Versetzung.\n• Parelastisch: **Unterschied im Atomvolumen** (Größenmisfit δ = (1/a)·da/dc) → W ≈ p·ΔV; nur hydrostatischer Spannungsanteil (Stufe).\n• Dielastisch: **Unterschied im Schubmodul** (η = (1/G)·dG/dc) → Fremdatom ist \"weicher\" oder \"härter\", die Versetzungsenergie in seiner Nähe sinkt bzw. steigt (Stufe und Schraube).\nAllgemein wichtig: Konzentration c, Burgersvektor, G der Matrix; Fleischer: ε_{L} = |η′ − βδ|.",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 94,
+   "vl": 11,
+   "kurz": "Gittereigenschaften durch Fremdatome",
+   "frage": "Welche Eigenschaften des Kristallgitters können Fremdatome beeinflussen?",
+   "antwort": "• Gitterparameter (Vegard-Regel), Gitterverzerrung/tetragonale Verzerrung (C in Fe → Martensit).\n• Elastische Konstanten (G, E).\n• Stapelfehlerenergie (z. B. Zn in Cu senkt γ_{SF} → Messing stärker aufgespalten).\n• Elektrische/thermische Leitfähigkeit (Elektronenstreuung), Diffusion, Ordnung, Phasenstabilität.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 95,
+   "vl": 11,
+   "kurz": "Folgen für die Festigkeit / Härtungsmechanismen",
+   "frage": "Welche Konsequenzen ergeben sie daraus bezüglich der Festigkeit von Materialien?",
+   "antwort": "Fremdatome behindern die Versetzungsbewegung → **Mischkristallhärtung**: Δτ ∝ c^{1/2} (Fleischer, verdünnt) bzw. c^{2/3} (Labusch).\nÜberblick der Härtungsmechanismen:\n• Mischkristallhärtung (Fremdatome)\n• Ausscheidungs-/Dispersionshärtung (Schneiden ∝ √(fr), Orowan ∝ √f/r)\n• Kaltverfestigung (Taylor: Δτ = αGb√ρ)\n• Feinkornhärtung (Hall-Petch: σ_{y} = σ_{0} + k_{y}/√d) – einziger Mechanismus ohne Duktilitätsverlust\n(+ Umwandlungs-/Martensithärtung, Ordnungshärtung)",
+   "neu": 4,
+   "ges": 5,
+   "klausuren": [
+    {
+     "k": "11/12 (2)",
+     "g": "teil"
+    },
+    {
+     "k": "2015",
+     "g": "teil"
+    },
+    {
+     "k": "17/18",
+     "g": "teil"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "teil"
+    },
+    {
+     "k": "2024",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 96,
+   "vl": 11,
+   "kurz": "Versetzungsverankerung (Stahl)",
+   "frage": "Was verstehen Sie unter Versetzungsverankerung durch Fremdatome? Welche Konsequenzen ergeben sich daraus für das mechanische Verhalten von z.B. Stählen?",
+   "antwort": "Interstitielle C- und N-Atome diffundieren in α-Fe zu den Versetzungen und bilden **Cottrell-Wolken** → Versetzungen sind verankert.\nFolge im Zugversuch: **ausgeprägte Streckgrenze** – obere Streckgrenze (Losreißen), Abfall auf die untere Streckgrenze, dann **Lüders-Dehnung** (Fließen breitet sich als Band mit konstanter Spannung aus).\nNach Verformung und Lagerung/Erwärmung: erneute Verankerung → **Reckalterung** (Streckgrenze kehrt zurück, Versprödung).",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20 NK",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 97,
+   "vl": 11,
+   "kurz": "Portevin-Le-Chatelier vs. Lüders",
+   "frage": "Welche dynamischen Effekte gibt es beim Portevin-le-Chatelier Effekt? Wo ist der Unterschied zur Lüdersdehnung?",
+   "antwort": "• **Lüders-Dehnung**: einmaliges Losreißen der verankerten Versetzungen an der oberen Streckgrenze; ein Verformungsband läuft bei konstanter (unterer) Spannung durch die Probe, danach normale Verfestigung. Kein dynamischer Effekt.\n• **Portevin-Le-Chatelier (PLC)**: **dynamische Reckalterung** – die gelösten Fremdatome sind gerade so schnell wie die (zwischen Hindernissen wartenden) Versetzungen; Versetzungen werden während der Verformung immer wieder verankert und reißen los → **gezackte Fließkurve** (serrated yielding), negative Dehnratenempfindlichkeit.\nTritt in einem bestimmten T-/Dehnratenfenster auf (z. B. Al-Mg-Legierungen bei RT, Stahl bei 200–300 °C: \"Blausprödigkeit\"). Gezackte Kurve bei \"reinem Al\" → kein reines Al (Mg-haltig).",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "17/18",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 98,
+   "vl": 11,
+   "kurz": "Fleischer, Friedellänge",
+   "frage": "Wie kann die Mischkristallhärtung nach Fleischer quantifiziert werden? Was ist die Friedellänge? Welche Mischkristallparameter werden zur Beschreibung herangezogen?",
+   "antwort": "**Fleischer** (verdünnte Mischkristalle, punktförmige starke Hindernisse):\nΔτ ∝ G·ε_{L}^{3/2}·√c, mit Fehlpassungsparameter ε_{L} = |η′ − βδ| (η′ Moduleffekt, δ Größeneffekt, β ≈ 3 Schraube … 16 Stufe)\n**Friedellänge L_{F}**: effektiver Abstand der Hindernisse, an denen eine sich unter Spannung durchbiegende Versetzung tatsächlich anliegt. Bei schwachen Hindernissen ist sie größer als der mittlere Hindernisabstand l in der Ebene (l ≈ b/√c):\nL_{F} = (2T·l²/(τ b))^{1/3}, T = Linienspannung – mit steigender Spannung wird L_{F} kleiner.\nParameter: Konzentration c, Größenmisfit δ, Modulmisfit η, Burgersvektor, G.",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "17/18",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 99,
+   "vl": 11,
+   "kurz": "WW Versetzung – Ausscheidung",
+   "frage": "Welche Wechselwirkungskräfte können zwischen einer Versetzung und einer Ausscheidung auftreten?",
+   "antwort": "• **Schneiden** (kleine, kohärente Teilchen): Kräfte durch Kohärenzspannungen (Misfit), Modulunterschied, Stapelfehlerenergieunterschied, neue Grenzfläche (Stufe an der Oberfläche), **Antiphasengrenze** in geordneten Teilchen (z. B. γ′-Ni_{3}Al).\n• **Umgehen** (große, inkohärente oder harte Teilchen): **Orowan-Mechanismus** – Versetzung wölbt sich zwischen den Teilchen aus und hinterlässt einen Versetzungsring um das Teilchen; Alternativ: Quergleiten/Klettern bei hoher T.",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 100,
+   "vl": 11,
+   "kurz": "Teilchenabstand, Radius, Volumenbruchteil",
+   "frage": "Wieso ist der Abstand der Ausscheidungsteilchen ein wichtiger Parameter? Wieso ist der Radius der Teilchen wichtig? Wie ist der Zusammenhang zwischen Volumenbruchteil, Abstand und Radius von Ausscheidungsteilchen?",
+   "antwort": "• Der **Abstand L** bestimmt die Orowan-Spannung (τ ≈ Gb/L) – kleine Abstände → hohe Festigkeit.\n• Der **Radius r** entscheidet, ob geschnitten (kleine r, Δτ ↑ mit r) oder umgangen wird (große r, Δτ ↓ mit r).\n• Zusammenhang (Teilchen gleicher Größe): **L ∝ r/√f**, z. B. mittlerer Abstand in der Gleitebene L ≈ r·√(2π/(3f)).\n→ Bei konstantem Volumenbruchteil f bedeuten größere Teilchen größere Abstände (Überalterung). Maximale Festigkeit: hohes f, feine Verteilung.",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 101,
+   "vl": 11,
+   "kurz": "Dispersions- vs. Ausscheidungshärtung",
+   "frage": "Was ist der Unterschied zwischen Dispersionshärtung und Ausscheidungshärtung?",
+   "antwort": "• **Ausscheidungshärtung**: Teilchen entstehen durch **Lösungsglühen – Abschrecken – Auslagern** aus einem übersättigten Mischkristall (z. B. Al-Cu, GP-Zonen → θ″ → θ′ → θ). Teilchen meist kohärent, schneidbar; können bei hoher T vergröbern/sich auflösen.\n• **Dispersionshärtung**: **unlösliche**, harte Fremdphasen (Oxide, z. B. Y_{2}O_{3} in ODS-Stählen, Al_{2}O_{3}), die pulvermetallurgisch eingebracht werden; inkohärent, nicht schneidbar → Orowan; **thermisch stabil** bis nahe T_{S} (Hochtemperaturanwendungen).",
+   "neu": 1,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 102,
+   "vl": 11,
+   "kurz": "Orowan-Spannung (nicht schneidbar)",
+   "frage": "Welche Spannung wird benötigt, um nicht schneidbare Teilchen zu überwinden?",
+   "antwort": "Die Versetzung wird zwischen zwei Teilchen im Abstand L bis zum Halbkreis ausgebaucht (wie bei der Frank-Read-Quelle):\n**τ_{Or} ≈ Gb/L** (genauer mit Linienspannung: τ = 2T/(bL) ≈ Gb/L; mit Korrektur τ = (Gb/(2πL))·ln(L/r_{0})·Φ)\nMit L ∝ r/√f gilt τ_{Or} ∝ √f / r. Beim Passieren bleibt ein Orowan-Ring um jedes Teilchen zurück → effektiver Abstand wird kleiner → zusätzliche Verfestigung.",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 103,
+   "vl": 11,
+   "kurz": "Radius maximaler Härtung",
+   "frage": "Bei welchem Teilchenradius stellt sich die maximale Härtung ein?",
+   "antwort": "Die maximale Festigkeit liegt beim **kritischen Radius r_{c}**, an dem die Kurven **Schneiden** (Δτ ∝ √(f r), steigt) und **Umgehen/Orowan** (Δτ ∝ √f/r, fällt) sich schneiden: τ_{Schneiden}(r_{c}) = τ_{Orowan}(r_{c}).\nTypisch wenige nm (≈ 5–30 nm). Wärmebehandlung zielt auf diesen Zustand (\"Peak-Aged\"); längeres Auslagern → Teilchen wachsen über r_{c} → **Überalterung**, Festigkeit fällt.",
+   "neu": 4,
+   "ges": 4,
+   "klausuren": [
+    {
+     "k": "2015",
+     "g": "voll"
+    },
+    {
+     "k": "19/20",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 104,
+   "vl": 12,
+   "kurz": "WW Versetzung – Korngrenze",
+   "frage": "Beschreiben sie die Wechselwirkung von Versetzungen mit Korngrenzen?",
+   "antwort": "• Korngrenzen sind **Hindernisse**: Die Gleitebenen setzen sich wegen der unterschiedlichen Orientierung nicht fort → Versetzungen **stauen sich auf** (Pile-up).\n• Der Aufstau erzeugt an seiner Spitze eine Spannungskonzentration (n·τ); erreicht sie einen kritischen Wert, wird im Nachbarkorn eine Quelle aktiviert (Gleitübertragung) oder Versetzungen werden in der Korngrenze absorbiert.\n• Korngrenzen sind zudem Quellen und Senken für Versetzungen; bei hoher T Korngrenzengleiten.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 105,
+   "vl": 12,
+   "kurz": "Feinkornhärtung (Hall-Petch)",
+   "frage": "Was verstehen Sie unter Feinkornhärtung?",
+   "antwort": "Je kleiner die Korngröße d, desto höher die Fließgrenze:\n**σ_{y} = σ_{0} + k_{y}/√d** (Hall-Petch)\nσ_{0} = Gitterreibungsspannung, k_{y} = Hall-Petch-Konstante (Korngrenzenwiderstand).\nEinziger Härtungsmechanismus, der **die Duktilität/Zähigkeit nicht verringert** (sogar erhöht, spröd-duktil-Übergang sinkt).\nBeispiel: Korngröße um Faktor 4 kleiner → Beitrag k_{y}/√d verdoppelt sich.\n(Gilt bis ca. 10–20 nm, darunter inverser Hall-Petch-Effekt.)",
+   "neu": 3,
+   "ges": 3,
+   "klausuren": [
+    {
+     "k": "19/20 NK",
+     "g": "voll"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    },
+    {
+     "k": "2024",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 106,
+   "vl": 12,
+   "kurz": "Mechanismen der Feinkornhärtung",
+   "frage": "Auf welche Mechanismen kann die Feinkornhärtung zurückgeführt werden?",
+   "antwort": "• **Versetzungsaufstau-Modell**: Anzahl der Versetzungen im Aufstau ∝ d; die Spannungskonzentration an der Spitze muss im Nachbarkorn eine Quelle aktivieren: n·τ_{eff} = τ_{krit} → τ ∝ 1/√d.\n• **Korngrenzenquellen-/Kompatibilitätsmodell**: Korngrenzen müssen kompatibel verformt werden, geometrisch notwendige Versetzungen nahe der Grenze erhöhen ρ (ρ_{GN} ∝ 1/d → Taylor).\n• Kleinere Körner → mehr Grenzfläche pro Volumen → kürzere freie Laufwege.",
+   "neu": 2,
+   "ges": 2,
+   "klausuren": [
+    {
+     "k": "19/20 NK",
+     "g": "teil"
+    },
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 107,
+   "vl": 12,
+   "kurz": "Einkristall- vs. Polykristallplastizität",
+   "frage": "Welche Zusammenhänge gibt es zwischen Einkristall- und Polykristallplastizität?",
+   "antwort": "• Jedes Korn muss sich zusammen mit seinen Nachbarn verformen (Kompatibilität, keine Lücken) → **5 unabhängige Gleitsysteme** nötig (von-Mises-Kriterium); hdp-Metalle mit nur Basisgleitung daher spröde.\n• Polykristall ist (bei regelloser Textur) makroskopisch isotrop; Fließspannung über den **Taylor-Faktor** M: σ = M·τ_{c}, M ≈ 3,06 (kfz) bzw. 2,75 (krz) – statt 1/m = 2 im ideal orientierten Einkristall.\n• Kein Bereich I (easy glide) im Polykristall, sofort Mehrfachgleitung; zusätzliche Hall-Petch-Härtung.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  },
+  {
+   "nr": 108,
+   "vl": 12,
+   "kurz": "Grenzflächen, Grenzflächenenergie",
+   "frage": "Was sind Grenzflächen und wie groß ist in etwa die Grenzflächenenergie in J/m²",
+   "antwort": "Grenzflächen trennen Bereiche unterschiedlicher Orientierung (Korngrenze), Struktur/Zusammensetzung (Phasengrenze) oder Kristall/Umgebung (Oberfläche).\nGrößenordnungen:\n• Oberfläche ≈ 1–2 J/m²\n• Großwinkelkorngrenze ≈ 0,3–1 J/m² (≈ 1/3 der Oberflächenenergie, z. B. Cu ≈ 0,6)\n• Inkohärente Phasengrenze ≈ 0,5–1 J/m², kohärente ≈ 0,01–0,2 J/m²\n• Kohärente Zwillingsgrenze ≈ 0,02 J/m², Stapelfehler 0,01–0,2 J/m²",
+   "neu": 1,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "20/21",
+     "g": "teil"
+    }
+   ]
+  },
+  {
+   "nr": 109,
+   "vl": 12,
+   "kurz": "Kleinwinkelkorngrenzen",
+   "frage": "Warum gibt es Kleinwinkelkorngrenzen, wie sind sie aufgebaut und wie hängt ihre Energie von der Missorientierung ab?",
+   "antwort": "Entstehen, weil sich gleichsinnige Stufenversetzungen bei Erholung **übereinander** anordnen (energetisch günstig, Polygonisation) → leicht gegeneinander verkippte Bereiche (Subkörner).\n• Aufbau: Kippgrenze = Wand aus Stufenversetzungen; Drehgrenze = Netz aus Schraubenversetzungen. Abstand D = b/θ.\n• Missorientierung θ < ca. 10–15°.\n• Energie nach **Read-Shockley**: γ = γ_{0}·θ·(A − ln θ) – steigt mit θ zunächst steil, dann flacher; bei großen Winkeln überlappen die Kerne → Übergang zur Großwinkelkorngrenze (konstant).",
+   "neu": 1,
+   "ges": 1,
+   "klausuren": [
+    {
+     "k": "20/21",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 110,
+   "vl": 12,
+   "kurz": "CSL-Korngrenzen",
+   "frage": "Was sind CSL Korngrenzen? Nennen Sie ein Beispiel für eine CSL Korngrenze.",
+   "antwort": "**Coincidence Site Lattice** (Koinzidenzgitter): Bei bestimmten Missorientierungen fällt ein Teil der Gitterpunkte beider Körner zusammen. Σ = Kehrwert des Anteils der Koinzidenzplätze.\n• Solche Korngrenzen sind besonders geordnet → niedrige Energie, geringe Beweglichkeit, korrosionsbeständig (Grain Boundary Engineering).\n• **Beispiel: Σ3 = kohärente Zwillingsgrenze** im kfz (60° um ⟨111⟩, Grenzebene {111}); weitere: Σ5 (36,9° um ⟨100⟩), Σ9, Σ11.",
+   "neu": 0,
+   "ges": 0,
+   "klausuren": []
+  }
+ ],
+ "aufgaben": [
+  {
+   "id": "leer-cv",
+   "thema": "Leerstellen",
+   "quelle": "Klausur 2015, A1b",
+   "karten": [
+    13,
+    16
+   ],
+   "typ": "zahl",
+   "frage": "Differentielle Dilatometrie bei 650 °C: ΔL/L = 18,72·10^{-3}, Δa/a = 18,44·10^{-3}. Wie groß ist die Leerstellenkonzentration c_{V}?",
+   "loesung": "c_{V} = 3(ΔL/L − Δa/a) = 3 · 0,28·10^{-3} = **8,4·10^{-4}**",
+   "wert": 0.00084,
+   "toleranz": 0.03,
+   "einheit": ""
+  },
+  {
+   "id": "leer-kurve",
+   "thema": "Leerstellen",
+   "quelle": "Klausur 2024, A1",
+   "karten": [
+    13,
+    15
+   ],
+   "typ": "mc",
+   "frage": "Bei der differentiellen Dilatometrie liegt oberhalb von ca. 700 °C eine Kurve über der anderen. Welche – und warum?",
+   "loesung": "ΔL/L (Dilatometer) liegt oben: Leerstellen schaffen zusätzliche Gitterplätze (Atome wandern an die Oberfläche), das Volumen wächst stärker als der Gitterparameter.",
+   "optionen": [
+    "ΔL/L (Dilatometer), weil Leerstellen zusätzliche Gitterplätze erzeugen",
+    "Δa/a (Röntgen), weil das Gitter um Leerstellen aufgeweitet wird",
+    "Beide liegen aufeinander, nur die Steigung ändert sich",
+    "Δa/a, weil Zwischengitteratome dominieren"
+   ],
+   "richtig": 0
+  },
+  {
+   "id": "leer-ts",
+   "thema": "Leerstellen",
+   "quelle": "Klausur 2020/21, A1f",
+   "karten": [
+    17
+   ],
+   "typ": "mc",
+   "frage": "Wie hoch ist die thermische Leerstellenkonzentration dichtgepackter Metalle am Schmelzpunkt?",
+   "loesung": "c_{V}(T_{S}) ≈ **10^{-4} – 10^{-3}**, nahezu unabhängig vom Metall.",
+   "optionen": [
+    "≈ 10^{-12}",
+    "≈ 10^{-8}",
+    "≈ 10^{-4} – 10^{-3}",
+    "≈ 10^{-1}"
+   ],
+   "richtig": 2
+  },
+  {
+   "id": "leer-hf",
+   "thema": "Leerstellen",
+   "quelle": "Klausur 2024, A2a",
+   "karten": [
+    12,
+    17
+   ],
+   "typ": "zahl",
+   "frage": "c_{V}(800 K) = 1,21·10^{-4}, c_{V}(900 K) = 3,57·10^{-4}, k_{B} = 8,617·10^{-5} eV/K. Bestimme die Bildungsenthalpie H_{F} in eV.",
+   "loesung": "ln c_{V} = S_{F}/k_{B} − H_{F}/(k_{B}T) ⇒ H_{F} = k_{B}·ln(c_{2}/c_{1}) / (1/T_{1} − 1/T_{2}) = 8,617·10^{-5}·1,082 / 1,389·10^{-4} ≈ **0,67 eV** (S_{F} ≈ 0,7 k_{B}; typisch Al)",
+   "wert": 0.671,
+   "toleranz": 0.03,
+   "einheit": "eV"
+  },
+  {
+   "id": "leer-methoden",
+   "thema": "Leerstellen",
+   "quelle": "Klausur 2019/20, A1",
+   "karten": [
+    13
+   ],
+   "typ": "offen",
+   "frage": "Nenne neben der differentiellen Dilatometrie zwei weitere Methoden zur Bestimmung der Leerstellenkonzentration.",
+   "loesung": "Positronenannihilation (Lebensdauer, Doppler-Verbreiterung); Abschrecken + Restwiderstandsmessung; Kalorimetrie (spezifische Wärme); Dichtemessung."
+  },
+  {
+   "id": "kv-antifrenkel",
+   "thema": "Brouwer & Kröger-Vink",
+   "quelle": "Klausur 2017/18, A2b",
+   "karten": [
+    20
+   ],
+   "typ": "offen",
+   "frage": "Formuliere den Anti-Frenkel-Defekt in ZrO_{2} in Kröger-Vink-Notation.",
+   "loesung": "O_{O}^{×} ⇌ V_{O}^{••} + O_{i}^{′′}  mit K_{AF} = [V_{O}^{••}][O_{i}^{′′}]"
+  },
+  {
+   "id": "kv-neutral",
+   "thema": "Brouwer & Kröger-Vink",
+   "quelle": "Klausur 2024, A3a",
+   "karten": [
+    27,
+    28
+   ],
+   "typ": "offen",
+   "frage": "Gib die Elektroneutralitätsbedingung für ZrO_{2} mit Anti-Frenkel-Defekten und elektronischen Defekten an.",
+   "loesung": "2[V_{O}^{••}] + p = 2[O_{i}^{′′}] + n"
+  },
+  {
+   "id": "brouwer-niedrig",
+   "thema": "Brouwer & Kröger-Vink",
+   "quelle": "Klausur 2019/20, A3",
+   "karten": [
+    29,
+    30
+   ],
+   "typ": "mc",
+   "frage": "ZrO_{2}, Anti-Frenkel dominant: Mit welcher Steigung ändert sich [V_{O}^{••}] bei **niedrigem** p_{O2} (log-log)?",
+   "loesung": "Reduktion O_{O}^{×} ⇌ V_{O}^{••} + 2e′ + ½O_{2}, Neutralität n = 2[V_{O}^{••}] ⇒ 4[V_{O}^{••}]³ = K_{R} p_{O2}^{-1/2} ⇒ **[V_{O}^{••}] ∝ p_{O2}^{-1/6}**",
+   "optionen": [
+    "−1/2",
+    "−1/4",
+    "−1/6",
+    "0"
+   ],
+   "richtig": 2
+  },
+  {
+   "id": "brouwer-mittel",
+   "thema": "Brouwer & Kröger-Vink",
+   "quelle": "Klausur 2024, A3b",
+   "karten": [
+    29,
+    30
+   ],
+   "typ": "mc",
+   "frage": "ZrO_{2}, mittlerer p_{O2}-Bereich (intrinsisch, Anti-Frenkel): Wie hängt die Elektronenkonzentration n von p_{O2} ab?",
+   "loesung": "[V_{O}^{••}] = [O_{i}^{′′}] = K_{AF}^{1/2} sind konstant ⇒ aus K_{R} = [V_{O}^{••}]n²p_{O2}^{1/2} folgt **n ∝ p_{O2}^{-1/4}** (p ∝ p_{O2}^{+1/4}).",
+   "optionen": [
+    "n ∝ p_{O2}^{-1/6}",
+    "n ∝ p_{O2}^{-1/4}",
+    "n ∝ p_{O2}^{+1/4}",
+    "n ist konstant"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "brouwer-abh",
+   "thema": "Brouwer & Kröger-Vink",
+   "quelle": "Klausur 2024, A3e",
+   "karten": [
+    28,
+    30
+   ],
+   "typ": "mc",
+   "frage": "Welche Defektkonzentrationen hängen im **mittleren** Bereich des Brouwer-Diagramms (ZrO_{2}) von p_{O2} ab?",
+   "loesung": "Nur die elektronischen Defekte n und p; die ionischen Majoritätsdefekte sind durch K_{AF} festgelegt.",
+   "optionen": [
+    "Alle Defekte",
+    "Nur die ionischen Defekte V_{O}^{••} und O_{i}^{′′}",
+    "Nur die elektronischen Defekte n und p",
+    "Keine"
+   ],
+   "richtig": 2
+  },
+  {
+   "id": "kv-cao",
+   "thema": "Brouwer & Kröger-Vink",
+   "quelle": "Klausur 2020/21, A2f",
+   "karten": [
+    22
+   ],
+   "typ": "offen",
+   "frage": "ZrO_{2} wird mit CaO dotiert. Reaktionsgleichung (Kröger-Vink)? Warum steigt die Sauerstoffionenleitfähigkeit?",
+   "loesung": "CaO →(ZrO_{2}) Ca_{Zr}^{′′} + V_{O}^{••} + O_{O}^{×} – jedes Ca^{2+} auf einem Zr^{4+}-Platz erzeugt eine Sauerstoffleerstelle; über diese Leerstellen wandern O^{2-}-Ionen → hohe Ionenleitfähigkeit (Lambdasonde, SOFC)."
+  },
+  {
+   "id": "kv-nacl",
+   "thema": "Brouwer & Kröger-Vink",
+   "quelle": "Nachklausur 2019/20, A2f",
+   "karten": [
+    22
+   ],
+   "typ": "offen",
+   "frage": "NaCl wird mit CaCl_{2} dotiert. Kröger-Vink-Gleichung?",
+   "loesung": "CaCl_{2} →(NaCl) Ca_{Na}^{•} + V_{Na}^{′} + 2 Cl_{Cl}^{×} (alternativ, ungünstiger: Ca_{Na}^{•} + Cl_{i}^{′} + Cl_{Cl}^{×})"
+  },
+  {
+   "id": "sp-haupt",
+   "thema": "Spannungen",
+   "quelle": "Klausur 2024, A4",
+   "karten": [
+    40
+   ],
+   "typ": "zahl",
+   "frage": "Ebener Spannungszustand σ_{x} = 200 MPa, σ_{y} = 50 MPa, τ_{xy} = 100 MPa. Wie groß ist die größere Hauptspannung σ_{1}?",
+   "loesung": "σ_{1,2} = 125 ± √(75² + 100²) = 125 ± 125 ⇒ **σ_{1} = 250 MPa**, σ_{2} = 0, τ_{max} = 125 MPa",
+   "wert": 250,
+   "toleranz": 0.01,
+   "einheit": "MPa"
+  },
+  {
+   "id": "sp-tmax",
+   "thema": "Spannungen",
+   "quelle": "Klausur 2024, A4",
+   "karten": [
+    40
+   ],
+   "typ": "zahl",
+   "frage": "Gleicher Spannungszustand (σ_{x} = 200, σ_{y} = 50, τ_{xy} = 100 MPa): Wie groß ist die maximale Schubspannung?",
+   "loesung": "τ_{max} = Radius des Mohrschen Kreises = √(75² + 100²) = **125 MPa** (unter 45° zu den Hauptachsen)",
+   "wert": 125,
+   "toleranz": 0.01,
+   "einheit": "MPa"
+  },
+  {
+   "id": "sp-invariante",
+   "thema": "Spannungen",
+   "quelle": "Klausur 2017/18, A3a",
+   "karten": [
+    40
+   ],
+   "typ": "zahl",
+   "frage": "σ_{x} = 50 MPa, σ_{y} = 200 MPa, die größere Hauptspannung ist σ_{1} = 300 MPa. Wie groß ist σ_{2}?",
+   "loesung": "Die Spur ist invariant: σ_{1} + σ_{2} = σ_{x} + σ_{y} ⇒ σ_{2} = 250 − 300 = **−50 MPa**",
+   "wert": -50,
+   "toleranz": 0.01,
+   "einheit": "MPa"
+  },
+  {
+   "id": "schmid-max",
+   "thema": "Schmid-Faktor",
+   "quelle": "Klausur 2020/21, A3a",
+   "karten": [
+    78
+   ],
+   "typ": "mc",
+   "frage": "Welchen Maximalwert kann der Schmid-Faktor m = cos φ · cos λ annehmen?",
+   "loesung": "**m_{max} = 0,5** bei φ = λ = 45°.",
+   "optionen": [
+    "0,25",
+    "0,5",
+    "0,707",
+    "1"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "schmid-winkel",
+   "thema": "Schmid-Faktor",
+   "quelle": "Nachklausur 2019/20, A4a",
+   "karten": [
+    78
+   ],
+   "typ": "mc",
+   "frage": "Was sind die Winkel φ und λ im Schmidschen Schubspannungsgesetz τ = σ cos φ cos λ?",
+   "loesung": "φ: Zugachse ↔ **Gleitebenennormale**, λ: Zugachse ↔ **Gleitrichtung**. Nur diese aufgelöste Schubspannung bewegt Versetzungen.",
+   "optionen": [
+    "φ: Zugachse ↔ Gleitebenennormale, λ: Zugachse ↔ Gleitrichtung",
+    "φ: Zugachse ↔ Gleitrichtung, λ: Zugachse ↔ Gleitebene",
+    "φ und λ: Winkel zwischen zwei Gleitrichtungen",
+    "φ: Gleitebene ↔ Gleitrichtung, λ: Zugachse ↔ Normale"
+   ],
+   "richtig": 0
+  },
+  {
+   "id": "schmid-2015",
+   "thema": "Schmid-Faktor",
+   "quelle": "Klausur 2015, A3c",
+   "karten": [
+    78
+   ],
+   "typ": "zahl",
+   "frage": "σ = 120 MPa in [122]; Gleitebene (110), Gleitrichtung [-111]. Wie groß ist die aufgelöste Schubspannung τ?",
+   "loesung": "cos φ = (1,2,2)·(1,1,0)/(3√2) = 0,707; cos λ = (1,2,2)·(−1,1,1)/(3√3) = 0,577 ⇒ m = 0,408 ⇒ **τ ≈ 49 MPa**",
+   "wert": 49,
+   "toleranz": 0.03,
+   "einheit": "MPa"
+  },
+  {
+   "id": "schmid-2024",
+   "thema": "Schmid-Faktor",
+   "quelle": "Klausur 2024, A5",
+   "karten": [
+    78,
+    69
+   ],
+   "typ": "zahl",
+   "frage": "Ni-Einkristall (kfz), Zug in [211] mit σ = 300 MPa, Ebene (1-11). Die drei Gleitrichtungen sind [110], [011], [10-1]. Wie groß ist die größte aufgelöste Schubspannung?",
+   "loesung": "cos φ = 2/√18 = 0,471; cos λ: [110] 0,866, [011] 0,577, [10-1] 0,289 ⇒ τ_{max} = 300·0,471·0,866 = **122,5 MPa** (> 110 MPa ⇒ (1-11)[110] wird aktiv)",
+   "wert": 122.5,
+   "toleranz": 0.02,
+   "einheit": "MPa"
+  },
+  {
+   "id": "schmid-2019",
+   "thema": "Schmid-Faktor",
+   "quelle": "Klausur 2019/20, A6",
+   "karten": [
+    78,
+    69
+   ],
+   "typ": "mc",
+   "frage": "kfz-Einkristall, Zug in [121] mit 400 MPa, Ebene (111), τ_{c} = 110 MPa. Wird die kritische Schubspannung überschritten?",
+   "loesung": "cos φ = 4/√18 = 0,943; cos λ = 1/√12 = 0,289 für [1-10] und [01-1] ⇒ m = 0,272 ⇒ τ = **108,9 MPa < 110 MPa** → knapp **nicht** überschritten ([10-1]: m = 0).",
+   "optionen": [
+    "Ja, deutlich (τ ≈ 200 MPa)",
+    "Ja, knapp (τ ≈ 115 MPa)",
+    "Nein, knapp nicht (τ ≈ 109 MPa)",
+    "Nein, τ = 0 in allen Richtungen"
+   ],
+   "richtig": 2
+  },
+  {
+   "id": "schmid-ecke",
+   "thema": "Schmid-Faktor",
+   "quelle": "Klausur 2020/21, A6",
+   "karten": [
+    76,
+    77,
+    80
+   ],
+   "typ": "mc",
+   "frage": "Wie sieht die τ(γ)-Kurve eines kfz-Einkristalls mit Zugachse in der Ecke [-111] des Standarddreiecks aus?",
+   "loesung": "Mehrere (6) gleich beanspruchte Gleitsysteme sind sofort aktiv → **kein Bereich I**, sofort steile Verfestigung (Bereich II), höhere Fließspannung (m = 0,27).",
+   "optionen": [
+    "Besonders langer Bereich I (easy glide)",
+    "Kein Bereich I, sofort steile Verfestigung",
+    "Keine Verfestigung, ideal plastisch",
+    "Spröder Bruch ohne Fließen"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "vs-b-ni",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2020/21, A3c",
+   "karten": [
+    50
+   ],
+   "typ": "zahl",
+   "frage": "Wie lang ist der Burgersvektor von Nickel (kfz, a = 3,524 Å)? Angabe in Å.",
+   "loesung": "kfz: b = a/2⟨110⟩ ⇒ |b| = a/√2 = **2,49 Å**",
+   "wert": 2.49,
+   "toleranz": 0.01,
+   "einheit": "Å"
+  },
+  {
+   "id": "vs-b-fe",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2017/18, A6",
+   "karten": [
+    50
+   ],
+   "typ": "zahl",
+   "frage": "Gitterkonstante von α-Eisen (krz): a = 298 pm. Wie lang ist der Burgersvektor in pm?",
+   "loesung": "krz: b = a/2⟨111⟩ ⇒ |b| = a√3/2 = **258 pm**",
+   "wert": 258,
+   "toleranz": 0.01,
+   "einheit": "pm"
+  },
+  {
+   "id": "vs-orowan-v",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2020/21, A3d",
+   "karten": [
+    63
+   ],
+   "typ": "zahl",
+   "frage": "Ni: ρ = 10^{9} cm^{-2}, γ̇ = 10^{-3} s^{-1}, b = 2,49 Å. Mittlere Versetzungsgeschwindigkeit in m/s?",
+   "loesung": "Orowan: γ̇ = ρ b v̄ ⇒ v̄ = 10^{-3}/(10^{13} m^{-2} · 2,49·10^{-10} m) = **4,0·10^{-7} m/s** (Einheiten! 10^{9} cm^{-2} = 10^{13} m^{-2})",
+   "wert": 4e-07,
+   "toleranz": 0.03,
+   "einheit": "m/s"
+  },
+  {
+   "id": "vs-orowan-x",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2020/21, A3e",
+   "karten": [
+    63
+   ],
+   "typ": "zahl",
+   "frage": "Gleiche Werte (ρ = 10^{13} m^{-2}, b = 2,49 Å), Abscherung γ = 0,5: Wie weit läuft eine Versetzung im Mittel? Angabe in mm.",
+   "loesung": "γ = ρ b x̄ ⇒ x̄ = 0,5/(10^{13} · 2,49·10^{-10}) m = 2,0·10^{-4} m = **0,20 mm**",
+   "wert": 0.2,
+   "toleranz": 0.03,
+   "einheit": "mm"
+  },
+  {
+   "id": "vs-gleitsysteme",
+   "thema": "Kristallografie",
+   "quelle": "Klausur 2017/18 u. a.",
+   "karten": [
+    51
+   ],
+   "typ": "mc",
+   "frage": "Wie viele Gleitsysteme vom Typ {111}⟨110⟩ hat ein kfz-Kristall?",
+   "loesung": "4 Ebenen {111} × 3 Richtungen ⟨110⟩ = **12**",
+   "optionen": [
+    "3",
+    "6",
+    "12",
+    "48"
+   ],
+   "richtig": 2
+  },
+  {
+   "id": "vs-krz",
+   "thema": "Kristallografie",
+   "quelle": "Klausur 2017/18, A5",
+   "karten": [
+    51
+   ],
+   "typ": "mc",
+   "frage": "Welches ist das Hauptgleitsystem in krz-Metallen?",
+   "loesung": "**{110}⟨111⟩** (zusätzlich {112}⟨111⟩ und {123}⟨111⟩).",
+   "optionen": [
+    "{111}⟨110⟩",
+    "{110}⟨111⟩",
+    "(0001)⟨11-20⟩",
+    "{100}⟨100⟩"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "vs-pd",
+   "thema": "Kristallografie",
+   "quelle": "Klausur 2017/18, A12",
+   "karten": [
+    8
+   ],
+   "typ": "mc",
+   "frage": "Packungsdichten von kfz und krz?",
+   "loesung": "kfz: π/(3√2) = **74 %**; krz: π√3/8 = **68 %**",
+   "optionen": [
+    "kfz 68 %, krz 74 %",
+    "kfz 74 %, krz 68 %",
+    "beide 74 %",
+    "kfz 74 %, krz 52 %"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "vs-aufspaltung",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2024, A7",
+   "karten": [
+    71,
+    62
+   ],
+   "typ": "offen",
+   "frage": "In welche Partialversetzungen spaltet a/2[101] in der Ebene (-111) auf? Zeige mit der Frank-Regel, dass das günstig ist.",
+   "loesung": "a/2[101] → a/6[211] + a/6[1-12] (Shockley). Frank: b_{1}² = a²/2 > a²/6 + a²/6 = a²/3 ✓. Dazwischen intrinsischer Stapelfehler."
+  },
+  {
+   "id": "vs-sfe",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2024, A7",
+   "karten": [
+    72
+   ],
+   "typ": "mc",
+   "frage": "Welches Metall spaltet seine Versetzungen stärker auf: Cu oder Al?",
+   "loesung": "**Cu** (γ_{SF} ≈ 45 mJ/m²) spaltet weit auf, Al (≈ 165 mJ/m²) kaum – Aufspaltweite d ∝ 1/γ_{SF}.",
+   "optionen": [
+    "Cu, wegen niedriger Stapelfehlerenergie",
+    "Al, wegen niedriger Stapelfehlerenergie",
+    "Beide gleich (beide kfz)",
+    "Keines, nur krz-Metalle spalten auf"
+   ],
+   "richtig": 0
+  },
+  {
+   "id": "vs-pk-null",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2015, A4",
+   "karten": [
+    54,
+    55
+   ],
+   "typ": "mc",
+   "frage": "Eine Schraubenversetzung mit b = b[001] und eine **parallele** Stufenversetzung (s = [001]). Welche Kraft übt die Schraube auf die Stufe aus?",
+   "loesung": "(σ·b) hat nur eine z-Komponente (σ_{xz}, σ_{yz} der Schraube) ⇒ (σ·b) × s = 0: **keine Kraft** – parallele Schrauben- und Stufenversetzungen wechselwirken nicht.",
+   "optionen": [
+    "Anziehung, ∝ 1/r",
+    "Abstoßung, ∝ 1/r²",
+    "Keine Kraft (F = 0)",
+    "Kletterkraft senkrecht zur Gleitebene"
+   ],
+   "richtig": 2
+  },
+  {
+   "id": "vs-pk-formel",
+   "thema": "Versetzungen",
+   "quelle": "Nachklausur 2019/20, A3c",
+   "karten": [
+    54
+   ],
+   "typ": "offen",
+   "frage": "Wie lautet die Peach-Köhler-Gleichung und was bedeuten die Größen?",
+   "loesung": "F/L = (σ·b) × s – σ: Spannungstensor am Ort der betrachteten Versetzung, b: ihr Burgersvektor, s: ihre Linienrichtung."
+  },
+  {
+   "id": "vs-charakter",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2024, A6a",
+   "karten": [
+    48
+   ],
+   "typ": "mc",
+   "frage": "Welche Beziehung zwischen Burgersvektor b und Linienrichtung s gilt für eine Schraubenversetzung?",
+   "loesung": "Schraube: **b ∥ s**; Stufe: b ⊥ s.",
+   "optionen": [
+    "b ⊥ s",
+    "b ∥ s",
+    "b unter 45° zu s",
+    "b = 0"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "vs-frs",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2019/20, A8",
+   "karten": [
+    82,
+    83
+   ],
+   "typ": "mc",
+   "frage": "Welche Schubspannung braucht eine Frank-Read-Quelle (Segmentlänge L) mindestens?",
+   "loesung": "Halbkreisstellung: **τ ≈ Gb/L**. Danach annihilieren die Segmente hinter den Ankerpunkten (entgegengesetztes Vorzeichen), ein Ring wird abgegeben, die Quelle kann beliebig oft arbeiten.",
+   "optionen": [
+    "τ ≈ G/2π",
+    "τ ≈ Gb/L",
+    "τ ≈ Gb²/L²",
+    "τ ≈ G·√ρ"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "vs-dipol",
+   "thema": "Versetzungen",
+   "quelle": "Klausur 2020/21, A5b",
+   "karten": [
+    66
+   ],
+   "typ": "offen",
+   "frage": "Stabile Konfigurationen zweier paralleler bzw. antiparalleler Stufenversetzungen? Was passiert, wenn sich antiparallele auf derselben Gleitebene treffen?",
+   "loesung": "Parallel (gleichsinnig): übereinander (Kleinwinkelkorngrenze). Antiparallel: unter 45° (Dipol). Auf derselben Gleitebene: Anziehung und **Annihilation**."
+  },
+  {
+   "id": "h-duktil",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2024, A11",
+   "karten": [
+    105
+   ],
+   "typ": "mc",
+   "frage": "Welcher Härtungsmechanismus verringert die Duktilität nicht?",
+   "loesung": "**Feinkornhärtung** (Hall-Petch): σ_{y} = σ_{0} + k_{y}/√d.",
+   "optionen": [
+    "Kaltverfestigung",
+    "Ausscheidungshärtung",
+    "Feinkornhärtung",
+    "Mischkristallhärtung"
+   ],
+   "richtig": 2
+  },
+  {
+   "id": "h-hp-faktor",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2020/21, A8d",
+   "karten": [
+    105
+   ],
+   "typ": "zahl",
+   "frage": "Die Korngröße von Cu wird um den Faktor 4 verkleinert. Um welchen Faktor steigt der Korngrenzenbeitrag k_{y}/√d zur Fließgrenze?",
+   "loesung": "k_{y}/√(d/4) = 2·k_{y}/√d ⇒ **Faktor 2**",
+   "wert": 2,
+   "toleranz": 0.01,
+   "einheit": ""
+  },
+  {
+   "id": "h-vier",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2017/18, A8",
+   "karten": [
+    95
+   ],
+   "typ": "offen",
+   "frage": "Nenne vier Härtungsmechanismen (mit Proportionalität).",
+   "loesung": "Mischkristallhärtung (Δτ ∝ √c), Ausscheidungs-/Dispersionshärtung (Orowan Δτ ∝ √f/r), Kaltverfestigung (Taylor Δτ = αGb√ρ), Feinkornhärtung (Hall-Petch σ_{0} + k/√d)."
+  },
+  {
+   "id": "h-orowan",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2024, A10",
+   "karten": [
+    99,
+    102,
+    103
+   ],
+   "typ": "mc",
+   "frage": "Wie hängt die Festigkeitssteigerung vom Teilchenradius r ab (Volumenbruchteil f)?",
+   "loesung": "Schneiden (klein, kohärent): Δτ ∝ √(f·r) – steigt; Umgehen/Orowan (groß): Δτ ∝ √f/r – fällt. Maximum beim kritischen Radius r_{c}.",
+   "optionen": [
+    "Schneiden ∝ √f/r, Orowan ∝ √(fr)",
+    "Schneiden ∝ √(fr), Orowan ∝ √f/r",
+    "beide ∝ r",
+    "beide unabhängig von r"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "h-elast",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2015, A7c",
+   "karten": [
+    92,
+    93
+   ],
+   "typ": "mc",
+   "frage": "Welche Eigenschaft eines Fremdatoms ist für die **parelastische** und welche für die **dielastische** Wechselwirkung entscheidend?",
+   "loesung": "Parelastisch: **Atomradius/-volumen** (Größenmisfit). Dielastisch: **Schubmodul** (Modulmisfit).",
+   "optionen": [
+    "para: Schubmodul, di: Atomradius",
+    "para: Atomradius, di: Schubmodul",
+    "beide: Ladung",
+    "para: Elektronegativität, di: Masse"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "h-plc",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Nachklausur 2019/20, A7",
+   "karten": [
+    97
+   ],
+   "typ": "mc",
+   "frage": "Eine Firma bestellt reines Aluminium, der Zugversuch bei RT zeigt eine **gezackte** Fließkurve. Was folgt daraus?",
+   "loesung": "Portevin-Le-Chatelier-Effekt (dynamische Reckalterung durch gelöste Fremdatome, z. B. Mg) → **kein reines Al**, Reklamation gerechtfertigt.",
+   "optionen": [
+    "Messfehler der Maschine",
+    "PLC-Effekt – es ist kein reines Al, Reklamation berechtigt",
+    "Lüders-Dehnung, typisch für reines Al",
+    "Zwillingsbildung, normal für Al"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "h-bereich2",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2015, A6a",
+   "karten": [
+    80
+   ],
+   "typ": "mc",
+   "frage": "Was kennzeichnet Bereich II der Verfestigungskurve eines kfz-Einkristalls?",
+   "loesung": "Mehrfachgleitung, Lomer-Cottrell-Locks → **hohe, nahezu temperaturunabhängige** lineare Verfestigung θ_{II} ≈ G/300.",
+   "optionen": [
+    "Einfachgleitung, kaum Verfestigung",
+    "Hohe, nahezu temperaturunabhängige lineare Verfestigung",
+    "Dynamische Erholung durch Quergleiten",
+    "Sprödbruch"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "h-tief",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2019/20, A9a",
+   "karten": [
+    87,
+    90,
+    91
+   ],
+   "typ": "mc",
+   "frage": "Welcher Gittertyp eignet sich besser für Tieftemperaturanwendungen (z. B. LNG-Tanks)?",
+   "loesung": "**kfz** (austenitischer Stahl, Al, Cu, Ni): Fließspannung kaum T-abhängig, kein spröd-duktil-Übergang. krz wird bei tiefer T spröde.",
+   "optionen": [
+    "krz, weil die Fließspannung bei tiefer T steigt",
+    "kfz, weil es keinen spröd-duktil-Übergang zeigt",
+    "hdp, wegen weniger Gleitsysteme",
+    "egal"
+   ],
+   "richtig": 1
+  },
+  {
+   "id": "h-kgrenze",
+   "thema": "Härtung & Verfestigung",
+   "quelle": "Klausur 2020/21, A8b-c",
+   "karten": [
+    108,
+    109
+   ],
+   "typ": "mc",
+   "frage": "Nach welcher Eigenschaft werden Korngrenzen eingeteilt, und wo liegt die Grenze Klein-/Großwinkel?",
+   "loesung": "Nach der **Missorientierung**: Kleinwinkelkorngrenze < ca. **15°**, darüber Großwinkelkorngrenze.",
+   "optionen": [
+    "Nach der Korngröße, Grenze 1 µm",
+    "Nach der Missorientierung, Grenze ca. 15°",
+    "Nach der Grenzflächenenergie, Grenze 1 J/m²",
+    "Nach der Versetzungsdichte"
+   ],
+   "richtig": 1
+  }
+ ]
+}

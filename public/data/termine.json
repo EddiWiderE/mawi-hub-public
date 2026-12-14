@@ -1,0 +1,444 @@
+{
+  "semester": {
+    "name": "WiSe 2026/27",
+    "start": "2026-10-12",
+    "ende": "2027-02-12",
+    "pausen": [
+      {
+        "name": "Vorlesungsfrei",
+        "von": "2026-12-19",
+        "bis": "2027-01-10"
+      }
+    ]
+  },
+  "quelle": "TUCaN-Stundenplan 3. Semester (Stand 08.10.2026) und Prüfungsplan WiSe 26/27 (Stand 07.10.2026)",
+  "vorlesungen": [
+    {
+      "id": "mw3-vl",
+      "kurs": "MW3",
+      "typ": "Vorlesung",
+      "titel": "Materialwissenschaft III",
+      "tag": "Di",
+      "start": "09:50",
+      "ende": "11:20",
+      "ort": "L402/201",
+      "von": "2026-10-13",
+      "bis": "2027-02-02"
+    },
+    {
+      "id": "mw3-ue",
+      "kurs": "MW3",
+      "typ": "Übung",
+      "titel": "Materialwissenschaft III",
+      "tag": "Do",
+      "start": "12:35",
+      "ende": "13:20",
+      "ort": "L201/128",
+      "von": "2026-10-15",
+      "bis": "2027-02-11",
+      "ausfall": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "m3-vl-do",
+      "kurs": "M3",
+      "typ": "Vorlesung",
+      "titel": "Mathematik III (Bau)",
+      "tag": "Do",
+      "start": "15:20",
+      "ende": "17:00",
+      "ort": "L402/1 + L402/2",
+      "von": "2026-10-15",
+      "bis": "2027-02-11",
+      "raumwechsel": {
+        "2026-12-17": "L202/C8"
+      }
+    },
+    {
+      "id": "m3-vl-fr",
+      "kurs": "M3",
+      "typ": "Inverted Classroom",
+      "titel": "Mathematik III (Bau)",
+      "tag": "Fr",
+      "start": "09:50",
+      "ende": "11:30",
+      "ort": "S101/A1",
+      "von": "2026-10-16",
+      "bis": "2027-02-12",
+      "ausfall": [
+        "2026-10-23",
+        "2026-11-06",
+        "2026-12-04",
+        "2027-01-22"
+      ],
+      "notizAm": {
+        "2026-10-16": "1. Session (Organisatorisches)",
+        "2026-10-30": "2. Session",
+        "2026-11-13": "3. Session",
+        "2026-11-20": "Lernstandscheck 1",
+        "2026-11-27": "4. Session",
+        "2026-12-11": "5. Session",
+        "2026-12-18": "Lernstandscheck 2",
+        "2027-01-15": "6. Session",
+        "2027-01-29": "7. Session",
+        "2027-02-05": "Probeklausur",
+        "2027-02-12": "8. Session"
+      },
+      "hinweis": "Inverted Classroom: Lernstandschecks 20.11. und 18.12., Probeklausur 05.02. An 23.10., 06.11., 04.12. und 22.01. keine Session."
+    },
+    {
+      "id": "m3-ue-gr3",
+      "kurs": "M3",
+      "typ": "Übung",
+      "titel": "Mathematik III (Bau) · Gruppe 3",
+      "tag": "Do",
+      "start": "11:40",
+      "ende": "13:20",
+      "ort": "L4|02 301",
+      "von": "2026-10-22",
+      "bis": "2027-02-11",
+      "rhythmus": "14-täglich",
+      "dozent": "Fabian Habig",
+      "hinweis": "Hausübung handschriftlich in der eigenen Übungsgruppe abgeben (2 Wochen nach der Gruppenübung), mit Angabe zur KI-Nutzung. Übungsblatt kommt freitags in der Woche ohne Übung auf Moodle."
+    },
+    {
+      "id": "m3-ue-gr14",
+      "kurs": "M3",
+      "typ": "Übung",
+      "titel": "Mathematik III (Bau) · Gruppe 1 / 4",
+      "tag": "Do",
+      "start": "13:30",
+      "ende": "15:10",
+      "ort": "L4|02 3 (Gr. 1) · L4|02 338 (Gr. 4)",
+      "von": "2026-10-22",
+      "bis": "2027-02-11",
+      "rhythmus": "14-täglich",
+      "dozent": "Gr. 1: Phuong Uyen To · Gr. 4: Fabian Habig",
+      "hinweis": "Hausübung handschriftlich in der eigenen Übungsgruppe abgeben (2 Wochen nach der Gruppenübung), mit Angabe zur KI-Nutzung. Übungsblatt kommt freitags in der Woche ohne Übung auf Moodle."
+    },
+    {
+      "id": "m3-sp-gr3",
+      "kurs": "M3",
+      "typ": "Sprechstunde",
+      "titel": "Mathematik III (Bau) · Kurztest Gruppe 3",
+      "tag": "Do",
+      "start": "12:00",
+      "ende": "13:00",
+      "ort": "L4|02 301",
+      "von": "2026-10-29",
+      "bis": "2027-02-11",
+      "rhythmus": "14-täglich",
+      "hinweis": "Kurztest für den Bonus: mindestens 3 Kurztests mit je ≥ 50 % → eine Notenstufe besser (hilft nicht beim Bestehen). Nur in der Sprechstunde der eigenen Übungsgruppe."
+    },
+    {
+      "id": "m3-sp-gr14",
+      "kurs": "M3",
+      "typ": "Sprechstunde",
+      "titel": "Mathematik III (Bau) · Kurztest Gruppe 1 / 4",
+      "tag": "Do",
+      "start": "13:30",
+      "ende": "14:30",
+      "ort": "L4|02 3 (Gr. 1) · L4|02 338 (Gr. 4)",
+      "von": "2026-10-29",
+      "bis": "2027-02-11",
+      "rhythmus": "14-täglich",
+      "hinweis": "Kurztest für den Bonus: mindestens 3 Kurztests mit je ≥ 50 % → eine Notenstufe besser (hilft nicht beim Bestehen). Nur in der Sprechstunde der eigenen Übungsgruppe."
+    },
+    {
+      "id": "tm-vl-mi",
+      "kurs": "TM",
+      "typ": "Vorlesung",
+      "titel": "Technische Mechanik für MaWis",
+      "tag": "Mi",
+      "start": "08:55",
+      "ende": "09:45",
+      "ort": "L201/128",
+      "von": "2026-10-14",
+      "bis": "2027-02-10"
+    },
+    {
+      "id": "tm-vl-fr",
+      "kurs": "TM",
+      "typ": "Vorlesung",
+      "titel": "Technische Mechanik für MaWis",
+      "tag": "Fr",
+      "start": "12:35",
+      "ende": "14:05",
+      "ort": "L402/334",
+      "von": "2026-10-16",
+      "bis": "2027-02-12"
+    },
+    {
+      "id": "tm-ue-di",
+      "kurs": "TM",
+      "typ": "Übung",
+      "titel": "Technische Mechanik für MaWis",
+      "tag": "Di",
+      "start": "11:40",
+      "ende": "13:20",
+      "ort": "L201/228",
+      "von": "2026-10-13",
+      "bis": "2027-02-09",
+      "ausfall": [
+        "2026-12-15"
+      ]
+    },
+    {
+      "id": "me-vl-do",
+      "kurs": "Me",
+      "typ": "Vorlesung",
+      "titel": "Methoden der Materialwissenschaft",
+      "tag": "Do",
+      "start": "11:40",
+      "ende": "12:30",
+      "ort": "L402/201",
+      "von": "2026-10-15",
+      "bis": "2027-02-11"
+    },
+    {
+      "id": "me-vl-fr",
+      "kurs": "Me",
+      "typ": "Vorlesung",
+      "titel": "Methoden der Materialwissenschaft",
+      "tag": "Fr",
+      "start": "14:25",
+      "ende": "15:55",
+      "ort": "L201/77",
+      "von": "2026-10-16",
+      "bis": "2027-02-12"
+    },
+    {
+      "id": "me-ue-do",
+      "kurs": "Me",
+      "typ": "Übung",
+      "titel": "Methoden der Materialwissenschaft",
+      "tag": "Do",
+      "start": "10:45",
+      "ende": "11:30",
+      "ort": "L402/338",
+      "von": "2026-10-22",
+      "bis": "2027-02-11",
+      "ausfall": [
+        "2026-12-17"
+      ]
+    },
+    {
+      "id": "gp-einf",
+      "kurs": "Gp",
+      "typ": "Einführung",
+      "titel": "Grundpraktikum II",
+      "tag": "Mi",
+      "start": "09:50",
+      "ende": "11:30",
+      "ort": "L201/77",
+      "von": "2026-10-14",
+      "bis": "2026-10-14"
+    },
+    {
+      "id": "gp-di",
+      "kurs": "Gp",
+      "typ": "Praktikum",
+      "titel": "Grundpraktikum II",
+      "tag": "Di",
+      "start": "13:00",
+      "ende": "17:00",
+      "ort": "L201/201, dann Labor",
+      "von": "2026-10-20",
+      "bis": "2027-02-09",
+      "hinweis": "Besprechung in L201/201, danach Labor"
+    },
+    {
+      "id": "gp-mi",
+      "kurs": "Gp",
+      "typ": "Praktikum",
+      "titel": "Grundpraktikum II",
+      "tag": "Mi",
+      "start": "13:00",
+      "ende": "17:00",
+      "ort": "L201/201, dann Labor",
+      "von": "2026-10-21",
+      "bis": "2027-02-10",
+      "hinweis": "Besprechung in L201/201, danach Labor"
+    },
+    {
+      "id": "3d-vl",
+      "kurs": "3D",
+      "typ": "Vorlesung",
+      "titel": "Einführung 3D-Druck und Additive Fertigung",
+      "tag": "Mi",
+      "start": "17:10",
+      "ende": "18:50",
+      "ort": "L301/A92",
+      "von": "2026-10-14",
+      "bis": "2027-02-10"
+    }
+  ],
+  "hinweise": [
+    {
+      "titel": "Mathe III: Übung und Bonus",
+      "text": "Übungen alle zwei Wochen donnerstags (Gr. 3 11:40, Gr. 1/4 13:30), in der Woche dazwischen Sprechstunde mit Kurztest. Bonus: mindestens 3 Kurztests mit je ≥ 50 %."
+    },
+    {
+      "wichtig": true,
+      "titel": "Dienstag: TM-Übung und Grundpraktikum überschneiden sich",
+      "text": "Die TM-Übung geht bis 13:20, das Grundpraktikum beginnt um 13:00."
+    },
+    {
+      "titel": "Grundpraktikum II: Einführung",
+      "text": "Mi 14.10., 09:50–11:30 in L201/77. Praktikum danach dienstags und mittwochs 13:00–17:00."
+    },
+    {
+      "titel": "Erste Woche",
+      "text": "Die Übung zu Methoden der MaWi startet erst am Do 22.10. Alle anderen Übungen laufen ab der ersten Woche."
+    },
+    {
+      "titel": "Woche vor Weihnachten",
+      "text": "Am 15.12. fällt die TM-Übung aus, am 17.12. die Übungen zu MaWi III und Methoden. Mathe III ist am 17.12. in L202/C8."
+    },
+    {
+      "titel": "Vorlesungsfreie Zeit",
+      "text": "19.12.2026 bis 10.01.2027 – in TUCaN keine Termine."
+    }
+  ],
+  "klausuren": [
+    {
+      "id": "kl-3d-1",
+      "kurs": "3D",
+      "titel": "Einführung 3D-Druck und Additive Fertigung",
+      "termin": "1. Termin",
+      "datum": "2027-02-15",
+      "start": "08:00",
+      "ende": "11:00"
+    },
+    {
+      "id": "kl-bm-1",
+      "kurs": "BM",
+      "titel": "Einführung in die Biomechanik (Studienleistung)",
+      "termin": "1. Termin",
+      "datum": "2027-02-17",
+      "start": "13:30",
+      "ende": "14:30",
+      "hinweis": "In TUCaN noch nicht angemeldet"
+    },
+    {
+      "id": "kl-me",
+      "kurs": "Me",
+      "titel": "Methoden der Materialwissenschaft (Charakterisierungsmethoden der MaWi)",
+      "datum": "2027-02-19",
+      "start": "08:55",
+      "ende": "11:30",
+      "termin": "1. Termin"
+    },
+    {
+      "id": "kl-pc2-1",
+      "kurs": "PC",
+      "titel": "Physikalische Chemie II",
+      "termin": "1. Termin",
+      "datum": "2027-03-01",
+      "start": "12:30",
+      "ende": "16:30"
+    },
+    {
+      "id": "kl-tm",
+      "kurs": "TM",
+      "titel": "Technische Mechanik für MaWis",
+      "datum": "2027-03-01",
+      "start": "10:45",
+      "ende": "13:20",
+      "termin": "1. Termin"
+    },
+    {
+      "id": "kl-bm-2",
+      "kurs": "BM",
+      "titel": "Einführung in die Biomechanik (Studienleistung)",
+      "termin": "2. Termin",
+      "datum": "2027-03-02",
+      "start": "10:00",
+      "ende": "11:00",
+      "hinweis": "In TUCaN noch nicht angemeldet"
+    },
+    {
+      "id": "kl-mw3",
+      "kurs": "MW3",
+      "titel": "Materialwissenschaft III (Realkristalle und ihre Eigenschaften)",
+      "datum": "2027-03-08",
+      "start": "08:55",
+      "ende": "11:30",
+      "termin": "1. Termin"
+    },
+    {
+      "id": "kl-ma3",
+      "kurs": "M3",
+      "titel": "Mathematik III (Bau)",
+      "datum": "2027-03-09",
+      "start": "14:00",
+      "ende": "15:30",
+      "termin": "1. Termin"
+    },
+    {
+      "id": "kl-td1",
+      "kurs": "TD",
+      "titel": "Technische Thermodynamik I",
+      "datum": "2027-03-19",
+      "start": "11:00",
+      "ende": "14:30"
+    },
+    {
+      "id": "kl-m2",
+      "kurs": "M2",
+      "titel": "Mathematik II (Bau)",
+      "datum": "2027-03-23",
+      "start": "15:00",
+      "ende": "16:30"
+    },
+    {
+      "id": "kl-me-2",
+      "kurs": "Me",
+      "titel": "Methoden der Materialwissenschaft (Charakterisierungsmethoden der MaWi)",
+      "termin": "2. Termin",
+      "datum": "2027-04-02",
+      "start": "08:55",
+      "ende": "11:30"
+    },
+    {
+      "id": "kl-tm-2",
+      "kurs": "TM",
+      "titel": "Technische Mechanik für MaWis",
+      "termin": "2. Termin",
+      "datum": "2027-04-05",
+      "start": "08:55",
+      "ende": "11:30"
+    },
+    {
+      "id": "kl-pc2-2",
+      "kurs": "PC",
+      "titel": "Physikalische Chemie II",
+      "termin": "2. Termin",
+      "datum": "2027-04-09",
+      "start": "15:00",
+      "ende": "19:00"
+    },
+    {
+      "id": "kl-mw5",
+      "kurs": "MW5",
+      "titel": "Materialwissenschaft V",
+      "datum": null,
+      "hinweis": "Termin in TUCaN / beim Studienbüro MaWi nachsehen"
+    },
+    {
+      "id": "kl-mw6",
+      "kurs": "M6",
+      "titel": "Materialwissenschaft VI",
+      "datum": null,
+      "hinweis": "Termin in TUCaN / beim Studienbüro MaWi nachsehen"
+    },
+    {
+      "id": "kl-bio",
+      "kurs": "Bio",
+      "titel": "Biologie",
+      "datum": null,
+      "hinweis": "Termin noch nicht bekannt – bitte nachtragen"
+    }
+  ]
+}

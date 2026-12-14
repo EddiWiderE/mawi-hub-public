@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Wärmeleitung · GP II · Mawi Hub</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mawi Hub">
+  <meta name="theme-color" content="#050506">
+  <script>try{var e=JSON.parse(localStorage.getItem('mawi-einstellungen')||'{}');if(e.akzent&&e.akzent!=='schwarzglanz')document.documentElement.dataset.akzent=e.akzent}catch(_){}</script>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/gp2/gp2.css">
+</head>
+<body class="lernseite gp2-seite">
+  <nav class="nav" id="kopf" aria-label="Hauptnavigation"></nav>
+  <script src="/js/kopf.js"></script>
+
+  <div class="wrap gp2-kopf">
+    <div class="gp2-pfad"><a href="/lernen">Lernen</a><span>›</span><a href="/lernen#gp2">Grundpraktikum II</a><span>›</span><span>Wärmeleitung</span><span class="speicher-status" id="gp2-status" style="margin-left:auto"></span></div>
+    <nav class="gp2-versuche" aria-label="Versuche"><a class="chip" href="/gp2/xrd">Pulver-XRD</a><a class="chip" href="/gp2/dsc">DSC</a><a class="chip" href="/gp2/afm">AFM</a><a class="chip" href="/gp2/calphad">CALPHAD</a><a class="chip" href="/gp2/metallographie">Metallographie Stahl</a><a class="chip on" href="/gp2/waermeleitung" aria-current="page">Wärmeleitung</a></nav>
+  </div>
+
+  <div class="gp2">
+<header>
+  <h1 id="h-title"></h1>
+  <p id="h-sub"></p>
+  <div class="hdr-progress" onclick="openTab('tracker')" title="Zum Fortschritts-Tracker">
+    <div class="lbl">Fortschritt</div>
+    <div class="pct" id="hdr-pct">0 %</div>
+    <div class="mini"><div id="hdr-bar" style="width:0%"></div></div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-tab="flash">🃏 Karteikarten</div>
+    <div class="tab" data-tab="mc">✅ Multiple Choice</div>
+    <div class="tab" data-tab="freitext">✍️ Freitext</div>
+    <div class="tab" data-tab="formeln">∑ Formelsammlung</div>
+    <div class="tab" data-tab="glossar">📖 Begriffe</div>
+    <div class="tab" data-tab="lexikon" id="tab-btn-lexikon" style="display:none">⌨️ Lexikon</div>
+    <div class="tab" data-tab="tracker">📊 Fortschritt</div>
+  </div>
+
+  <div id="tab-flash" class="tabcontent active">
+    <div class="intro"><strong>Karteikarten-Modus.</strong> Klick auf die Karte oder <kbd>Leertaste</kbd> zum Umdrehen. <kbd>→</kbd> weiter, <kbd>←</kbd> zurück, <kbd>G</kbd> gelernt, <kbd>N</kbd> nochmal. Dein Stand wird automatisch gespeichert.</div>
+    <div class="filterbar">
+      <label for="flash-filter">Anzeigen:</label>
+      <select id="flash-filter" onchange="applyFilter()"></select>
+    </div>
+    <div class="scorebar">
+      <span class="info">Karte <strong id="flash-current">1</strong> / <strong id="flash-total">0</strong></span>
+      <div class="progress" title="grün = gelernt, orange = nochmal"><div class="progress-bar" id="flash-progress-known" style="width:0%"></div><div class="progress-bar again" id="flash-progress-again" style="width:0%"></div></div>
+      <span class="info"><strong id="flash-known">0</strong> / <span id="flash-all">0</span> gelernt</span>
+    </div>
+    <div class="flashcard-wrap">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="face front">
+          <span class="label">Frage</span><span class="num" id="flash-num">1/?</span>
+          <div class="q" id="flash-q"></div>
+          <span class="topic" id="flash-topic"></span><span class="status" id="flash-status"></span>
+        </div>
+        <div class="face back">
+          <span class="label">Antwort</span><span class="num" id="flash-num2">1/?</span>
+          <div class="a" id="flash-a"></div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-buttons">
+      <button class="btn btn-secondary" onclick="prevCard()">⬅ Zurück</button>
+      <button class="btn btn-warn" onclick="markAgain()">↻ Nochmal</button>
+      <button class="btn btn-success" onclick="markKnown()">✓ Gelernt</button>
+      <button class="btn btn-secondary" onclick="shuffleCards()">🔀 Mischen</button>
+      <button class="btn btn-primary" onclick="nextCard()">Weiter ➡</button>
+    </div>
+  </div>
+
+  <div id="tab-mc" class="tabcontent">
+    <div class="intro"><strong>Multiple-Choice.</strong> Eine richtige Antwort pro Frage, Erklärung erscheint sofort. Antworten bleiben gespeichert – mit „Nur falsche wiederholen“ übst du gezielt nach.</div>
+    <div class="scorebar">
+      <span class="info">Beantwortet: <strong id="mc-done">0</strong> / <strong id="mc-total">0</strong></span>
+      <div class="progress"><div class="progress-bar" id="mc-progress" style="width:0%"></div><div class="progress-bar wrong" id="mc-progress-wrong" style="width:0%"></div></div>
+      <span class="info">Richtig: <strong id="mc-correct">0</strong></span>
+      <button class="btn btn-secondary btn-small" onclick="retryWrongMC()">↻ Nur falsche wiederholen</button>
+      <button class="btn btn-secondary btn-small" onclick="resetMC()">🔄 Neu starten</button>
+    </div>
+    <div id="mc-list"></div>
+    <div class="result-card" id="mc-result">
+      <div class="muted">Dein Ergebnis</div>
+      <div class="score" id="mc-final">0 / 0</div>
+      <div class="msg" id="mc-msg"></div>
+    </div>
+  </div>
+
+  <div id="tab-freitext" class="tabcontent">
+    <div class="intro"><strong>Freitext.</strong> Typische Kolloquiumsfragen. Erst selbst formulieren, dann Musterantwort zeigen und ehrlich einschätzen: <em>unsicher / teilweise / sicher</em> – das fließt in den Tracker ein.</div>
+    <div id="ft-list"></div>
+  </div>
+
+  <div id="tab-formeln" class="tabcontent">
+    <div class="intro"><strong>Formelsammlung.</strong> Alle wichtigen Gleichungen aus dem Skript für Kolloquium und Auswertung.</div>
+    <div id="formel-list"></div>
+  </div>
+
+  <div id="tab-glossar" class="tabcontent">
+    <div class="intro"><strong>Begriffsglossar.</strong> Wichtige Fachbegriffe auf einen Blick.</div>
+    <div class="glossar" id="glossar-list"></div>
+  </div>
+
+  <div id="tab-lexikon" class="tabcontent">
+    <div class="intro" id="lex-intro"></div>
+    <div class="lex-tools">
+      <input id="lex-search" type="search" placeholder="Befehl, Abkürzung oder Stichwort suchen …" oninput="renderLexikon()">
+      <select id="lex-mod" onchange="renderLexikon()"></select>
+    </div>
+    <div id="lex-out"></div>
+  </div>
+
+  <div id="tab-tracker" class="tabcontent">
+    <div class="ring-wrap">
+      <svg width="130" height="130" viewBox="0 0 130 130" aria-label="Gesamtfortschritt">
+        <circle cx="65" cy="65" r="54" fill="none" stroke="#e3e9f1" stroke-width="13"/>
+        <circle id="ring" cx="65" cy="65" r="54" fill="none" stroke="#008c5a" stroke-width="13" stroke-linecap="round"
+          stroke-dasharray="339.3" stroke-dashoffset="339.3" transform="rotate(-90 65 65)" style="transition:stroke-dashoffset .6s"/>
+        <text id="ring-txt" x="65" y="72" text-anchor="middle" font-size="26" font-weight="700" fill="#005AA9">0 %</text>
+      </svg>
+      <div class="txt">
+        <h3 id="trk-headline">Gesamtfortschritt</h3>
+        <p id="trk-desc"></p>
+        <p class="muted" id="trk-last" style="margin-top:6px"></p>
+      </div>
+    </div>
+    <div class="track-grid" id="trk-cards"></div>
+    <div class="panel">
+      <h3>Karteikarten nach Thema</h3>
+      <div class="legend"><span style="--c:var(--green)">gelernt</span><span style="--c:var(--orange)">nochmal</span><span style="--c:var(--gray-mid)">offen</span></div>
+      <div id="trk-topics"></div>
+    </div>
+    <div class="panel">
+      <h3>Baustellen</h3>
+      <div id="trk-todo"></div>
+    </div>
+    <div class="panel">
+      <h3>Verwalten</h3>
+      <p class="muted" style="margin-top:0">Der Fortschritt wird lokal im Browser gespeichert (pro Versuch). Mit Export/Import kannst du ihn auf ein anderes Gerät mitnehmen.</p>
+      <div class="nav-buttons" style="justify-content:flex-start">
+        <button class="btn btn-secondary btn-small" onclick="exportProgress()">⬇ Fortschritt exportieren</button>
+        <button class="btn btn-secondary btn-small" onclick="document.getElementById('imp').click()">⬆ Importieren</button>
+        <input type="file" id="imp" accept=".json" style="display:none" onchange="importProgress(this)">
+        <button class="btn btn-danger btn-small" onclick="resetAll()">Alles zurücksetzen</button>
+      </div>
+      <p class="muted" id="trk-msg"></p>
+    </div>
+  </div>
+</div>
+
+<footer id="footer-text"></footer>
+  </div>
+
+  <script src="/gp2/mathjax-config.js"></script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+  <script src="/gp2/laden.js" data-quiz="waermeleitung" data-schluessel="waermeleitung"></script>
+</body>
+</html>

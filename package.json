@@ -1,0 +1,17 @@
+{
+  "name": "mawi-hub",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "index": "node scripts/build-index.mjs",
+    "key": "node scripts/new-key.mjs",
+    "test": "node --test test/*.test.mjs",
+    "dev": "node scripts/dev-server.mjs"
+  },
+  "dependencies": {
+    "web-push": "3.6.7"
+  }
+}

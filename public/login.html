@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mawi Hub · Login</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mawi Hub">
+  <meta name="theme-color" content="#060a13">
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login-page">
+  <canvas id="lattice" aria-hidden="true"></canvas>
+  <main class="card login-card">
+    <span class="element lg"><small>42</small>Mw</span>
+    <h1>Mawi Hub</h1>
+    <p class="muted">Materialwissenschaft · TU Darmstadt.<br>Zugang nur mit persönlichem Login-Key.</p>
+    <form method="post" action="/api/login">
+      <input type="hidden" name="next" id="next" value="/">
+      <input name="key" type="password" placeholder="Login-Key" autocomplete="current-password" required autofocus aria-label="Login-Key">
+      <p class="error" id="fehler" hidden>Dieser Key ist ungültig.</p>
+      <button class="btn primary" type="submit">Eintreten →</button>
+    </form>
+    <p class="muted mono" style="font-size:11px;margin-top:20px">Key verloren? Melde dich bei Eddi.</p>
+  </main>
+  <script type="module" src="/js/login.js"></script>
+</body>
+</html>

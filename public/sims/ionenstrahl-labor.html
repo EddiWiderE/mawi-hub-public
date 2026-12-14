@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ionenstrahl-Labor · Mawi Hub</title>
+<!--
+  MaWi Hub · Simulation „Ionenstrahl-Labor“ (Methoden der MaWi · VL 7 FIB, VL 8 SIMS)
+  Modi: #kaskade, #abtrag, #channeling, #sims-matrix, #tof
+-->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* ===== MaWi Hub · Liquid Glass Simulation Base ===== */
+:root{
+  --bg:#050506; --bg-2:#0b0b0d;
+  --text:#f4f4f6; --muted:#9b9ba6; --faint:#5d5d68;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --radius:20px;
+  /* Werkzeugpalette – wird pro Seite überschrieben */
+  --a1:#5c9de2; --a2:#9085e9; --a3:#4cc48a; --a4:#e9b949; --a5:#f07a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb,var(--a1) 18%,transparent), transparent 60%),
+    radial-gradient(900px 520px at -10% 30%, color-mix(in srgb,var(--a2) 13%,transparent), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, color-mix(in srgb,var(--a3) 9%,transparent), transparent 60%),
+    linear-gradient(var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* feines Raster */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);
+}
+.wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 22px 40px}
+
+/* ---------- Liquid Glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 40%,rgba(255,255,255,.04));
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 20px 50px -20px rgba(0,0,0,.7),
+    0 2px 6px rgba(0,0,0,.35);
+}
+.glass::after{ /* Lichtkante */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 28%,transparent 72%,rgba(255,255,255,.05));
+  mix-blend-mode:screen;opacity:.7;
+}
+
+/* ---------- Header ---------- */
+header.top{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(140deg,var(--a1),var(--a2));color:#0a0a0b;box-shadow:0 0 22px -4px var(--a1)}
+.titles h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.titles .sub{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+header.top .spacer{flex:1}
+.chip{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted);background:rgba(255,255,255,.03)}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);transition:.2s}
+a.back:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+
+/* ---------- Modus-Leiste ---------- */
+.modebar{display:flex;gap:4px;padding:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.modebar::-webkit-scrollbar{display:none}
+.modebar button{
+  position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+  font:500 13px var(--sans);padding:9px 16px;border-radius:14px;cursor:pointer;transition:color .25s;white-space:nowrap
+}
+.modebar button:hover{color:var(--text)}
+.modebar button.on{color:#fff}
+.modebar .pill{
+  position:absolute;z-index:1;top:5px;bottom:5px;border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 55%,transparent),color-mix(in srgb,var(--a2) 40%,transparent));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 22px -6px var(--a1);
+  transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);
+}
+.modebar .num{font-family:var(--mono);font-size:10px;opacity:.55;margin-right:6px}
+
+/* ---------- Layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:1fr}}
+.stage{padding:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:min(66vh,620px);border-radius:14px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.035),rgba(0,0,0,.25));touch-action:none}
+.stage.tall canvas{height:min(74vh,700px)}
+.readout{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px}
+.kv{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.kv b{color:var(--text);font-weight:500}
+.kv.hl{border-color:color-mix(in srgb,var(--a1) 60%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.kv.hl b{color:#fff}
+.hint{font-size:12px;color:var(--faint);padding:6px 6px 0}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px}
+.panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px;font-family:var(--mono)}
+.ctrl{margin-bottom:14px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:7px}
+.ctrl .lab span:last-child{font-family:var(--mono);font-size:12px;color:var(--a1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--a1) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#d8d8e0);border:0;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 4px color-mix(in srgb,var(--a1) 25%,transparent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f1f1f5;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+select{width:100%;font:13px var(--sans);color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:12px;padding:9px 12px;outline:none;cursor:pointer}
+select option{background:#141416}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:500 12.5px var(--sans);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  border-radius:11px;padding:7px 12px;cursor:pointer;transition:.2s}
+.seg button:hover,.btn:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.seg button.on{color:#fff;border-color:color-mix(in srgb,var(--a1) 70%,transparent);background:color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.primary{color:#0a0a0b;border:0;background:linear-gradient(150deg,var(--a1),color-mix(in srgb,var(--a1) 60%,var(--a2)));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -6px var(--a1)}
+.btn.primary:hover{filter:brightness(1.1);color:#000}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer;user-select:none}
+.tog input{display:none}
+.tog .sw{width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.25s;border:1px solid var(--line-strong)}
+.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#e9e9ee;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tog input:checked+.sw{background:color-mix(in srgb,var(--a1) 70%,transparent)}
+.tog input:checked+.sw::after{left:18px}
+
+.info{font-size:13.5px;line-height:1.6;color:#d6d6de}
+.info p{margin-bottom:9px}
+.info b{color:#fff;font-weight:600}
+.info .f{display:block;font-family:var(--mono);font-size:12.5px;padding:9px 12px;margin:8px 0;border-radius:12px;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:#fff;overflow-x:auto;white-space:nowrap}
+.info .tip{font-size:12.5px;color:var(--muted);border-left:2px solid var(--a1);padding-left:10px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.colorbar{height:10px;border-radius:99px;margin:6px 0 4px}
+.cbl{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+
+/* Dynamische Listen */
+.listbox h3{margin-top:6px}
+.item{border:1px solid var(--line-strong);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.item .ctrl{margin-bottom:10px}
+.itemhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:8px}
+.itemhd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;box-shadow:0 0 8px currentColor}
+.itemhd .x{border:0;background:rgba(255,255,255,.06);color:var(--muted);width:24px;height:24px;border-radius:8px;cursor:pointer;font-size:12px}
+.itemhd .x:hover{background:rgba(255,93,93,.25);color:#fff}
+.addrow{display:flex;align-items:center;gap:10px}
+.btn.add{border-style:dashed;flex:1}
+.btn.add:disabled{opacity:.35;cursor:default}
+.cnt{font:11px var(--mono);color:var(--muted)}
+.item.collapsed .ctrl{display:none}
+.item.collapsed{padding-bottom:2px}
+.itemhd span::after{content:" ▾";color:var(--faint);font-weight:400}
+.item.collapsed .itemhd span::after{content:" ▸"}
+@media (min-width:981px){.stage{position:sticky;top:14px}}
+
+:root{--a1:#ffb02e;--a2:#00b2ff;--a3:#43f5c8;--a4:#b9a2ff;--a5:#ff5d5d;}
+</style>
+<!-- Mawi Hub: Handy-Breite und Einbettung (doppelte Kopf-/Modusleiste im Hub ausblenden) -->
+<script>if (window.top !== window.self) document.documentElement.classList.add('eingebettet');</script>
+<style id="mawi-anpassung">
+.main > *, header.top .titles { min-width: 0; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 640px) {
+  header.top { flex-wrap: wrap; gap: 8px 12px; }
+  header.top .spacer { display: none; }
+  header.top .titles { flex: 1 1 60%; }
+  .stage canvas { height: min(58vh, 520px); }
+  .stage.tall canvas { height: min(64vh, 560px); }
+}
+html.eingebettet header.top, html.eingebettet .modebar { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== MaWi Hub · Simulations-Kern (H) ===== */
+const H = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fmt = (x, d = 2) => {
+    if (!isFinite(x)) return '–';
+    const a = Math.abs(x);
+    if (a !== 0 && (a < 1e-3 || a >= 1e5)) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(d) + '·10' + sup(e); }
+    return x.toFixed(d).replace('.', ',');
+  };
+  const sub = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c] ?? c).join('');
+  const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? (c === '-' ? '⁻' : c)).join('');
+
+  // ---------- Farben ----------
+  const hex2rgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const ramp = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], f))).join(',')})`;
+  };
+  const rampRGB = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]); return a.map((v, k) => lerp(v, b[k], f));
+  };
+  // Spannungsskala: Druck (blau) – 0 (dunkel/neutral) – Zug (rot)
+  const STRESS = ['#2a3cff', '#00b2ff', '#24e08e', '#ffd93b', '#ff3b3b']; // Jet-Skala wie im Mohr-Konstruktor
+  const stress = ramp(STRESS); const stressRGB = rampRGB(STRESS);
+  const heat = ramp(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const heatRGB = rampRGB(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const alpha = (c, a) => { if (c.startsWith('#')) { const [r, g, b] = hex2rgb(c); return `rgba(${r},${g},${b},${a})`; } return c.replace('rgb(', 'rgba(').replace(')', `,${a})`); };
+
+  // ---------- Canvas ----------
+  function canvas(cv, onResize) {
+    const ctx = cv.getContext('2d'); const g = { cv, ctx, w: 0, h: 0, dpr: 1 };
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); g.dpr = Math.min(2, window.devicePixelRatio || 1);
+      g.w = r.width; g.h = r.height; cv.width = Math.round(r.width * g.dpr); cv.height = Math.round(r.height * g.dpr);
+      ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0); onResize && onResize();
+    };
+    new ResizeObserver(fit).observe(cv); fit(); return g;
+  }
+
+  // Koordinatensystem in Rechteck {x,y,w,h}
+  function plot(ctx, r, o) {
+    const X = x => r.x + (x - o.x0) / (o.x1 - o.x0) * r.w;
+    const Y = y => r.y + r.h - (y - o.y0) / (o.y1 - o.y0) * r.h;
+    const IX = px => o.x0 + (px - r.x) / r.w * (o.x1 - o.x0);
+    const IY = py => o.y0 + (r.y + r.h - py) / r.h * (o.y1 - o.y0);
+    const p = { X, Y, IX, IY, r, o };
+    p.axes = (opt = {}) => {
+      ctx.save(); ctx.font = '11px ' + css('--mono');
+      const tick = (a, b, n) => { const s = niceStep((b - a) / n); const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(10)); return out; };
+      const xt = opt.xticks || tick(o.x0, o.x1, opt.nx || 8), yt = opt.yticks || tick(o.y0, o.y1, opt.ny || 6);
+      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1;
+      if (opt.grid !== false) {
+        xt.forEach(v => { ctx.beginPath(); ctx.moveTo(X(v), r.y); ctx.lineTo(X(v), r.y + r.h); ctx.stroke(); });
+        yt.forEach(v => { ctx.beginPath(); ctx.moveTo(r.x, Y(v)); ctx.lineTo(r.x + r.w, Y(v)); ctx.stroke(); });
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      const ax = clamp(0, o.y0, o.y1), ay = clamp(0, o.x0, o.x1);
+      const yAxisX = opt.frame ? r.x : X(ay), xAxisY = opt.frame ? r.y + r.h : Y(ax);
+      ctx.beginPath(); ctx.moveTo(r.x, xAxisY); ctx.lineTo(r.x + r.w, xAxisY); ctx.moveTo(yAxisX, r.y); ctx.lineTo(yAxisX, r.y + r.h); ctx.stroke();
+      ctx.fillStyle = '#7d7d88'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const fx = opt.fx || (v => fmtTick(v)), fy = opt.fy || (v => fmtTick(v));
+      xt.forEach(v => { if (Math.abs(X(v) - yAxisX) > 3 || opt.frame) ctx.fillText(fx(v), X(v), xAxisY + 5); });
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      yt.forEach(v => { if (Math.abs(Y(v) - xAxisY) > 3 || opt.frame) ctx.fillText(fy(v), yAxisX - 6, Y(v)); });
+      ctx.fillStyle = '#b5b5c0'; ctx.font = '12px ' + css('--sans');
+      // x-Beschriftung: unter den Tick-Zahlen, wenn die Achse unten liegt, sonst rechts über der Achse mit Hintergrund
+      if (opt.xl) { ctx.textAlign = 'right'; if (xAxisY >= r.y + r.h - 2) { ctx.textBaseline = 'top'; ctx.fillText(opt.xl, r.x + r.w, xAxisY + 19); }
+        else { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.xl).width; ctx.fillStyle = 'rgba(6,9,20,.75)'; ctx.fillRect(r.x + r.w - tw - 4, xAxisY - 22, tw + 6, 16); ctx.fillStyle = '#b5b5c0'; ctx.fillText(opt.xl, r.x + r.w, xAxisY - 7); } }
+      // y-Beschriftung: über dem Diagramm, damit sie nie mit Kurven oder Legenden kollidiert
+      if (opt.yl) { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.yl).width; const lx = Math.min(yAxisX - 4, r.x + r.w - tw); ctx.textAlign = 'left'; ctx.fillText(opt.yl, Math.max(2, lx), r.y - 5); }
+      ctx.restore(); return p;
+    };
+    p.line = (f, col, lw = 2, n = 400, dash) => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const x = o.x0 + (o.x1 - o.x0) * i / n; const y = f(x);
+        if (!isFinite(y) || y > o.y1 + (o.y1 - o.y0) * 3 || y < o.y0 - (o.y1 - o.y0) * 3) { pen = false; continue; }
+        pen ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); pen = true; }
+      ctx.stroke(); ctx.restore(); return p;
+    };
+    p.pts = (arr, col, lw = 2, dash) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+      arr.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); ctx.restore(); return p; };
+    p.clip = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); fn(); ctx.restore(); return p; };
+    return p;
+  }
+  function niceStep(raw) { const e = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+  function fmtTick(v) { if (v === 0) return '0'; const a = Math.abs(v); if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e', 'e'); return (+v.toPrecision(4)).toString().replace('.', ','); }
+
+  // ---------- Zeichenhilfen ----------
+  function arrow(ctx, x1, y1, x2, y2, col, lw = 2, head = 9) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 1) return;
+    const hh = Math.min(head, L * .45);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hh * .8, y2 - Math.sin(a) * hh * .8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - hh * Math.cos(a - .38), y2 - hh * Math.sin(a - .38)); ctx.lineTo(x2 - hh * Math.cos(a + .38), y2 - hh * Math.sin(a + .38)); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function text(ctx, s, x, y, o = {}) {
+    ctx.save(); ctx.font = `${o.w || 500} ${o.size || 12}px ${o.mono ? css('--mono') : css('--sans')}`; ctx.fillStyle = o.col || '#e6e6ee';
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.bg) { const m = ctx.measureText(s); const pw = m.width + 10, ph = (o.size || 12) + 8; let bx = x - (o.align === 'center' ? pw / 2 : o.align === 'right' ? pw - 5 : 5);
+      ctx.fillStyle = o.bg; roundRect(ctx, bx, y - ph / 2, pw, ph, 6); ctx.fill(); ctx.fillStyle = o.col || '#e6e6ee'; }
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function ball(ctx, x, y, r, col, a = 1) {
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,' + (.85 * a) + ')'); g.addColorStop(.25, alpha(col, a)); g.addColorStop(1, alpha(darken(col, .45), a));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  function darken(c, f) { const [r, g, b] = c.startsWith('#') ? hex2rgb(c) : c.match(/\d+/g).map(Number); return `rgb(${Math.round(r * (1 - f))},${Math.round(g * (1 - f))},${Math.round(b * (1 - f))})`; }
+
+  // 3D-Hilfe: Rotation + Perspektive
+  function cam(yaw, pitch, scale, cx, cy, dist = 6) {
+    const cy_ = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return ([x, y, z]) => {
+      let X = cy_ * x + sy * z, Z = -sy * x + cy_ * z; let Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+      const f = dist / (dist + Z); return { x: cx + X * scale * f, y: cy - Y * scale * f, z: Z, f };
+    };
+  }
+  function orbit(cv, st, redraw) { // Ziehen zum Drehen
+    let d = null;
+    cv.addEventListener('pointerdown', e => { if (!st.orbit) return; d = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!d) return; st.yaw = d.yaw + (e.clientX - d.x) * .01; st.pitch = clamp(d.pitch + (e.clientY - d.y) * .01, -1.5, 1.5); redraw(); });
+    cv.addEventListener('pointerup', () => d = null);
+  }
+
+  // ---------- App ----------
+  function app(cfg) {
+    document.title = cfg.title + ' · Mawi Hub';
+    const root = $('#app');
+    root.innerHTML = `
+      <header class="top glass"><div class="logo">${cfg.logo || 'Mw'}</div>
+        <div class="titles"><h1>${cfg.title}</h1><div class="sub">${cfg.sub || ''}</div></div>
+        <div class="spacer"></div><span class="chip">${cfg.course}</span><a class="back" href="${cfg.back || '/lernen'}">← Lernen</a></header>
+      <nav class="modebar glass"><div class="pill"></div></nav>
+      <div class="main"><section class="stage glass ${cfg.tall ? 'tall' : ''}"><canvas></canvas><div class="readout"></div><div class="hint"></div></section>
+        <aside class="side"><div class="panel glass"><h3>Steuerung</h3><div class="ctrls"></div></div>
+          <div class="panel glass"><h3>Was passiert hier?</h3><div class="info"></div></div></aside></div>`;
+    const bar = $('.modebar', root), pill = $('.pill', bar), ctrls = $('.ctrls', root), info = $('.info', root), ro = $('.readout', root), hint = $('.hint', root);
+    const cv = $('canvas', root);
+    const A = { mode: null, S: {}, t: 0, cv, root };
+    const g = canvas(cv, () => A.draw && A.draw());
+    A.g = g;
+    A.readout = (items) => { ro.innerHTML = items.map(([k, v, hl]) => `<span class="kv ${hl ? 'hl' : ''}">${k} <b>${v}</b></span>`).join(''); };
+    A.draw = () => { if (!A.mode) return; const { ctx, w, h } = g; ctx.clearRect(0, 0, w, h); A.mode.draw(ctx, w, h, A.S, A); };
+    const ui = {
+      slider(key, label, min, max, step, val, f = v => fmt(v, 2)) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${label}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min, max, step, value: val });
+        d.append(l, inp); ctrls.append(d); A.S[key] = +val;
+        const upd = () => { A.S[key] = +inp.value; l.lastChild.textContent = f(+inp.value); inp.style.setProperty('--p', ((inp.value - min) / (max - min) * 100) + '%'); };
+        inp.addEventListener('input', () => { upd(); A.mode.change && A.mode.change(key, A.S, A); A.draw(); }); upd();
+        return { set(v) { inp.value = v; upd(); }, el: d };
+      },
+      seg(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); if (label) d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('div', 'seg'); d.append(s); ctrls.append(d); A.S[key] = val;
+        opts.forEach(([v, t]) => { const b = el('button', v === val ? 'on' : '', t); b.onclick = () => { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); A.S[key] = v; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; s.append(b); });
+        return d;
+      },
+      select(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('select'); opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = val; d.append(s); ctrls.append(d); A.S[key] = val;
+        s.onchange = () => { A.S[key] = s.value; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return s;
+      },
+      toggle(key, label, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('label', 'ctrl tog', `<span>${label}</span><input type="checkbox" ${val ? 'checked' : ''}><span class="sw"></span>`); ctrls.append(d); A.S[key] = val;
+        d.querySelector('input').onchange = e => { A.S[key] = e.target.checked; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return d;
+      },
+      buttons(list) { const d = el('div', 'ctrl btnrow'); list.forEach(([t, fn, cls]) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = () => { fn(A.S, A); A.draw(); }; d.append(b); }); ctrls.append(d); return d; },
+      html(h) { const d = el('div', 'ctrl', h); ctrls.append(d); return d; },
+      // Dynamische Liste: Einträge mit eigenen Reglern, „＋“ zum Hinzufügen, „✕“ zum Entfernen
+      list(key, o) {
+        const box = el('div', 'ctrl listbox'); ctrls.append(box);
+        if (!(cfg.keep && Array.isArray(A.S[key]))) A.S[key] = (o.init || []).map(x => ({ ...x }));
+        const arr = () => A.S[key];
+        const render = () => {
+          box.innerHTML = o.title ? `<h3>${o.title}</h3>` : '';
+          arr().forEach((it, i) => {
+            const card = el('div', 'item' + ((it._open === false || (it._open == null && i < arr().length - 1 && arr().length > 4)) ? ' collapsed' : '')); const hd = el('div', 'itemhd', `<span><i style="background:${(o.colors || [])[i % ((o.colors || []).length || 1)] || 'var(--a1)'}"></i>${o.label(i, it)}</span>`);
+            if (arr().length > (o.min ?? 0)) { const x = el('button', 'x', '✕'); x.title = 'Entfernen'; x.onclick = () => { arr().splice(i, 1); render(); A.draw(); }; hd.append(x); }
+            hd.firstChild.style.cursor = 'pointer'; hd.firstChild.title = 'Auf-/Zuklappen'; hd.firstChild.onclick = () => { it._open = card.classList.contains('collapsed'); card.classList.toggle('collapsed'); };
+            card.append(hd);
+            o.fields.forEach(([k, lab, mn, mx, st, f]) => { if (mn === 'select') { const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${lab}</span><span></span>`)); const sel = el('select'); mx.forEach(([v, t]) => sel.append(new Option(t, v))); sel.value = it[k]; sel.onchange = () => { it[k] = sel.value; render(); A.draw(); }; d.append(sel); card.append(d); return; } const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${lab}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min: mn, max: mx, step: st, value: it[k] });
+              const upd = () => { it[k] = +inp.value; l.lastChild.textContent = (f || (v => fmt(v, 2)))(+inp.value); inp.style.setProperty('--p', ((inp.value - mn) / (mx - mn) * 100) + '%'); };
+              inp.addEventListener('input', () => { upd(); A.draw(); }); upd(); d.append(l, inp); card.append(d); });
+            box.append(card);
+          });
+          const add = el('button', 'btn add', `＋ ${o.add}`); add.disabled = arr().length >= o.max; add.onclick = () => { arr().push(o.make(arr().length, arr())); render(); A.draw(); };
+          const cnt = el('span', 'cnt', `${arr().length} / ${o.max}`); const row = el('div', 'addrow'); row.append(add, cnt); box.append(row);
+        };
+        render(); return { render };
+      },
+      heading(t) { const d = el('h3', '', t); d.style.marginTop = '18px'; ctrls.append(d); return d; },
+    };
+    A.ui = ui;
+    function setMode(i) {
+      const m = cfg.modes[i]; A.mode = m; if (!cfg.keep) A.S = {}; A.t = 0; ctrls.innerHTML = ''; ro.innerHTML = ''; hint.textContent = m.hint || '';
+      info.innerHTML = m.info || ''; bar.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+      const b = bar.querySelectorAll('button')[i]; pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+      if (!cfg.keep || A.S.yaw == null) { A.S.yaw = .6; A.S.pitch = .35; } A.S.orbit = !!m.orbit;
+      m.setup && m.setup(ui, A.S, A); A.draw();
+      try { history.replaceState(null, '', '#' + m.id); } catch (e) { }
+    }
+    cfg.modes.forEach((m, i) => { const b = el('button', '', `<span class="num">${String(i + 1).padStart(2, '0')}</span>${m.name}${m.link ? ' ↗' : ''}`); b.onclick = () => m.link ? (location.href = m.link) : setMode(i); bar.append(b); });
+    // Zeiger
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    ['pointerdown', 'pointermove', 'pointerup', 'pointerleave'].forEach(t => cv.addEventListener(t, e => { if (A.mode && A.mode.pointer) { const [x, y] = pos(e); if (A.mode.pointer(t.replace('pointer', ''), x, y, A.S, A, e) !== false) A.draw(); } }));
+    orbit(cv, new Proxy({}, { get: (_, k) => A.S[k], set: (_, k, v) => (A.S[k] = v, true) }), () => A.draw());
+    // Animation
+    let last = performance.now();
+    // Safari lässt Animationsframes in Rahmen/Stromsparmodus aus: dann nach 100 ms trotzdem weiter (Mawi Hub)
+    const bild = f => { let ok = false; const id = requestAnimationFrame(t => { ok = true; f(t); }); setTimeout(() => { if (!ok) { cancelAnimationFrame(id); f(performance.now()); } }, 100); };
+    const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (A.mode && A.mode.tick && !document.hidden) { if (A.mode.tick(dt, A.S, A) !== false) A.draw(); } bild(loop); };
+    bild(loop);
+    let start = cfg.modes.findIndex(m => '#' + m.id === location.hash && !m.link); if (start < 0) start = cfg.modes.findIndex(m => !m.link);
+    { let los = false; const go = () => { if (!los) { los = true; setMode(start); } }; requestAnimationFrame(go); setTimeout(go, 50); } // Start auch ohne Frame (Safari)
+    window.addEventListener('resize', () => { const b = bar.querySelector('button.on'); if (b) { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; } });
+    return A;
+  }
+
+  // Zufall mit Seed
+  function rng(seed = 1) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  const gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // erf
+  function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return s * y; }
+  const erfc = x => 1 - erf(x);
+
+  return { sub, $, el, css, clamp, lerp, fmt, sup, ramp, rampRGB, stress, stressRGB, STRESS, heat, heatRGB, alpha, darken, canvas, plot, arrow, text, roundRect, ball, cam, app, rng, gauss, erf, erfc };
+})();
+
+</script>
+<script>
+/*@ {"title":"Ionenstrahl-Labor","course":"Methoden der MaWi · FIB · SIMS","palette":{"a1":"#ffb02e","a2":"#00b2ff","a3":"#43f5c8","a4":"#b9a2ff","a5":"#ff5d5d"}} @*/
+const AM = '#ffb02e', BL = '#00b2ff', MI = '#43f5c8', VI = '#b9a2ff', RE = '#ff5d5d', YE = '#ffd93b';
+const IONEN = { Ga: { Z: 31, M: 69.72, n: 'Ga⁺ (LMIS)' }, He: { Z: 2, M: 4.003, n: 'He⁺ (HIM)' }, Ar: { Z: 18, M: 39.95, n: 'Ar⁺' }, Xe: { Z: 54, M: 131.3, n: 'Xe⁺ (Plasma)' }, O: { Z: 8, M: 16, n: 'O⁺ (aus O₂⁺)' }, Cs: { Z: 55, M: 132.9, n: 'Cs⁺' } };
+const ZIEL = { Si: { Z: 14, M: 28.09, N: .04994, U: 4.7, n: 'Si' }, Cu: { Z: 29, M: 63.55, N: .08491, U: 3.5, n: 'Cu' }, Au: { Z: 79, M: 196.97, N: .05901, U: 3.8, n: 'Au' }, C: { Z: 6, M: 12.01, N: .1, U: 7.4, n: 'C (amorph)' } };
+// ZBL-Abschirmlänge (Å), reduzierte Energie, nukleares Bremsvermögen
+const aZBL = (i, t) => .4685 / (i.Z ** .23 + t.Z ** .23);
+const epsOf = (E, i, t) => E * aZBL(i, t) * t.M / (14.4 * i.Z * t.Z * (i.M + t.M)); // E in eV
+const sn = e => e <= 30 ? Math.log(1 + 1.1383 * e) / (2 * (e + .01321 * e ** .21226 + .19593 * Math.sqrt(e))) : Math.log(e) / (2 * e);
+const kL = (i, t) => .0793 * i.Z ** (7 / 6) * Math.sqrt(t.Z) * (i.M + t.M) ** 1.5 / ((i.Z ** (2 / 3) + t.Z ** (2 / 3)) ** .75 * i.M ** 1.5 * Math.sqrt(t.M));
+// Sn im Laborsystem (eV·Å²)
+const SnLab = (E, i, t) => 8.462 * i.Z * t.Z * i.M * sn(epsOf(E, i, t)) / ((i.M + t.M) * (i.Z ** .23 + t.Z ** .23)) * 10;
+const alphaS = (i, t) => Math.min(1.4, .15 + .13 * t.M / i.M);
+// Sputterausbeute (Sigmund, auf Messwerte für Ga → Si skaliert), Schwelle nach Bohdansky
+function Y(E, i, t, th = 0) {
+  const g = t.M / i.M, Eth = t.U * (g > .3 ? 8 * g ** -.4 : 1 / ((4 * i.M * t.M / (i.M + t.M) ** 2) * (1 - 4 * i.M * t.M / (i.M + t.M) ** 2))); if (E <= Eth) return 0;
+  let y = .6 * .042 * alphaS(i, t) * SnLab(E, i, t) / t.U * (1 - (Eth / E) ** (2 / 3)) * (1 - Eth / E) ** 2;
+  if (th) { const f = 1.8, c = Math.cos(Math.min(th, 89) * Math.PI / 180), copt = Math.cos(75 * Math.PI / 180); y *= c ** -f * Math.exp(-f * copt * (1 / c - 1)); }
+  return y;
+}
+// projizierte Reichweite (nm) aus LSS-Integration
+function Rp(E, i, t) {
+  const a = aZBL(i, t), k = kL(i, t), e1 = epsOf(E, i, t); let rho = 0; const n = 400;
+  for (let j = 1; j <= n; j++) { const e = e1 * (j - .5) / n; rho += (e1 / n) / (sn(e) + k * Math.sqrt(e)); }
+  const R = rho * (i.M + t.M) ** 2 / (4 * Math.PI * a * a * t.N * i.M * t.M); return R / (1 + t.M / (3 * i.M)) / 10;
+}
+const Tmax = (E, m, M) => 4 * m * M / (m + M) ** 2 * E;
+const TmaxElektron = (E, M) => 2 * E * (E + 2 * 511e3) / (M * 931.494e6); // relativistisch, eV
+
+// Kaskaden-Bild: Monte-Carlo-Skizze (nur Anschauung, Tiefen auf R_p skaliert)
+function kaskaden(S) {
+  const i = IONEN[S.ion], t = ZIEL[S.ziel]; const r = H.rng(7 + S.seed); const rp = Rp(S.E * 1000, i, t); const out = [];
+  for (let k = 0; k < 24; k++) {
+    let x = 0, z = 0, ang = (S.tilt * Math.PI / 180) + H.gauss(r) * .02, E = 1; const pts = [[x, z]]; const rec = [];
+    const streu = Math.min(1.2, .25 * Math.sqrt(t.M / i.M));
+    for (let s = 0; s < 60 && E > .02; s++) { const st = rp * .045 * (.4 + E); x += Math.sin(ang) * st; z += Math.cos(ang) * st; pts.push([x, z]); ang += H.gauss(r) * streu * (1.1 - E * .6); E *= .93 - r() * .04;
+      if (r() < .35) { let rx = x, rz = z, ra = ang + (r() < .5 ? 1 : -1) * (.8 + r()), re = E * rp * .25 * r(); const rpts = [[rx, rz]]; for (let q = 0; q < 6; q++) { rx += Math.sin(ra) * re / 6; rz += Math.cos(ra) * re / 6; ra += H.gauss(r) * .6; rpts.push([rx, rz]); if (rz < 0) { rec.push({ pts: rpts, sp: true }); break; } } if (rz >= 0) rec.push({ pts: rpts }); }
+      if (z < 0) break; }
+    out.push({ pts, rec });
+  }
+  return { out, rp };
+}
+
+// Körner für Channeling
+function koerner(seed, n = 26) { const r = H.rng(seed); return Array.from({ length: n }, () => ({ x: r(), y: r(), o: r() * Math.PI, p: r() * Math.PI })); }
+function chan(g, tilt, E) { // Channeling-Stärke 0…1 aus Orientierung + Probenkippung; kritischer Winkel ∝ 1/√E
+  const psi = .38 * Math.sqrt(30 / E); const dirs = [0, Math.PI / 4, Math.PI / 2, Math.atan(Math.SQRT2)];
+  let best = 0; dirs.forEach(d => { const dev = Math.abs(Math.sin(g.o + tilt * Math.PI / 180 - d)) + .5 * Math.abs(Math.sin(g.p - d)); best = Math.max(best, Math.exp(-((dev / psi) ** 2) / 2)); }); return best;
+}
+
+// SIMS: Ionisationswahrscheinlichkeit aus der Übung (Fe-Ni, normiert auf reines Element)
+const PNI = { 15: [[40, 9.2], [75, 2.8], [88, 2.1], [100, 1]], 7: [[40, 6.9], [75, 2.6], [88, 1.8], [100, 1]] };
+const PFE = { 15: [[0, 1], [40, .9], [75, .45], [88, .42], [100, .35]], 7: [[0, 1], [40, 1], [75, .6], [88, .5], [100, .4]] };
+const interp = (arr, x) => { if (x <= arr[0][0]) return arr[0][1]; for (let k = 1; k < arr.length; k++) if (x <= arr[k][0]) { const [x0, y0] = arr[k - 1], [x1, y1] = arr[k]; return Math.exp(Math.log(y0) + (Math.log(y1) - Math.log(y0)) * (x - x0) / (x1 - x0)); } return arr[arr.length - 1][1]; };
+const PniX = (e, x) => x < 40 ? interp(PNI[e], 40) * (1 + (40 - x) / 40) : interp(PNI[e], x);
+
+// TOF: Sekundärionen von NaCl
+const IONLISTE = { '+': [['Na⁺', 22.99, 1], ['Na₂⁺', 45.98, .02], ['Na₂Cl⁺', 80.95, .12], ['Na₂³⁷Cl⁺', 82.95, .04], ['Cl⁺', 34.97, .002], ['H⁺', 1.01, .01], ['K⁺ (Spur)', 38.96, .05]],
+  '-': [['Cl⁻', 34.97, 1], ['³⁷Cl⁻', 36.97, .32], ['NaCl₂⁻', 92.92, .1], ['NaCl³⁷Cl⁻', 94.92, .065], ['Na⁻', 22.99, .002], ['O⁻ (Spur)', 16, .03], ['OH⁻', 17.01, .02]] };
+
+H.app({
+  title: 'Ionenstrahl-Labor', sub: 'FIB · Stoßkaskade · Sputterabtrag · Channeling · SIMS-Matrixeffekt · Flugzeit-Massenspektrometer', course: 'Methoden der MaWi', logo: 'FIB',
+  modes: [
+    { id: 'kaskade', name: 'Stoßkaskade & Schaden',
+      info: `<p>Ein schweres Ion gibt seine Energie vor allem durch <b>Kernstöße</b> ab. Es stößt Atome an, die weitere Atome anstoßen – eine <b>Stoßkaskade</b>.</p>
+        <p>• Erreicht die Kaskade die Oberfläche, werden Atome herausgeschlagen → <b>Sputtern</b> (mit Ionen: Abtrag, Sekundärionen)<br>• Das Ion bleibt stecken → <b>Implantation</b> (Ga im Material)<br>• Verlagerte Atome → Defekte, in Si eine <b>amorphe Schicht</b> von etwa der Kaskadentiefe</p>
+        <span class="f">T_max = 4 m M / (m + M)² · E</span>
+        <p>Ein Elektron (m ≪ M) überträgt bei 30 keV nur wenige eV auf einen Kern – zu wenig zum Sputtern. Ga⁺ überträgt bis zu 24 keV.</p>
+        <p class="tip">Weniger Energie → kürzere Reichweite → dünnere Schadensschicht. Darum werden TEM-Lamellen zuletzt mit 5 und 2 keV poliert (Übung 7: 21 → 2 → 1 nm).</p>`,
+      hint: 'Ion, Ziel und Energie verändern. Die Bahnen sind eine Anschauung, die Tiefen sind auf R_p skaliert.',
+      setup(ui, S) { ui.select('ion', 'Ion', Object.entries(IONEN).filter(([k]) => k !== 'O' && k !== 'Cs').map(([k, v]) => [k, v.n]), 'Ga'); ui.select('ziel', 'Probe', Object.entries(ZIEL).map(([k, v]) => [k, v.n]), 'Si');
+        ui.slider('E', 'Ionenenergie', 1, 30, .5, 30, v => H.fmt(v, 1) + ' keV'); ui.slider('tilt', 'Einfallswinkel zur Normalen', 0, 85, 1, 0, v => H.fmt(v, 0) + '°'); ui.buttons([['Neue Ionen', S => S.seed = (S.seed || 0) + 1]]); S.seed = 0; },
+      draw(ctx, w, h, S, A) {
+        const i = IONEN[S.ion], t = ZIEL[S.ziel]; const { out, rp } = kaskaden(S); const rc = { x: 30, y: 60, w: w * .58, h: h - 110 };
+        const sc = Math.min(rc.w / (rp * 3.2), rc.h / (rp * 2.4)); const X = x => rc.x + rc.w / 2 + x * sc, Yp = z => rc.y + 30 + z * sc;
+        ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(rc.x, Yp(0), rc.w, rc.h - 30); ctx.strokeStyle = 'rgba(255,255,255,.45)'; ctx.beginPath(); ctx.moveTo(rc.x, Yp(0)); ctx.lineTo(rc.x + rc.w, Yp(0)); ctx.stroke();
+        const dam = Math.min(rp * 1.4, rp + 2); ctx.fillStyle = H.alpha(VI, .12); ctx.fillRect(rc.x, Yp(0), rc.w, dam * sc * Math.cos(S.tilt * Math.PI / 180)); H.text(ctx, 'geschädigt / amorph', rc.x + 6, Yp(0) + dam * sc * Math.cos(S.tilt * Math.PI / 180) - 10, { size: 10, col: VI });
+        let sp = 0; out.forEach(o => { o.rec.forEach(rr => { ctx.strokeStyle = rr.sp ? H.alpha(MI, .9) : H.alpha(BL, .45); ctx.lineWidth = rr.sp ? 1.6 : 1; ctx.beginPath(); rr.pts.forEach(([x, z], k) => k ? ctx.lineTo(X(x), Yp(z)) : ctx.moveTo(X(x), Yp(z))); ctx.stroke(); if (rr.sp) sp++; });
+          ctx.strokeStyle = H.alpha(AM, .85); ctx.lineWidth = 1.4; ctx.beginPath(); o.pts.forEach(([x, z], k) => k ? ctx.lineTo(X(x), Yp(z)) : ctx.moveTo(X(x), Yp(z))); ctx.stroke(); const e = o.pts[o.pts.length - 1]; if (e[1] > 0) { ctx.fillStyle = RE; ctx.beginPath(); ctx.arc(X(e[0]), Yp(e[1]), 2.5, 0, 7); ctx.fill(); } });
+        ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(rc.x, Yp(rp * Math.cos(S.tilt * Math.PI / 180))); ctx.lineTo(rc.x + rc.w, Yp(rp * Math.cos(S.tilt * Math.PI / 180))); ctx.stroke(); ctx.setLineDash([]);
+        H.text(ctx, 'R_p = ' + H.fmt(rp, 1) + ' nm', rc.x + rc.w - 4, Yp(rp * Math.cos(S.tilt * Math.PI / 180)) - 9, { size: 11, align: 'right', col: '#ddd' });
+        H.text(ctx, '● Ion  ━ Ionenbahn  ━ Rückstoßatome  ━ gesputtert', rc.x, rc.y - 20, { size: 11, col: '#9b9ba6' });
+        // rechts: Schichtdicke über Energie + Messwerte der Übung
+        const rr = { x: w * .66, y: 70, w: w * .31, h: h * .5 }; const p = H.plot(ctx, rr, { x0: 0, x1: 30, y0: 0, y1: 40 }).axes({ xl: 'E [keV]', yl: 'Tiefe [nm]', frame: true, nx: 3, ny: 4 });
+        p.line(E => Rp(E * 1000, i, t), AM, 2); p.line(E => Math.min(Rp(E * 1000, i, t) * 1.4, Rp(E * 1000, i, t) + 2) * Math.cos(S.tilt * Math.PI / 180), VI, 1.5, 200, [4, 3]);
+        if (S.ion === 'Ga' && S.ziel === 'Si') [[30, 21], [5, 2], [2, 1]].forEach(([E, d]) => { ctx.fillStyle = MI; ctx.beginPath(); ctx.arc(p.X(E), p.Y(d), 5, 0, 7); ctx.fill(); });
+        H.text(ctx, '━ R_p   ┅ Schadenstiefe', rr.x, rr.y + rr.h + 36, { size: 11, col: '#9b9ba6' }); if (S.ion === 'Ga' && S.ziel === 'Si') H.text(ctx, '● Messung Si-Lamelle (Übung 7)', rr.x, rr.y + rr.h + 54, { size: 11, col: MI });
+        const ee = S.E * 1000; A.readout([['R_p', H.fmt(rp, 1) + ' nm', true], ['T_max Ion', H.fmt(Tmax(ee, i.M, t.M) / 1000, 1) + ' keV'], ['T_max Elektron', H.fmt(TmaxElektron(ee, t.M), 2) + ' eV'], ['Sputterausbeute Y', H.fmt(Y(ee, i, t, S.tilt), 2) + ' Atome/Ion'], ['gesputtert (Bild)', sp]]);
+      } },
+
+    { id: 'abtrag', name: 'Sputterausbeute & Abtrag',
+      info: `<p>Wie viel Material der Strahl abträgt, bestimmen vor allem drei Größen:</p>
+        <span class="f">V = Y · I · t / (e · n)</span>
+        <p>• <b>Ionenstrom I</b> und Zeit (Dosis)<br>• <b>Sputterausbeute Y</b>: Ionenmasse und -energie, Bindungsenergie und Masse der Probenatome, <b>Einfallswinkel</b> (Maximum bei ≈ 75–80°), Kristallorientierung (Channeling)<br>• <b>Redeposition</b> in tiefen Gräben und Gasunterstützung (XeF₂, I₂ …)</p>
+        <p class="tip">Faustwert Ga⁺ 30 kV auf Si: ≈ 0,27 µm³ pro nC. Gold sputtert etwa fünfmal schneller.</p>`,
+      hint: 'Strom und Zeit einstellen: Volumen und Tiefe der Box werden berechnet.',
+      setup(ui) { ui.select('ion', 'Ion', Object.entries(IONEN).filter(([k]) => !['O', 'Cs'].includes(k)).map(([k, v]) => [k, v.n]), 'Ga'); ui.select('ziel', 'Probe', Object.entries(ZIEL).map(([k, v]) => [k, v.n]), 'Si');
+        ui.slider('E', 'Energie', 1, 30, .5, 30, v => H.fmt(v, 1) + ' keV'); ui.slider('th', 'Einfallswinkel', 0, 88, 1, 0, v => H.fmt(v, 0) + '°');
+        ui.slider('lgI', 'Strom', 0, 4.8, .05, 3, v => { const I = 10 ** v; return I >= 1000 ? H.fmt(I / 1000, 1) + ' nA' : H.fmt(I, 0) + ' pA'; }); ui.slider('t', 'Zeit', 1, 600, 1, 60, v => H.fmt(v, 0) + ' s'); ui.slider('box', 'Boxfläche', 1, 400, 1, 100, v => H.fmt(v, 0) + ' µm²'); },
+      draw(ctx, w, h, S, A) {
+        const i = IONEN[S.ion], t = ZIEL[S.ziel]; const ee = S.E * 1000;
+        const r1 = { x: 60, y: 40, w: w * .4, h: h * .38 }; const yE = Y(ee, i, t); const ymax = Math.max(1, ...[0, 30, 60, 75, 80, 85].map(a => Y(ee, i, t, a))) * 1.15;
+        const p1 = H.plot(ctx, r1, { x0: 0, x1: 90, y0: 0, y1: ymax }).axes({ xl: 'Einfallswinkel [°]', yl: 'Y [Atome/Ion]', frame: true, nx: 6 }); p1.clip(() => p1.line(a => Y(ee, i, t, a), AM, 2.4)); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(p1.X(S.th), p1.Y(Y(ee, i, t, S.th)), 5, 0, 7); ctx.fill();
+        const r2 = { x: 60, y: r1.y + r1.h + 60, w: w * .4, h: h * .38 }; const yM = Math.max(...Object.values(ZIEL).flatMap(z => [5, 10, 20, 30].map(E => Y(E * 1000, i, z)))) * 1.15;
+        const p2 = H.plot(ctx, r2, { x0: 0, x1: 30, y0: 0, y1: yM }).axes({ xl: 'Energie [keV]', yl: 'Y (senkrecht)', frame: true, nx: 6 }); p2.clip(() => Object.keys(ZIEL).forEach((k, n) => p2.line(E => Y(E * 1000, i, ZIEL[k]), [BL, AM, YE, MI][n], k === S.ziel ? 2.6 : 1.2)));
+        Object.keys(ZIEL).forEach((k, n) => H.text(ctx, k, r2.x + r2.w - 8, r2.y + 12 + n * 16, { size: 11, col: [BL, AM, YE, MI][n], align: 'right' }));
+        // Box
+        const I = 10 ** S.lgI * 1e-12, Q = I * S.t, ionen = Q / 1.602e-19, y = Y(ee, i, t, S.th), atome = ionen * y, V = atome / (t.N * 1e12); // µm³ (N in Å⁻³ → 1e12 /µm³)
+        const tiefe = V / S.box; const bx = w * .56, by = 70, bw = w * .38, bh = h * .5;
+        ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(bx, by + 40, bw, bh - 40); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.moveTo(bx, by + 40); ctx.lineTo(bx + bw, by + 40); ctx.stroke();
+        const sb = (bh - 70) / Math.max(5, tiefe * 1.3); const kw = Math.min(bw * .7, Math.sqrt(S.box) * 10); ctx.fillStyle = '#05070b'; ctx.fillRect(bx + (bw - kw) / 2, by + 40, kw, Math.min(bh - 45, tiefe * sb));
+        ctx.strokeStyle = AM; ctx.strokeRect(bx + (bw - kw) / 2, by + 40, kw, Math.min(bh - 45, tiefe * sb)); H.text(ctx, H.fmt(tiefe, 2) + ' µm tief', bx + bw / 2, by + 40 + Math.min(bh - 45, tiefe * sb) + 16, { align: 'center', col: AM });
+        H.text(ctx, 'gefräste Box (Querschnitt)', bx, by + 20, { size: 12, col: '#9b9ba6' });
+        const proNC = y * (1e-9 / 1.602e-19) / (t.N * 1e12);
+        A.readout([['Y', H.fmt(y, 2) + ' Atome/Ion', true], ['Dosis', H.fmt(Q * 1e9, 2) + ' nC'], ['Volumen', H.fmt(V, 2) + ' µm³', true], ['Tiefe', H.fmt(tiefe, 2) + ' µm'], ['Abtrag', H.fmt(proNC, 3) + ' µm³/nC']]);
+      } },
+
+    { id: 'channeling', name: 'Channeling-Kontrast',
+      info: `<p>In einem <b>polykristallinen</b> Metall (z. B. der Cu-Kugel aus Übung 7) hängt die Wechselwirkung von der Kornorientierung ab:</p>
+        <p>• Liegt eine niedrig indizierte Richtung parallel zum Strahl, laufen die Ionen tief in die „Kanäle“ zwischen den Atomreihen (<b>Channeling</b>).<br>• Weniger Stöße an der Oberfläche → <b>weniger Sekundärelektronen</b> (Korn dunkel) und <b>geringere Sputterausbeute</b> (Korn bleibt stehen).</p>
+        <p>Darum zerfällt die Kugel beim Fräsen in Terrassen und Stufen, und im SE-FIB-Bild sind die stehen gebliebenen, channelnden Körner dunkel.</p>
+        <p class="tip">Kippt man die Probe um wenige Grad, wechseln einzelne Körner von hell nach dunkel – ein eindeutiger Hinweis auf Channeling statt Topographie.</p>`,
+      hint: 'Probe kippen und Dosis erhöhen.',
+      setup(ui, S) { ui.slider('tilt', 'Probenkippung', -10, 10, .5, 0, v => H.fmt(v, 1) + '°'); ui.slider('E', 'Ionenenergie', 5, 30, 1, 30, v => H.fmt(v, 0) + ' keV'); ui.slider('dosis', 'Fräsdosis', 0, 1, .01, .5, v => H.fmt(v * 100, 0) + ' %'); ui.buttons([['Neues Gefüge', S => S.seed = (S.seed || 3) + 1]]); S.seed = 3; },
+      draw(ctx, w, h, S, A) {
+        const G = koerner(S.seed); const ch = G.map(g => chan(g, S.tilt, S.E)); const pw = Math.min(w * .44, h - 110), py = 70;
+        const zeichne = (x0, wert, titel) => { const N = 70, c = pw / N; for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) { const u = (a + .5) / N, v = (b + .5) / N; if ((u - .5) ** 2 + (v - .5) ** 2 > .25) continue; let best = 0, bd = 9; G.forEach((g, k) => { const d = (g.x - u) ** 2 + (g.y - v) ** 2; if (d < bd) { bd = d; best = k; } });
+          ctx.fillStyle = wert(best, u, v); ctx.fillRect(x0 + a * c, py + b * c, c + .6, c + .6); } H.text(ctx, titel, x0, py - 18, { w: 700, size: 14 }); };
+        zeichne(30, (k) => { const s = 1 - .75 * ch[k]; const gv = Math.round(40 + 200 * s); return `rgb(${gv},${gv},${gv})`; }, 'SE-FIB-Bild (Ionen)');
+        zeichne(50 + pw, (k, u, v) => { const hoehe = 1 - S.dosis * (1 - .7 * ch[k]); const n = Math.sqrt(Math.max(0, .25 - (u - .5) ** 2 - (v - .5) ** 2)) * 2; const l = .25 + .6 * hoehe * (.5 + .5 * n); return H.alpha(AM, 1).replace('rgb(', 'rgba(').replace(',1)', `,${.25 + .75 * l})`); }, 'Relief nach dem Fräsen');
+        const m = ch.reduce((s, v) => s + v, 0) / ch.length; A.readout([['channelnde Körner', ch.filter(v => v > .5).length + ' / ' + ch.length, true], ['krit. Winkel', H.fmt(3.4 * Math.sqrt(30 / S.E), 1) + '°'], ['mittl. Channeling', H.fmt(m, 2)]]);
+      } },
+
+    { id: 'sims-matrix', name: 'SIMS: Matrixeffekt',
+      info: `<p>Die SIMS misst nur den <b>ionisierten</b> Anteil der gesputterten Teilchen:</p>
+        <span class="f">I_A = I_P · Y · α_A · f · η · c_A</span>
+        <p>Die Ionisationswahrscheinlichkeit α hängt stark von der <b>Matrix</b> ab. Für Fe-Ni unter O₂⁺-Beschuss steigt α(Ni⁺) bei sinkendem Ni-Gehalt um fast eine Größenordnung (Diagramm aus Übung 8).</p>
+        <p>Folge für die Schichtfolge <b>Fe₂Ni₅ / Fe₃Ni₂ / Ni</b>: Das Ni-Signal ist im Ni-<i>ärmsten</i> Fe₃Ni₂ am höchsten und fällt im reinen Ni ab – das Profil ist „verkehrt herum“. Fe ändert sich um etwa Faktor 4 bei nur doppelter Konzentration.</p>
+        <p class="tip">Quantitative SIMS braucht deshalb Standards mit derselben Matrix (relative Empfindlichkeitsfaktoren).</p>`,
+      hint: 'Matrixeffekt ein- und ausschalten und die Kurven vergleichen.',
+      setup(ui) { ui.seg('e', 'O₂⁺-Energie', [[15, '15 keV'], [7, '7 keV']], 15); ui.toggle('matrix', 'Matrixeffekt berücksichtigen', true); ui.slider('d', 'Schichtdicke', 5, 40, 1, 20, v => H.fmt(v, 0) + ' nm'); ui.slider('per', 'Perioden', 1, 3, 1, 2, v => H.fmt(v, 0)); ui.slider('sig', 'Tiefenauflösung σ', .5, 6, .1, 2, v => H.fmt(v, 1) + ' nm'); },
+      draw(ctx, w, h, S, A) {
+        const lay = []; for (let k = 0; k < S.per; k++) lay.push(71.4, 40); const Z = lay.length * S.d + S.d * 1.5;
+        const xNi = z => { if (z < 0) return lay[0]; const k = Math.floor(z / S.d); return k < lay.length ? lay[k] : 100; };
+        const conv = f => z => { let s = 0, ws = 0; for (let u = -3; u <= 3; u += .25) { const g = Math.exp(-u * u / 2); s += g * f(z + u * S.sig); ws += g; } return s / ws; };
+        const iNi = conv(z => { const x = xNi(z); return x / 100 * (S.matrix ? PniX(S.e, x) : 1); }), iFe = conv(z => { const x = xNi(z); return (100 - x) / 100 * (S.matrix ? interp(PFE[S.e], x) : 1); });
+        const r = { x: 60, y: 40, w: w * .58, h: h - 100 }; const ym = S.matrix ? 4.2 : 1.1; const p = H.plot(ctx, r, { x0: 0, x1: Z, y0: 0, y1: ym }).axes({ xl: 'Tiefe [nm]', yl: 'Signal (normiert auf reines Element)', frame: true });
+        for (let k = 0; k < lay.length; k++) { ctx.fillStyle = k % 2 ? 'rgba(255,176,46,.06)' : 'rgba(0,178,255,.06)'; ctx.fillRect(p.X(k * S.d), r.y, p.X((k + 1) * S.d) - p.X(k * S.d), r.h); H.text(ctx, k % 2 ? 'Fe₃Ni₂' : 'Fe₂Ni₅', p.X((k + .5) * S.d), r.y + 12, { size: 10, align: 'center', col: '#9b9ba6' }); }
+        H.text(ctx, 'Ni', p.X(lay.length * S.d + S.d * .5), r.y + 12, { size: 10, align: 'center', col: '#9b9ba6' });
+        p.line(z => xNi(z) / 100, 'rgba(0,178,255,.5)', 1.4, 400, [5, 4]); p.line(z => (100 - xNi(z)) / 100, 'rgba(255,176,46,.5)', 1.4, 400, [5, 4]); p.line(iNi, BL, 2.6); p.line(iFe, AM, 2.6);
+        H.text(ctx, 'Ni⁺', r.x + 8, r.y + 30, { col: BL, w: 700 }); H.text(ctx, 'Fe⁺', r.x + 46, r.y + 30, { col: AM, w: 700 }); H.text(ctx, '┅ wahre Konzentration', r.x + 86, r.y + 30, { col: '#9b9ba6', size: 11 });
+        // Diagramm der Übung
+        const r2 = { x: w * .72, y: 50, w: w * .25, h: h * .45 }; const p2 = H.plot(ctx, r2, { x0: 0, x1: 100, y0: 0, y1: 10 }).axes({ xl: 'at-% Ni', yl: 'α (normiert)', frame: true, nx: 5, ny: 5 }); p2.line(x => PniX(S.e, x), BL, 2, 200); p2.line(x => interp(PFE[S.e], x), AM, 2, 200);
+        [71.4, 40].forEach(x => { ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(p2.X(x), r2.y); ctx.lineTo(p2.X(x), r2.y + r2.h); ctx.stroke(); ctx.setLineDash([]); });
+        const I = x => [x / 100 * PniX(S.e, x), (100 - x) / 100 * interp(PFE[S.e], x)]; const [a1, b1] = I(71.4), [a2, b2] = I(40);
+        A.readout([['Ni⁺ Fe₂Ni₅', H.fmt(a1, 2)], ['Ni⁺ Fe₃Ni₂', H.fmt(a2, 2), true], ['Ni⁺ Substrat', '1,00'], ['Fe⁺ Fe₃Ni₂/Fe₂Ni₅', '× ' + H.fmt(b2 / b1, 1) + ' (Konz. × 2,1)']]);
+      } },
+
+    { id: 'tof', name: 'TOF-SIMS',
+      info: `<p>Ein kurzer Primärionenpuls erzeugt alle Sekundärionen gleichzeitig. Alle werden mit derselben Spannung U beschleunigt und haben dieselbe Energie:</p>
+        <span class="f">q·U = ½ m v²  ⇒  t = L · √( m / 2qU )</span>
+        <p>Leichte Ionen kommen zuerst an. Ein <b>Reflektron</b> gleicht die Energiestreuung aus: Schnellere Ionen dringen tiefer in den Spiegel ein und laufen einen längeren Weg → schärfere Peaks.</p>
+        <p><b>NaCl</b>: Na ist elektropositiv → fast nur <b>Na⁺</b>; Cl ist elektronegativ → fast nur <b>Cl⁻</b>. O₂⁺ als Primärion verstärkt positive, Cs⁺ negative Sekundärionen.</p>
+        <p class="tip">Alle Massen werden parallel gemessen – ideal für statische SIMS mit sehr kleiner Dosis.</p>`,
+      hint: 'Polarität, Primärion und Reflektron umschalten.',
+      setup(ui, S) { ui.seg('pol', 'Polarität', [['+', 'positiv'], ['-', 'negativ']], '+'); ui.seg('prim', 'Primärion', [['Ga', 'Ga⁺/Bi⁺'], ['O', 'O₂⁺'], ['Cs', 'Cs⁺']], 'Ga'); ui.toggle('refl', 'Reflektron', true); ui.slider('dE', 'Energiestreuung', 0, 30, 1, 12, v => '± ' + H.fmt(v, 0) + ' eV'); ui.slider('U', 'Beschleunigung U', 1, 5, .1, 2, v => H.fmt(v, 1) + ' kV'); S.t = 0; },
+      tick(dt, S) { S.t += dt; if (S.t > 4) S.t = 0; return true; },
+      draw(ctx, w, h, S, A) {
+        const L = 2, q = 1.602e-19, u = 1.6605e-27; const liste = IONLISTE[S.pol]; const boost = S.prim === 'O' ? (S.pol === '+' ? 30 : .5) : S.prim === 'Cs' ? (S.pol === '-' ? 30 : .5) : 1;
+        const tof = m => L * Math.sqrt(m * u / (2 * q * S.U * 1000)) * 1e6; // µs
+        const tmax = tof(100) * 1.05; const r = { x: 40, y: 50, w: w - 80, h: h * .3 };
+        // Flugstrecke
+        ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.strokeRect(r.x, r.y, r.w, r.h); H.text(ctx, 'Probe', r.x, r.y - 14, { size: 11, col: YE }); H.text(ctx, S.refl ? 'Reflektron' : 'Detektor', r.x + r.w, r.y - 14, { size: 11, align: 'right', col: S.refl ? VI : '#fff' });
+        if (S.refl) { ctx.fillStyle = H.alpha(VI, .15); ctx.fillRect(r.x + r.w - 50, r.y, 50, r.h); }
+        const tt = S.t / 4 * tmax * 1.2; liste.forEach(([n, m, a], k) => { const fr = Math.min(1, tt / tof(m)); const yy = r.y + 12 + (k / liste.length) * (r.h - 20); const x = r.x + 10 + fr * (r.w - 30); ctx.fillStyle = H.alpha([BL, AM, MI, VI, RE, YE, '#fff'][k % 7], fr < 1 ? 1 : .35); ctx.beginPath(); ctx.arc(x, yy, 3 + Math.min(5, Math.log10(1 + a * 100)), 0, 7); ctx.fill(); if (fr >= 1) H.text(ctx, n, x - 10, yy, { size: 10, align: 'right' }); });
+        // Spektrum
+        const rs = { x: 60, y: r.y + r.h + 50, w: w - 100, h: h - r.y - r.h - 100 }; const p = H.plot(ctx, rs, { x0: 0, x1: 100, y0: -3.2, y1: 2 }).axes({ xl: 'm/z', yl: 'log Intensität', frame: true, fy: v => '10' + H.sup(Math.round(v)) });
+        const breite = m => { const t0 = tof(m), dt = S.refl ? t0 * (S.dE / (S.U * 1000)) * .02 : t0 * (S.dE / (S.U * 1000)) * .5; return Math.max(.06, 2 * m * dt / t0); };
+        const spec = x => { let s = 1e-3; liste.forEach(([n, m, a]) => { const b = breite(m), amp = a * boost * (n.includes('Spur') ? 1 : 1); s += amp * Math.exp(-(((x - m) / b) ** 2)); }); return Math.log10(s); };
+        p.line(spec, S.pol === '+' ? BL : RE, 1.6, 1600); liste.forEach(([n, m, a]) => { if (a * boost > .01) H.text(ctx, n, p.X(m), p.Y(spec(m)) - 10, { size: 10, align: 'center', col: '#ddd' }); });
+        const mres = S.refl ? 1 / (S.dE / (S.U * 1000) * .04) : 1 / (S.dE / (S.U * 1000) + .002);
+        A.readout([['t(Na, m = 23)', H.fmt(tof(22.99), 2) + ' µs'], ['t(Cl, m = 35)', H.fmt(tof(34.97), 2) + ' µs'], ['Massenauflösung m/Δm', H.fmt(Math.min(20000, mres), 0), true], ['Verstärkung durch Primärion', '× ' + H.fmt(boost, 1)]]);
+      } },
+  ],
+});
+</script>
+</body>
+</html>

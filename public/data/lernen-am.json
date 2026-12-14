@@ -1,0 +1,3369 @@
+{
+ "kurs": "AM",
+ "kursKuerzel": "3D",
+ "titel": "Einführung 3D-Druck und Additive Fertigung",
+ "dozent": "",
+ "hinweis": "Karten aus allen Prüfungsunterlagen im Kursordner (Musterlösung SS 2019 und 9 Gedächtnisprotokolle). Antwortquelle je Karte: ✅ Musterlösung, 📘 ergänzt, ⚠️ unsicher – ergänzte und unsichere Antworten mit den Folien abgleichen. Gewichtung: in wie vielen der 10 Klausuren die Frage vorkam.",
+ "klausuren": [
+  "SS19-ML",
+  "WS16",
+  "SS18",
+  "WS18",
+  "WS19",
+  "WS20a",
+  "WS20b",
+  "WS21a",
+  "WS21b",
+  "SS22"
+ ],
+ "neuesFormat": [
+  "SS19-ML",
+  "WS16",
+  "SS18",
+  "WS18",
+  "WS19",
+  "WS20a",
+  "WS20b",
+  "WS21a",
+  "WS21b",
+  "SS22"
+ ],
+ "vorlesungen": [
+  {
+   "nr": 1,
+   "titel": "Einführung & Grundlagen",
+   "von": 1,
+   "bis": 20
+  },
+  {
+   "nr": 2,
+   "titel": "Workflow, Datenformate, Pre-Process",
+   "von": 21,
+   "bis": 33
+  },
+  {
+   "nr": 3,
+   "titel": "Design Rules",
+   "von": 34,
+   "bis": 46
+  },
+  {
+   "nr": 4,
+   "titel": "Pulverbettverfahren (SLM / SLS / EBM) & Werkstoffe",
+   "von": 47,
+   "bis": 78
+  },
+  {
+   "nr": 5,
+   "titel": "Extrusionsverfahren (FFF / FDM / FLM)",
+   "von": 79,
+   "bis": 94
+  },
+  {
+   "nr": 6,
+   "titel": "Photopolymerisation (SLA / DLP / Material Jetting)",
+   "von": 95,
+   "bis": 111
+  },
+  {
+   "nr": 7,
+   "titel": "Binder Jetting, LOM, MJF",
+   "von": 112,
+   "bis": 120
+  },
+  {
+   "nr": 8,
+   "titel": "Farbdruck",
+   "von": 121,
+   "bis": 125
+  },
+  {
+   "nr": 9,
+   "titel": "Bauteil- & Betriebsfestigkeit, Topologieoptimierung",
+   "von": 126,
+   "bis": 135
+  },
+  {
+   "nr": 10,
+   "titel": "Bioprinting & Medizin",
+   "von": 136,
+   "bis": 147
+  },
+  {
+   "nr": 11,
+   "titel": "Kostenrechnungen",
+   "von": 148,
+   "bis": 153
+  },
+  {
+   "nr": 12,
+   "titel": "Skizzen",
+   "von": 154,
+   "bis": 158
+  }
+ ],
+ "karten": [
+  {
+   "nr": 1,
+   "vl": 1,
+   "kurz": "Definition Additive Fertigung",
+   "frage": "Definieren Sie den Begriff „Additive Fertigungsverfahren“.",
+   "antwort": "Verfahren, bei denen Bauteile **direkt aus 3D-CAD-Daten** durch **Hinzufügen/Verbinden von Material – meist Schicht für Schicht** – hergestellt werden; im Gegensatz zu **subtraktiven** (Fräsen, Drehen) und **formativen** (Gießen, Umformen) Verfahren. Kein formgebundenes Werkzeug nötig.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 2,
+   "vl": 1,
+   "kurz": "Definition 3D-Druck nach DIN EN ISO/ASTM 52900",
+   "frage": "Definieren Sie „3D-Druck“ nach DIN EN ISO/ASTM 52900:2017-06.",
+   "antwort": "„**Herstellung von Objekten durch Auftrag von Werkstoff mit einem Druckkopf, einer Düse oder einer anderen Drucktechnologie.**“ Anmerkung der Norm: Der Begriff wird umgangssprachlich oft als Synonym für additive Fertigung verwendet (v. a. bei Low-Cost-/Hobbygeräten).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 3,
+   "vl": 1,
+   "kurz": "Formative Fertigung",
+   "frage": "Was versteht man unter formativer Fertigung (Abgrenzung zu additiv/subtraktiv)?",
+   "antwort": "Formgebung durch **Aufbringen von Druck/Kraft auf einen Rohwerkstoffkörper bzw. Füllen einer Form** – z. B. Schmieden, Biegen, Gießen, Spritzgießen. Subtraktiv = Material abtragen (Fräsen), additiv = Material schichtweise hinzufügen.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Richtig/Falsch",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 4,
+   "vl": 1,
+   "kurz": "Rapid Manufacturing",
+   "frage": "Was bezeichnet der Begriff Rapid Manufacturing in Bezug auf die additive Fertigung?",
+   "antwort": "Die **Anwendung additiver Fertigungsverfahren zur Herstellung von Bauteilen, die die Eigenschaften von Endprodukten aufweisen** (Serien-/Endbauteile).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 5,
+   "vl": 1,
+   "kurz": "Rapid Prototyping",
+   "frage": "Definieren Sie Rapid Prototyping.",
+   "antwort": "Anwendung additiver Verfahren zur **schnellen Herstellung von Prototypen/Modellen** (Konzept-, Design-, Geometrie-, Funktionsprototypen) in der **Produktentwicklung**. Die Bauteile besitzen **nur eingeschränkt die Eigenschaften des Endprodukts** und dienen der Visualisierung, Prüfung und Absicherung von Konstruktionen.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 6,
+   "vl": 1,
+   "kurz": "Unterschied Rapid Prototyping / Rapid Manufacturing",
+   "frage": "Was ist der Unterschied zwischen Rapid Prototyping und Rapid Manufacturing?",
+   "antwort": "- **Rapid Prototyping:** Modelle/Prototypen für die Entwicklung; Eigenschaften nur teilweise wie beim Serienteil (z. B. nur Geometrie, Optik).\n- **Rapid Manufacturing:** **Endprodukte/Serienbauteile**, die alle geforderten Eigenschaften des Endprodukts besitzen.\n- (Dazwischen: **Rapid Tooling** = additive Herstellung von Werkzeugen/Formen/Werkzeugeinsätzen.)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt (auf Basis ML K-004)",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 7,
+   "vl": 1,
+   "kurz": "Fertigungsstrategien (RP / RT / RM)",
+   "frage": "Nennen Sie 3 verschiedene (additive) Fertigungsstrategien mit Anwendungsbereich sowie Vor- und Nachteilen.",
+   "antwort": "| Strategie | Anwendung | Vorteil | Nachteil |\n|---|---|---|---|\n| **Rapid Prototyping** | Anschauungs-/Funktionsmodelle in der Entwicklung | schnell, günstig, frühe Fehlererkennung | keine Serieneigenschaften |\n| **Rapid Tooling** | Werkzeuge, Formeinsätze (z. B. konturnahe Kühlung) | kurze Werkzeugbeschaffung, Kühlkanäle frei gestaltbar | Standzeit/Oberfläche ggf. schlechter, Nacharbeit |\n| **Rapid Manufacturing** | End-/Serienteile, Kleinserien, Individualisierung | keine Werkzeuge, Funktionsintegration, Leichtbau | hohe Stückkosten bei großen Serien, Qualifizierung/Reproduzierbarkeit |",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung",
+   "quelle": "⚠️ unsicher (Fragestellung im Protokoll vage)",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 8,
+   "vl": 1,
+   "kurz": "Indirect Prototyping",
+   "frage": "Definieren Sie „Indirect Prototyping“.",
+   "antwort": "„Indirect Prototyping wird **zur Verbesserung der Eigenschaften eines AM-Teils** zur Erfüllung der Anwendererfordernisse eingesetzt, **falls ein AM-Teil diese nicht unmittelbar wiedergeben kann**.“ → Das AM-Teil dient als **Urmodell/Master** für Folgeprozesse (z. B. Vakuumguss in Silikonform, Feinguss mit SLA-Modell), um Serienwerkstoffe/-eigenschaften zu erreichen.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 aus Protokoll WS21b (Folienzitat Gebhardt)",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 9,
+   "vl": 1,
+   "kurz": "Stärken / Potenziale der Additiven Fertigung",
+   "frage": "Nennen Sie (4 bzw. 6) Stärken/Potenziale der Additiven Fertigung.",
+   "antwort": "1. Einzigartige **Gestaltungsfreiheit**\n2. Wirtschaftliche Herstellung **kleiner Losgrößen bis zum Einzelteil**\n3. **Verkürzung der Entwicklungszeit** („time to market“)\n4. **Neue Geschäftsmodelle** (print-on-demand)\n5. **Verzicht auf Werkzeuge** und **Integration von Funktionalität**\n6. **Direct Digital Manufacturing** (computer-to-print)\n7. **Minimierte Bauteilanzahl** (Baugruppen in einem Teil)\n8. **Verkürzung der Prozesskette**\n9. **Minimaler Materialeinsatz** (Leichtbau, wenig Abfall)",
+   "neu": 8,
+   "ges": 8,
+   "typ": "Aufzählung (4 bzw. 6 Stück)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    },
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 10,
+   "vl": 1,
+   "kurz": "Schwächen / Gründe gegen AM",
+   "frage": "Nennen Sie (4 bzw. 6) Schwächen/Nachteile der Additiven Fertigung.",
+   "antwort": "1. Hohe **Anlagenkosten**\n2. Unzureichende **Standardisierung/Normung**\n3. Geringe **Geschwindigkeit / niedrige Aufbaurate**\n4. Eingeschränkte **Präzision / Oberflächengüte**\n5. Schlechte **Reproduzierbarkeit**\n6. Eingeschränkte **Materialvielfalt**\n7. Hohe **Materialkosten** (Herstellerbindung)\n8. Beeinträchtigung der **Materialstruktur** (geometrieabhängiger Temperaturverlauf)",
+   "neu": 8,
+   "ges": 8,
+   "typ": "Aufzählung (4 bzw. 6 Stück)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    },
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 11,
+   "vl": 1,
+   "kurz": "Complexity for free (Diagramm)",
+   "frage": "Erklären Sie den Begriff „Complexity for free“ anhand eines Diagramms.",
+   "antwort": "```\nStückkosten\n   ^\n   |                          / konventionelle Fertigung\n   |                        /     (Kosten steigen mit Komplexität)\n   |                     /\n   |  ________________/_________  additive Fertigung\n   |              /                (Kosten ~ unabhängig von Komplexität)\n   |          /\n   |      /\n   +------------------------------------> Komplexität\n```\n- **x-Achse:** Komplexität, **y-Achse:** Stückkosten\n- Konventionell: Kosten steigen mit der Komplexität (mehr Werkzeuge, Aufspannungen, Montage).\n- Additiv: **Kosten nahezu konstant** – Komplexität kostet (fast) nichts extra; Kosten hängen v. a. von Volumen/Bauhöhe ab. Ab dem Schnittpunkt ist AM günstiger.\n- Bewertung ML: je 1 P pro richtige Achse, 1 P Kurvenverlauf, 1 P Beschriftung.",
+   "neu": 5,
+   "ges": 5,
+   "typ": "Skizze / Wissen",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 12,
+   "vl": 1,
+   "kurz": "Warum liegt das Potenzial in der Komplexität?",
+   "frage": "Beschreiben Sie, warum das Potenzial der Additiven Fertigung in der Komplexität steckt.",
+   "antwort": "Bei AM sind die Kosten weitgehend **unabhängig von der geometrischen Komplexität** (kein Werkzeug, keine Zugänglichkeitsrestriktionen), sondern hängen v. a. von **Bauteilvolumen, Bauhöhe und Maschinenzeit** ab. Daher lohnt AM besonders bei **komplexen, funktionsintegrierten, leichtbauoptimierten** Bauteilen (Hinterschnitte, innere Kanäle, Gitterstrukturen), die konventionell teuer oder unmöglich wären. Bei einfachen Teilen ist konventionelle Fertigung meist günstiger.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 13,
+   "vl": 1,
+   "kurz": "Design for function (Diagramm)",
+   "frage": "Zeichnen Sie das Diagramm zu „Design for function“.",
+   "antwort": "*(sinngemäß)*\nKonventionell gilt „**Design for manufacturing**“ – die Konstruktion richtet sich nach der Fertigbarkeit. Bei AM gilt „**Design for function**“ – die Geometrie folgt der **Funktion** (Leichtbau, Funktionsintegration), da Fertigungsrestriktionen weitgehend entfallen.\nTypisches Diagramm: **x-Achse Komplexität/Funktionalität**, **y-Achse Bauteilnutzen/Leistung (bzw. Kosten)** – mit AM ist eine höhere Funktionalität bei gleichbleibenden Kosten erreichbar, konventionell steigen die Kosten bei Funktionssteigerung stark an. → Mit Folienskizze abgleichen.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Skizze",
+   "quelle": "⚠️ unsicher (Diagramm aus Folien prüfen)",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 14,
+   "vl": 1,
+   "kurz": "Beispiel Funktionsverbesserung durch AM",
+   "frage": "Nennen Sie ein Beispiel für die Funktions-/Leistungssteigerung eines Bauteils durch AM.",
+   "antwort": "*(eins genügt)*\n- **Konturnahe Kühlkanäle** in Spritzgießwerkzeugen → kürzere Zykluszeit, weniger Verzug\n- **GE-Treibstoffdüse (LEAP)**: 20 Teile → 1 Teil, leichter, deutlich langlebiger\n- **Topologieoptimierte Flugzeug-Brackets** (Gewichtsersparnis bei gleicher Festigkeit)\n- **Patientenindividuelle Implantate** mit poröser Oberfläche (besseres Einwachsen)\n- Wärmetauscher mit Gitterstrukturen (größere Oberfläche)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 15,
+   "vl": 1,
+   "kurz": "Marktteilnehmer der AM-Industrie",
+   "frage": "Nennen Sie 4 Marktteilnehmer der Additiven Fertigung.",
+   "antwort": "1. **Maschinen-/Anlagenhersteller** · 2. **Material-/Werkstoffhersteller** · 3. **Softwareanbieter** (CAD, Datenaufbereitung, Simulation) · 4. **Dienstleister (Service Provider)** · 5. **Anwender/Endkunden** · (6. Forschungseinrichtungen)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 16,
+   "vl": 1,
+   "kurz": "R/F: AM-Markt",
+   "frage": "Richtig oder falsch?\na) AM-Maschinenhersteller verdienen hauptsächlich an Maschinen.\nb) Die Zahnindustrie hat im AM-Sektor die höchste Marktreife ihrer AM-Bauteile erreicht.\nc) Softwareanbieter/-entwickler sind nicht Teil der AM-Industrie.\nd) In-Ear-Hörgeräte werden heute überwiegend additiv hergestellt.\ne) 3D-Druck-Dienstleister machen einen großen Teil des AM-Marktes aus.",
+   "antwort": "a) **richtig** (ML) · b) **richtig** (ML) · c) **falsch** · d) **richtig** · e) **richtig** (Dienstleistungen sind ein großer Umsatzanteil; ⚠️ mit Folien prüfen)",
+   "neu": 6,
+   "ges": 6,
+   "typ": "Richtig/Falsch",
+   "quelle": "✅ ML (a, b) / 📘 ergänzt / ⚠️ (e)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 17,
+   "vl": 1,
+   "kurz": "R/F: Rechtliches",
+   "frage": "Richtig oder falsch?\na) Die 3D-Digitalisierung von Bauteilen ist im gewerblichen Bereich generell erlaubt.\nb) Beim 3D-Druck gibt es keine Urheberrechtsprobleme.",
+   "antwort": "a) **falsch** (Patent-, Marken-, Design- und Urheberrecht) · b) **falsch**",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Richtig/Falsch",
+   "quelle": "✅ ML (a) / 📘 ergänzt (b)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 18,
+   "vl": 1,
+   "kurz": "R/F: Entwicklung & Historie",
+   "frage": "Richtig oder falsch?\na) Der erste 3D-Druck kann auf ein Patent von (Charles) Hull aus dem Jahr 1986 zurückgeführt werden.\nb) Ein Potenzial des 3D-Drucks ist eine kürzere Entwicklungszeit / time to market.\nc) Rapid Prototyping ermöglicht in der gleichen Zeit hochwertigere Modelle als ein Physical Mock-up.\nd) Ein Nachteil des 3D-Drucks ist, dass sich Bauteilversuche nicht parallel zur Entwicklung durchführen lassen.\ne) In Gartners Hype Cycle entspricht der „Pfad der Erleuchtung“ dem technischen Auslöser.",
+   "antwort": "a) **richtig** (Hulls Stereolithografie-Patent wurde 1984 eingereicht und **1986 erteilt**; ⚠️ Formulierung „eingereicht“ ist streng genommen ungenau – Klausur meint vermutlich richtig)\nb) **richtig**\nc) **richtig**\nd) **falsch** – RP ermöglicht gerade **parallele** Versuche (Simultaneous Engineering)\ne) **falsch** – Phasen: 1. Technologischer Auslöser → 2. Gipfel der überzogenen Erwartungen → 3. Tal der Enttäuschungen → 4. **Pfad der Erleuchtung** → 5. Plateau der Produktivität",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Richtig/Falsch",
+   "quelle": "📘 ergänzt / ⚠️ (a)",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 19,
+   "vl": 1,
+   "kurz": "4D-Druck",
+   "frage": "Wird die zeitliche Veränderung der Bauteileigenschaften als „4D“ bezeichnet?",
+   "antwort": "**Richtig.** 4D-Druck = 3D-gedruckte Bauteile, die ihre Form/Eigenschaften **über die Zeit** durch einen Stimulus (Wärme, Feuchte, Licht, pH) verändern (z. B. Formgedächtnispolymere, Hydrogele).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Richtig/Falsch",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 20,
+   "vl": 1,
+   "kurz": "R/F: Werkstoffe allgemein",
+   "frage": "Richtig oder falsch?\na) Titanlegierungen werden bei additiven Verfahren kaum verwendet.\nb) Verbundwerkstoffe sind für den 3D-Druck nicht geeignet.",
+   "antwort": "a) **falsch** – Ti6Al4V ist einer der wichtigsten AM-Werkstoffe (Luftfahrt, Medizin). · b) **falsch** – z. B. kohlenstofffaserverstärkte Filamente (Kurz-/Endlosfaser), gefüllte Harze, Metall-Matrix-Verbunde.",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Richtig/Falsch",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 21,
+   "vl": 2,
+   "kurz": "Erzeugung von 3D-Geometriedaten",
+   "frage": "Nennen Sie 2 Möglichkeiten, 3D-Geometriedaten für den Pre-Process zu erzeugen.",
+   "antwort": "1. **CAD-Konstruktion** (Volumen-/Flächenmodell) · 2. **3D-Digitalisierung / Reverse Engineering** (3D-Scanner: Streifenlicht, Laser, Fotogrammetrie) · 3. **Medizinische Bildgebung** (CT, MRT → Segmentierung)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (2)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 22,
+   "vl": 2,
+   "kurz": "Die 3 Schritte des Pre-Process",
+   "frage": "Aus welchen drei Schritten/Phasen besteht der Pre-Process?",
+   "antwort": "1. **Datenaufbereitung:** CAD → STL/AMF, Prüfung und **Reparatur** der Daten\n2. **Bauvorbereitung (Build Preparation):** **Orientierung, Positionierung/Nesting, Stützstrukturen**\n3. **Slicing:** Zerlegen in Schichten + **Bahn-/Pfadgenerierung**, Zuweisung der Prozessparameter → Maschinencode",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "⚠️ unsicher (Benennung der Folien prüfen)",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 23,
+   "vl": 2,
+   "kurz": "Was ist Slicing?",
+   "frage": "Was versteht man unter „Slicen“? (MC: Was macht der Slicer?)",
+   "antwort": "Das „**Schneiden“ eines 3D-Datensatzes in einzelne Schichten** (ML). MC-Antwort: „**Die Erzeugung der Schichtinformationen und Pfadgenerierung**“ bzw. „**unterteilt das Bauteil in druckbare Schichten/Dateien**“.\nFalsche Distraktoren: optimales Platzieren im Bauraum (= Nesting), Fehlerprüfung (= Datenreparatur), Eigenschaftsberechnung, Abtrennen von der Plattform, Delamination.",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Wissen / Multiple Choice",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 24,
+   "vl": 2,
+   "kurz": "Was ist Nesting?",
+   "frage": "Was versteht man unter Nesting? / R/F: „Beim Nesting werden Geometriedaten repariert.“",
+   "antwort": "**Das optimale Packen/Anordnen der Bauteile im virtuellen Bauraum der Maschine.** Die Aussage „Beim Nesting werden Geometriedaten repariert“ ist **falsch** (ML).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Multiple Choice / Richtig/Falsch",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 25,
+   "vl": 2,
+   "kurz": "Konfliktpunkte beim Nesting",
+   "frage": "Nennen Sie 3 Konfliktpunkte (Begriffe) beim Nesting.",
+   "antwort": "Zielkonflikte zwischen:\n1. **Packungsdichte / Bauzeit / Kosten** (möglichst viele Teile, geringe Bauhöhe)\n2. **Bauteilqualität / Oberfläche** (Orientierung → Treppenstufeneffekt, Anisotropie)\n3. **Stützstrukturen** (Menge, Nacharbeit) und **Wärmehaushalt/Verzug** (zu dichte Packung → Wärmestau)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "⚠️ unsicher",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 26,
+   "vl": 2,
+   "kurz": "Bedeutung STL und AMF",
+   "frage": "Wofür stehen die Abkürzungen STL und AMF?",
+   "antwort": "- **STL:** **Standard Tessellation Language** (auch: Standard Triangulation Language; ursprünglich von „**STereoLithography**“) – Oberfläche als Netz aus Dreiecken (Eckpunkte + Normalenvektor).\n- **AMF:** **Additive Manufacturing File Format** (XML-basiert, ISO/ASTM 52915).",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 27,
+   "vl": 2,
+   "kurz": "Vorteile STL",
+   "frage": "Nennen Sie 3 Vorteile des STL-Formats.",
+   "antwort": "1. **De-facto-Industriestandard** – von nahezu allen CAD-Systemen und AM-Anlagen unterstützt · 2. **Einfache Datenstruktur** (nur Dreiecke) · 3. **Einfaches, robustes Slicing** (Schnitt Ebene–Dreieck trivial) · 4. Neutral/herstellerunabhängig",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 28,
+   "vl": 2,
+   "kurz": "Nachteile STL",
+   "frage": "Nennen Sie 3 Nachteile des STL-Formats.",
+   "antwort": "1. **Nur Näherung** der Geometrie (Facettierung → Approximations-/Sehnenfehler) · 2. **Keine Zusatzinformationen:** keine Farbe, Material, Toleranzen, Einheiten · 3. **Redundante Daten** (jeder Eckpunkt mehrfach gespeichert) → große Dateien bei hoher Auflösung · 4. **Fehleranfällig** (Löcher, falsche Normalen), keine Topologieinformation",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 29,
+   "vl": 2,
+   "kurz": "Alternativen zum STL-Format",
+   "frage": "Nennen Sie (3–4) Alternativen/Ersatzformate für STL und deren Bedeutung.",
+   "antwort": "- **AMF** – Additive Manufacturing File Format\n- **3MF** – 3D Manufacturing Format\n- **OBJ** – Wavefront Object (mit Farbe/Textur)\n- **PLY** – Polygon File Format (Stanford)\n- **VRML** – Virtual Reality Modeling Language\n- **STEP** – Standard for the Exchange of Product Model Data (exakte CAD-Geometrie)\n- Schichtformate: **CLI** (Common Layer Interface), **SLC**",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Aufzählung (3–4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 30,
+   "vl": 2,
+   "kurz": "Approximationsfehler (Skizze)",
+   "frage": "Skizzieren Sie einen Approximationsfehler im STL-Format.",
+   "antwort": "Gekrümmte Fläche (z. B. Kreis/Zylinder) wird durch **ebene Dreiecke/Polygonsehnen** angenähert. Der Abstand zwischen Sehne und tatsächlicher Kontur = **Sehnenfehler (chordal deviation)**.\n```\n      _.-‾‾‾‾-._        ← Sollkontur (Kreisbogen)\n    /‾‾‾‾‾‾‾‾‾‾‾‾\\      ← Sehnen des Polygons (STL-Facetten)\n   |   ↕ Sehnen-  |\n   |     fehler   |\n```\nMehr Dreiecke → kleinerer Fehler, aber größere Datei.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Skizze",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 31,
+   "vl": 2,
+   "kurz": "Weitere STL-Fehlerarten (Skizze)",
+   "frage": "Nennen und skizzieren Sie 3 weitere Fehlerarten in STL-Dateien.",
+   "antwort": "1. **Löcher/Lücken** – fehlende Dreiecke, Netz nicht geschlossen (nicht „wasserdicht“)\n2. **Invertierte/falsche Normalen** – Normalenvektor zeigt nach innen\n3. **Überlappende / sich durchdringende Dreiecke** (Selbstdurchdringung)\n4. **Doppelte Dreiecke**\n5. **Nicht-mannigfaltige Kanten** – eine Kante gehört zu mehr als 2 Dreiecken\n6. **Verletzung der Eckpunkt-Regel** (T-Stoß: Eckpunkt liegt auf Kante eines Nachbardreiecks) → Spalte\n7. **Degenerierte Dreiecke** (Fläche ≈ 0)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Skizze / Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 32,
+   "vl": 2,
+   "kurz": "R/F: STL & AMF",
+   "frage": "Richtig oder falsch?\na) Das STL-Format enthält keine Toleranzen der Bauteile.\nb) Das STL-Format enthält Informationen über Toleranzen und Farbe.\nc) Das STL-Format ist keine Näherung und bildet eine Geometrie exakt ab.\nd) AMF beschreibt Bauteile vollständig.",
+   "antwort": "a) **richtig** (ML) · b) **falsch** · c) **falsch**\nd) ⚠️ AMF enthält deutlich mehr als STL (**Farbe, Material, Einheiten, gekrümmte Dreiecke, Gitter, Metadaten**). Ob „vollständig“ als richtig gilt, hängt von der Folienaussage ab – Toleranzen/Fertigungsinformationen fehlen weiterhin → tendenziell **falsch**, mit Folien prüfen.",
+   "neu": 5,
+   "ges": 5,
+   "typ": "Richtig/Falsch",
+   "quelle": "✅ ML (a) / 📘 ergänzt / ⚠️ (d)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 33,
+   "vl": 2,
+   "kurz": "Treppenstufeneffekt – Ursache",
+   "frage": "Wodurch entsteht der Treppenstufeneffekt, und wie kann er vermieden/reduziert werden?",
+   "antwort": "Durch das **„Slicing“ der CAD-Geometrie** – schräge/gekrümmte Flächen werden durch diskrete Schichten endlicher Dicke angenähert (ML).\nReduzieren: **geringere Schichtdicke** (adaptive Schichtdicke), **günstige Bauteilorientierung** (kritische Flächen parallel/senkrecht zur Aufbaurichtung), **Nachbearbeitung** (Schleifen, Strahlen, Glätten).\nFalsch: NC-Steuerungsfehler, fräsende Nachbearbeitung, thermischer Verzug.",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Multiple Choice / Wissen",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 34,
+   "vl": 3,
+   "kurz": "Grundlegende Restriktionen",
+   "frage": "Nennen Sie 2 grundlegende Restriktionen der additiven Fertigung.",
+   "antwort": "1. **Schichtweiser Aufbau** → Abhängigkeit von der **Aufbaurichtung** (Treppenstufen, Anisotropie, Überhänge) · 2. **Verfahrens-/Anlagenbedingte Restriktionen** (Bauraumgröße, minimale Strukturgröße/Auflösung, Pulver-/Supportentfernung, thermische Effekte). → Folienbegriffe prüfen.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (2)",
+   "quelle": "⚠️ unsicher",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 35,
+   "vl": 3,
+   "kurz": "Restriktionen aufzählen",
+   "frage": "Nennen Sie 7 Restriktionen (Design Rules) der additiven Fertigung.",
+   "antwort": "1. **Bohrungen** (Orientierung & Durchmesser) · 2. **Überhänge / Stützstrukturen** · 3. **Treppenstufeneffekt** · 4. **Masseanhäufungen** · 5. **Gewinde** · 6. **Bauraumgrenze** · 7. **Eingeschlossenes Pulver/Harz** (Entfernungsöffnungen) · 8. **Kanten/Ecken** (Radien) · 9. **Spaltmaße bei beweglichen Teilen** · 10. **Mindestwandstärke / minimale Strukturgröße** · 11. Große ebene Flächen (Verzug/Curling)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (7)",
+   "quelle": "📘 ergänzt (aus ML-Tabelle + Protokollbildern)",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 36,
+   "vl": 3,
+   "kurz": "Design Rule: Bohrungen (Orientierung)",
+   "frage": "Bild: schräge bzw. waagerechte (quer zur Aufbaurichtung liegende) Bohrung mit Treppenstufen am Rand. Problem? Optimierung?",
+   "antwort": "**Problem:** Bohrung liegt **quer/schräg zur Aufbaurichtung** → Treppenstufen, unrunde Bohrung, ggf. Stützmaterial im Inneren nötig.\n**Optimierung:** Bohrung **parallel zur Aufbaurichtung (z-Achse)** ausrichten (senkrecht durch die Schichten). Alternativ kleinere Schichtdicke oder Bohrung tropfenförmig/selbsttragend gestalten bzw. nachbohren.\n**Verfahren:** alle Schichtverfahren (SLM, SLS, FFF, SLA).",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Design Rule",
+   "quelle": "✅ ML (Bild)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 37,
+   "vl": 3,
+   "kurz": "Design Rule: Bohrungsdurchmesser vs. Schichtstärke",
+   "frage": "Bild: Querbohrung mit Kreuzprofil, wenige dicke Schichten (Schichtstärke markiert). Problem? Günstig?",
+   "antwort": "**Problem:** **Schichtstärke zu groß im Verhältnis zum Bohrungs-/Konturdetail** → Kontur wird grob abgebildet. **Günstig:** **geringere Schichtstärke** (mehr, dünnere Schichten) bzw. Detail größer gestalten / Orientierung ändern. **Verfahren:** alle Schichtverfahren.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Design Rule",
+   "quelle": "📘 ergänzt (Protokollbild)",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 38,
+   "vl": 3,
+   "kurz": "Design Rule: Stützmaterial / Überhang",
+   "frage": "Bild: Überhang (waagerechte Fläche), darunter schraffiertes Stützmaterial. Problem? Wie können Stützstrukturen vermieden werden (2 Zeichnungen)?",
+   "antwort": "**Problem:** Überhang benötigt **Stützstrukturen** (Material, Bauzeit, Nacharbeit, schlechte Oberfläche).\n**Optimierung (2 Skizzen):**\n1. **Fase** mit Winkel **> 45°** zur Horizontalen (selbsttragend)\n2. **Radius** (Hohlkehle) unter dem Überhang\nAußerdem: Bauteil umorientieren.\n**Verfahren:** **SLM**, FFF, SLA (nicht SLS – dort trägt das Pulverbett).",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Design Rule",
+   "quelle": "✅ ML (Bild)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 39,
+   "vl": 3,
+   "kurz": "Design Rule: Treppenstufeneffekt",
+   "frage": "Bild: Bauteil mit Radien R1, R2, R3 (R3 > R1 > R2), schräge Fläche quer zur Aufbaurichtung → Stufen. Problem? Günstig?",
+   "antwort": "**Problem:** **Treppenstufeneffekt** auf schrägen/gekrümmten Flächen. **Günstig:** Bauteil so **orientieren/kippen**, dass die kritische (schräge) Fläche **parallel zur Aufbaurichtung** liegt → Schichten verlaufen senkrecht zur Fläche, Stufen verschwinden. **Verfahren:** alle Schichtverfahren.",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Design Rule",
+   "quelle": "✅ ML (Bild)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 40,
+   "vl": 3,
+   "kurz": "Design Rule: Masseanhäufung",
+   "frage": "Bild: massiver, dicker Winkel-/L-Querschnitt. Problem? Günstig?",
+   "antwort": "**Problem:** **Masseanhäufung** → Wärmestau, **Eigenspannungen, Verzug**, Einfallstellen, lange Bauzeit, hoher Materialverbrauch. **Günstig:** **gleichmäßige, dünne Wandstärken** (Schalenbauweise, ausgehöhlt, ggf. Gitterstruktur innen) – siehe ML-Skizze: Winkel als dünnwandiges Profil. **Verfahren:** SLM, SLS, FFF (thermische Verfahren).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Design Rule",
+   "quelle": "✅ ML (Bild)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 41,
+   "vl": 3,
+   "kurz": "Design Rule: Gewinde",
+   "frage": "Bild: Gewinde mit spitzem (scharfkantigem) Profil. Problem? Günstig?",
+   "antwort": "**Problem:** Spitzes Gewindeprofil ist **nicht maßhaltig/fein genug darstellbar** (Auflösung, Treppenstufen, Überhänge). **Günstig:** **gerundetes Gewindeprofil (Rundgewinde)** mit großen Radien, bzw. Gewinde nachträglich schneiden/Gewindeeinsätze. **Verfahren:** alle Schichtverfahren.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Design Rule",
+   "quelle": "✅ ML (Bild)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 42,
+   "vl": 3,
+   "kurz": "Design Rule: Eingeschlossenes Pulver / Hohlräume",
+   "frage": "Bild: geschlossener Hohlkörper, in dem Pulverkörner eingeschlossen sind. Problem? Günstig?",
+   "antwort": "**Problem:** **Eingeschlossenes Pulver** (bzw. Harz) kann nicht entfernt werden. **Günstig:** **Pulverentfernungsöffnungen** (mind. 2, ausreichend groß) vorsehen oder Hohlraum vermeiden. **Verfahren:** **SLM, SLS, Binder Jetting** (bei SLA: Harzablauföffnungen).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Design Rule",
+   "quelle": "📘 ergänzt (Protokollbild)",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 43,
+   "vl": 3,
+   "kurz": "Design Rule: Bauraumgrenze",
+   "frage": "Bild: Bauteil ist breiter als der Bauraum (Bauraumgrenze markiert). Problem? Günstig?",
+   "antwort": "**Problem:** **Bauteil größer als Bauraum.** **Günstig:** Bauteil **teilen/segmentieren** (mit Fügegeometrie, z. B. Stufe/Überlappung, Schwalbenschwanz) und anschließend fügen (Kleben/Schweißen) oder Bauteil diagonal/umorientiert platzieren. **Verfahren:** alle Verfahren.",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Design Rule",
+   "quelle": "📘 ergänzt (Protokollbild)",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 44,
+   "vl": 3,
+   "kurz": "Design Rule: Ecken / Kanten (Schubgelenk)",
+   "frage": "Bild: scharfe Innenecke (in-situ gefertigtes Gelenk), günstige Variante mit Radien/Fase. Problem? Günstig?",
+   "antwort": "**Problem:** **Scharfe Ecken/Kanten** → Kerbwirkung, Überhang an der Ecke, Pulver lässt sich im Spalt schlecht entfernen. **Günstig:** Ecken mit **Radius bzw. Fase (≥ 45°)** gestalten, Spalt gleichmäßig. **Verfahren:** SLS/SLM (in-situ bewegliche Baugruppen).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Design Rule",
+   "quelle": "📘 ergänzt (Protokollbild)",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 45,
+   "vl": 3,
+   "kurz": "Design Rule: Spaltmaß / Rillen zur Pulverentfernung",
+   "frage": "Bild: Schubgelenk, Welle in Hülse mit engem, glattem Spalt; günstig: Spalt mit Rillen. Problem? Günstig?",
+   "antwort": "**Problem:** **Zu enger Spalt** bei beweglichen Teilen → Pulver versintert/lässt sich nicht entfernen, Teile verkleben. **Günstig:** **ausreichendes Spaltmaß** und **Rillen/Nuten zur Pulverentfernung**. **Verfahren:** **SLS** (Pulverbett, in-situ-Gelenke).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Design Rule",
+   "quelle": "📘 ergänzt (Protokollbild)",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 46,
+   "vl": 3,
+   "kurz": "Curling-Effekt vermeiden",
+   "frage": "Was versteht man unter Curling, und wie lässt es sich vermeiden?",
+   "antwort": "**Curling** = **Aufbiegen/Hochrollen der Bauteilränder bzw. unteren Schichten** durch **thermische Schrumpfung** der frisch verfestigten, oberen Schicht auf der kälteren darunterliegenden Schicht (Eigenspannungen).\n**Vermeidung:** Bauraum/Plattform **vorheizen** · **Stützstrukturen/Verankerung** auf der Bauplattform · **Scanstrategie** (Inseln, kurze Vektoren) · **große ebene Querschnitte vermeiden** bzw. Bauteil schräg orientieren · Abkühlraten verringern.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen / Skizze",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 47,
+   "vl": 4,
+   "kurz": "Vorteile pulverbettbasierter Verfahren",
+   "frage": "Nennen Sie 4 Vorteile pulverbettbasierter Verfahren (SLM/SLS).",
+   "antwort": "1. **Hohe Gestaltungsfreiheit** (filigrane, innere Strukturen) · 2. **Seriennahe mechanische Eigenschaften** / hohe Dichte (SLM > 99 %) · 3. **SLS: keine Stützstrukturen** (Pulverbett stützt) → **3D-Nesting**, viele Teile gleichzeitig · 4. **Großes Werkstoffspektrum** (Metalle, Polymere) · 5. Nicht verfestigtes **Pulver teilweise wiederverwendbar** · 6. Gute Detailauflösung",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 48,
+   "vl": 4,
+   "kurz": "Prozessparameter SLM",
+   "frage": "Nennen Sie (3–4) wichtige Prozessparameter beim SLM.",
+   "antwort": "**Laserleistung** · **Scangeschwindigkeit** · **Schichtdicke** (Pulverschicht) · **Strahl-/Fokusdurchmesser** · **Spurabstand (Dichte der Scanlinien/Hatch)** · Lasertyp · (Scanstrategie, Vorheiztemperatur)",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Aufzählung (3–4)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 49,
+   "vl": 4,
+   "kurz": "Materialparameter SLM / Pulvereigenschaften",
+   "frage": "Nennen Sie 4 Materialparameter beim SLM bzw. 4 wichtige Pulvereigenschaften.",
+   "antwort": "**Pulverzusammensetzung** · **Schüttverhalten / Fließfähigkeit** · **Teilchenform** · **Partikelgrößenverteilung** · **Packungsdichte / Schüttdichte** · (Reinheit, Feuchte, Oxidgehalt)",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Aufzählung (4)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 50,
+   "vl": 4,
+   "kurz": "Anforderungen an Metallpulver",
+   "frage": "Nennen Sie 3 Anforderungen/Kriterien an Metallpulver für den SLM/SLS-Prozess.",
+   "antwort": "1. **Möglichst runde (sphärische) Kornform** · 2. **Enge Partikelgrößenverteilung** · 3. **Möglichst geringe durchschnittliche Partikelgröße** (je 1 P)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 51,
+   "vl": 4,
+   "kurz": "Gemahlenes Pulver ungeeignet",
+   "frage": "Warum ist gemahlenes Pulver nicht direkt für SLM geeignet?",
+   "antwort": "Mahlen erzeugt **unregelmäßige, kantige/splittrige Partikel** mit breiter Größenverteilung → **schlechte Fließfähigkeit**, **geringe Schütt-/Packungsdichte**, **ungleichmäßiger Pulverauftrag** → Poren, schlechte Bauteildichte. (Ggf. Verunreinigung/Kaltverfestigung durch Mahlen.) Es müsste erst sphärodisiert werden.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 52,
+   "vl": 4,
+   "kurz": "Verfahren zur Pulverherstellung",
+   "frage": "Nennen Sie zwei Verfahren zur Herstellung von Metallpulver (voll ausgeschrieben).",
+   "antwort": "**Gasverdüsung** · **Plasmaverdüsung** · **EIGA-Verfahren** = **Electrode Induction Melting Gas Atomization** (tiegelfreies Induktionsschmelzen einer rotierenden Elektrode + Gasverdüsung, v. a. für Titan) · (Wasserverdüsung, PREP = Plasma Rotating Electrode Process)",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Aufzählung (2, voll ausgeschrieben)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 53,
+   "vl": 4,
+   "kurz": "Grundsätzliche Methoden der Pulverproduktion",
+   "frage": "Nennen Sie 4 grundsätzliche Methoden der Pulverproduktion.",
+   "antwort": "1. **Mechanisch** (Mahlen, Zerkleinern) · 2. **Verdüsen** aus der Schmelze (Gas-, Wasser-, Plasmaverdüsung, EIGA) · 3. **Chemisch** (Reduktion von Oxiden, Fällung, Zersetzung z. B. Carbonylverfahren) · 4. **Elektrolytisch** (Abscheidung)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 54,
+   "vl": 4,
+   "kurz": "EIGA-Bild erkennen",
+   "frage": "Woran erkennt man das EIGA-Verfahren in einer Skizze, und wie heißt es?",
+   "antwort": "**Electrode Induction Melting Gas Atomization:** Ein **rotierender Metallstab (Elektrode)** wird von oben in eine **Induktionsspule** abgesenkt und **tiegelfrei** abgeschmolzen; der Schmelzstrahl tropft in eine **Gasdüse** und wird mit Inertgas (Argon) zu sphärischen Partikeln verdüst, die im Verdüsungsturm erstarren. Vorteil: keine Tiegelkontamination → reaktive Werkstoffe (Ti).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Bild erkennen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 55,
+   "vl": 4,
+   "kurz": "Pulveranforderungen: Oberflächenspannung & Benetzbarkeit",
+   "frage": "Nennen Sie 3 Anforderungen an Pulver bezüglich der Oberflächenspannung und Benetzbarkeit.",
+   "antwort": "1. **Gute Benetzung** der Schmelze auf der darunterliegenden Schicht / den Nachbarpartikeln (kleiner Kontaktwinkel) → gute Schichtanbindung · 2. **Geringe Oberflächenspannung / Oxidfreiheit** der Partikeloberfläche (Oxidschichten verschlechtern Benetzung) · 3. **Vermeidung des Balling-Effekts** (Schmelze zerfällt sonst zu Kugeln) · ggf. trockene, saubere Oberflächen (Feuchte vermeiden).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3)",
+   "quelle": "⚠️ unsicher",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 56,
+   "vl": 4,
+   "kurz": "Lasertypen beim SLM",
+   "frage": "Nennen Sie zwei Lasertypen, die beim SLM verwendet werden.",
+   "antwort": "**Nd:YAG-Laser** · **CO₂-Laser** · **Faserlaser** (heute Standard, Yb-Faserlaser ~1070 nm)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (2)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 57,
+   "vl": 4,
+   "kurz": "Metalle für SLM",
+   "frage": "Nennen Sie 4 Metalle bzw. Legierungen, die mit SLM verarbeitet werden können.",
+   "antwort": "**Titan(legierungen)** · **Nickel(basislegierungen)** · **Aluminium(legierungen)** · **Magnesium(legierungen)** · **Stähle** · **Edelmetalle** · (Kobalt-Chrom)",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Aufzählung (4) / MC",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 58,
+   "vl": 4,
+   "kurz": "Rakel-/Klingensysteme",
+   "frage": "Nennen Sie die zwei unterschiedlichen Klingensysteme (Rakelsysteme). R/F: „Eine HSS-Klinge ermöglicht filigranere Strukturen.“",
+   "antwort": "**Starre** und **flexible** Klingensysteme (ML: keine Beispiele wie HSS gefragt). Starr: HSS, Keramik – exakter Auftrag, aber Kollisionsgefahr mit verzogenen Bauteilen; flexibel: Gummi, Bürste, Carbonfaser – weicht aus, schont filigrane Strukturen.\nAussage „HSS-Klinge ermöglicht filigranere Strukturen“: **falsch** (ML).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (2) / R/F",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 59,
+   "vl": 4,
+   "kurz": "Schutzgas beim SLM",
+   "frage": "Wofür wird Schutzgas beim SLM verwendet? Welches Gas für Titanlegierungen? R/F: „Beim SLM benötigt man Schutzgas.“",
+   "antwort": "Schutzgas **verhindert Oxidation/Reaktion** der Schmelze mit Sauerstoff/Stickstoff und **transportiert Schmauch und Spritzer** ab (Gasstrom über das Pulverbett, schützt Laserfenster). Für **Titan: Argon** (Stickstoff würde mit Ti Nitride bilden). Aussage: **richtig**.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen / MC / R/F",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 60,
+   "vl": 4,
+   "kurz": "Linienenergie zu niedrig / zu hoch",
+   "frage": "Was passiert bei zu niedriger bzw. zu hoher Linienenergie?",
+   "antwort": "Linienenergie **E_L = P / v** (Laserleistung / Scangeschwindigkeit); Volumenenergiedichte E_V = P / (v · h · d).\n- **Zu niedrig:** Pulver **nicht vollständig aufgeschmolzen** → **Bindefehler (lack of fusion)**, unregelmäßige Poren, schlechte Schichtanbindung, **Balling**, geringe Dichte/Festigkeit.\n- **Zu hoch:** **Überhitzung/Verdampfung** → **Keyhole-Poren**, Spritzer, breite/instabile Schmelzbahn, hohe **Eigenspannungen/Verzug**, schlechte Maßhaltigkeit und Oberfläche.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 61,
+   "vl": 4,
+   "kurz": "Dicke Schichten beim SLM",
+   "frage": "Was ist beim Energieeintrag bei dicken Schichten im SLM zu beachten?",
+   "antwort": "Dicke Schichten benötigen einen **höheren Energieeintrag** (mehr Leistung / langsamer scannen), damit die Schicht **vollständig durchgeschmolzen und mit der darunterliegenden Schicht verbunden** wird – sonst Bindefehler. Vorteil: höhere Aufbaurate; Nachteil: stärkerer **Treppenstufeneffekt**, gröbere Auflösung, höherer Wärmeeintrag (Eigenspannungen).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "⚠️ unsicher (Frage im Protokoll unscharf)",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 62,
+   "vl": 4,
+   "kurz": "Scanvektorstrategien",
+   "frage": "Nennen Sie 3 Scanvektorstrategien.",
+   "antwort": "1. **Mäander / bidirektional (Zickzack)** · 2. **Unidirektional** · 3. **Streifen (Stripes)** · 4. **Schachbrett / Inseln (Chessboard/Island)** · 5. **Rotation** der Scanrichtung von Schicht zu Schicht (z. B. 67°) · 6. **Kontur + Hatch** (Hülle-Kern-Strategie)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 63,
+   "vl": 4,
+   "kurz": "R/F: Stützstrukturen beim SLM/SLS",
+   "frage": "Richtig oder falsch?\na) SLS braucht keine Stützstrukturen.\nb) Das SLM-Verfahren benötigt Stützstrukturen.\nc) Stützstrukturen beim SLM dienen (u. a.) der Wärmeabfuhr / Temperaturregelung.\nd) MC „Stützstrukturen sind bei SLM nicht notwendig / ohne Ausnahme bei jedem Verfahren notwendig / veraltet“\ne) MC: Stützstrukturen …",
+   "antwort": "a) **richtig** (ML) · b) **richtig** · c) **richtig** (Wärmeabfuhr, Verankerung gegen Verzug/Eigenspannungen, Abstützung von Überhängen)\ne) MC-Lösung (ML): „**Sollten nach Möglichkeit vermieden werden.**“",
+   "neu": 5,
+   "ges": 5,
+   "typ": "Richtig/Falsch / MC",
+   "quelle": "✅ ML (a, e) / 📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 64,
+   "vl": 4,
+   "kurz": "R/F: Pulverrückgewinnung & Kosten SLM",
+   "frage": "Richtig oder falsch?\na) Das Pulver kann bei SLM vollständig zurückgewonnen werden.\nb) Bei SLM sind (nur) 50 % des Materials wiederverwendbar.\nc) Ein Großteil der Kosten beim SLM sind direkte Materialkosten / Hauptkosten entstehen durch Material.",
+   "antwort": "a) **falsch** (ML) – Pulver altert/oxidiert, Spritzer, Verluste beim Sieben · b) ⚠️ vermutlich **falsch** – nicht verschmolzenes Pulver ist nach Sieben überwiegend wiederverwendbar; exakte Folienaussage prüfen · c) **falsch** (ML) – den Großteil machen **Maschinen-/Anlagenkosten (Maschinenstundensatz)** aus.",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Richtig/Falsch",
+   "quelle": "✅ ML (a, c) / ⚠️ (b)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 65,
+   "vl": 4,
+   "kurz": "R/F: SLM-Werkstoffe & Pulver",
+   "frage": "Richtig oder falsch?\na) Mittels SLM können nur schweißbare Werkstoffe verarbeitet werden.\nb) Beim Lasersintern wird der Werkstoff vollständig aufgeschmolzen.\nc) Mittels Plasmaverdüsung wird Pulver hergestellt.",
+   "antwort": "a) ⚠️ **richtig** (SLM ist ein Mikroschweißprozess – Faustregel „schweißbare Legierungen sind SLM-geeignet“; Folienformulierung prüfen) · b) **falsch** – Sintern = Verbinden **ohne vollständiges** Aufschmelzen (vollständig aufgeschmolzen wird beim SLM) · c) **richtig**",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Richtig/Falsch",
+   "quelle": "📘 ergänzt / ⚠️ (a)",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 66,
+   "vl": 4,
+   "kurz": "Alterung beim Selektiven Lasersintern",
+   "frage": "Wodurch wird die Alterung (des Kunststoffpulvers) beim selektiven Lasersintern erzeugt?",
+   "antwort": "**Durch die hohe Prozesstemperatur.** Das Pulver (z. B. PA12) liegt stundenlang knapp unter der Schmelztemperatur → Nachkondensation, Molekulargewichtsanstieg, Oxidation/Vergilbung → schlechtere Fließ-/Schmelzeigenschaften („Orangenhaut“). Deshalb Mischung mit Neupulver (Auffrischrate).\nFalsch: Prozessgas, Laserwellenlänge, aktive Kühlung.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Multiple Choice",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 67,
+   "vl": 4,
+   "kurz": "Definition Sintern",
+   "frage": "Definieren Sie Sintern im Zusammenhang mit dem selektiven Lasersintern.",
+   "antwort": "**Verbinden/Verdichten von Pulverpartikeln durch Wärmeeinwirkung unterhalb der (vollständigen) Schmelztemperatur** bzw. durch nur oberflächliches/teilweises Anschmelzen. Triebkraft ist die **Verringerung der Oberflächenenergie**; die Partikel bilden **Sinterhälse** über Diffusions- und Fließvorgänge. Beim SLS erfolgt das lokal durch den Laser.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 68,
+   "vl": 4,
+   "kurz": "Warum hohe Temperaturen beim Sintern",
+   "frage": "Warum werden beim Sintern hohe Temperaturen benötigt?",
+   "antwort": "Die Transportmechanismen (**Diffusion** über Oberfläche, Korngrenzen, Volumen; viskoses Fließen) sind **thermisch aktiviert** (Arrhenius-Abhängigkeit, D = D₀·exp(−Q/RT)). Nur bei hohen Temperaturen (typ. > 0,5–0,8 T_m) laufen sie schnell genug ab, um Sinterhälse und Verdichtung in kurzer Zeit zu erzeugen; bei Polymeren muss die Viskosität ausreichend sinken.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 69,
+   "vl": 4,
+   "kurz": "Arten des selektiven Sinterns",
+   "frage": "Nennen Sie 2 Arten des selektiven Sinterns.",
+   "antwort": "1. **Festphasensintern** (Verbindung durch Diffusion, kein Aufschmelzen) · 2. **Flüssigphasensintern** (eine Komponente/der Binder schmilzt und benetzt die festen Partikel). Alternativ gefragt: **direktes** (Pulver selbst wird gesintert) vs. **indirektes** Lasersintern (Binder-/Polymerbeschichtung wird geschmolzen, danach Entbindern + Ofensintern).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (2)",
+   "quelle": "⚠️ unsicher",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 70,
+   "vl": 4,
+   "kurz": "MC: Sinterprozesse",
+   "frage": "Was gilt bei Sinterprozessen?",
+   "antwort": "**Oberflächen- und Volumentransportmechanismen spielen eine Rolle** (beide müssen betrachtet werden).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Multiple Choice",
+   "quelle": "📘 aus Protokoll",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 71,
+   "vl": 4,
+   "kurz": "Folgen hoher Aufheiz-/Abkühlraten",
+   "frage": "Nennen Sie 4 Folgen hoher Aufheiz- und Abkühlprozesse (SLM).",
+   "antwort": "1. **Eigenspannungen** · 2. **Verzug / Curling** · 3. **Rissbildung** (Heißrisse, Delamination) · 4. **Feines, nicht-gleichgewichtiges Gefüge** (z. B. Martensit bei Ti6Al4V, übersättigte Mischkristalle) · 5. **Gerichtete Erstarrung → Anisotropie** (kolumnare Körner in Aufbaurichtung) · 6. Hohe Härte/geringe Duktilität im Bauzustand → Wärmebehandlung nötig",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 72,
+   "vl": 4,
+   "kurz": "Bedeutung Anisotropie",
+   "frage": "Welche Bedeutung hat Anisotropie für die additive Fertigung?",
+   "antwort": "Durch den schichtweisen Aufbau und die gerichtete Erstarrung sind die **Eigenschaften richtungsabhängig**: In **Aufbaurichtung (z)** meist **geringere Festigkeit/Bruchdehnung** (Schichtgrenzen, Bindefehler), in der xy-Ebene höher. → **Bauteilorientierung muss lastgerecht** gewählt und im Festigkeitsnachweis berücksichtigt werden. Besonders ausgeprägt bei FFF.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 73,
+   "vl": 4,
+   "kurz": "EBM Vor- und Nachteile",
+   "frage": "Nennen Sie je 2 Vor- und Nachteile des Electron Beam Melting (EBM).",
+   "antwort": "- **Vorteile:** hohe **Aufbaurate** (sehr schnelle Strahlablenkung, hohe Leistung) · **hohe Bauraumtemperatur** (Vorheizen ~700 °C) → **geringe Eigenspannungen**, weniger Stützen · **Vakuum** → ideal für reaktive Werkstoffe (Titan)\n- **Nachteile:** nur **elektrisch leitfähige** Werkstoffe · **raue Oberfläche**, gröbere Auflösung · Vakuum nötig (teuer, Abkühlung lang) · vorgesinterter Pulverkuchen schwer zu entfernen · Röntgenstrahlung",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (2+2)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 74,
+   "vl": 4,
+   "kurz": "Bedeutung LMD",
+   "frage": "Wofür steht LMD?",
+   "antwort": "**Laser Metal Deposition** (Laserauftragschweißen; Directed Energy Deposition, DED): Pulver oder Draht wird über eine Düse in ein vom Laser erzeugtes Schmelzbad geführt.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 75,
+   "vl": 4,
+   "kurz": "R/F: DED",
+   "frage": "Beim Directed Energy Deposition Verfahren kann ein Laser verwendet werden.",
+   "antwort": "**Richtig** (Energiequellen: Laser, Elektronenstrahl, Lichtbogen/Plasma).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Richtig/Falsch",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 76,
+   "vl": 4,
+   "kurz": "SLM-Prinzip (Kurzbeschreibung)",
+   "frage": "Beschreiben Sie den Ablauf des SLM-Prozesses.",
+   "antwort": "1. Bauplattform senkt sich um eine Schichtdicke (20–100 µm) · 2. **Rakel/Beschichter** trägt Pulver aus dem Vorratsbehälter auf, Überschuss in Überlaufbehälter · 3. **Laser** wird über **Scanner (Galvo-Spiegel)** und Strahlführungssystem durch das Laserfenster auf das Pulverbett gelenkt und **schmilzt das Pulver vollständig** entlang der Schichtkontur auf · 4. Wiederholung unter **Schutzgas** · 5. Entpulvern, Abtrennen von der Plattform, Supportentfernung, Wärmebehandlung.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "✅ ML (Skizze, s. K-154)",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 77,
+   "vl": 4,
+   "kurz": "SLM vs. SLS",
+   "frage": "Worin unterscheiden sich SLM und SLS?",
+   "antwort": "**SLM:** Metallpulver wird **vollständig aufgeschmolzen**, Stützstrukturen nötig (Wärmeabfuhr, Verankerung), dichte Bauteile. **SLS:** v. a. Kunststoffpulver (PA12), Pulverbett wird knapp unter Schmelz-/Sintertemperatur vorgeheizt, Partikel werden **versintert/angeschmolzen**, **keine Stützen** nötig (Pulverbett trägt), 3D-Nesting möglich.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 78,
+   "vl": 4,
+   "kurz": "Arten von Schäumen",
+   "frage": "Nennen Sie 3 Arten von Schäumen.",
+   "antwort": "**Offenzellige** Schäume · **Geschlossenzellige** Schäume · **Gemischtzellige** Schäume. (Falls nach Strukturen im AM gefragt: stochastische Schäume vs. periodische Gitter-/Lattice-Strukturen vs. TPMS/Gyroid.)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3)",
+   "quelle": "⚠️ unsicher (Kontext unklar)",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 79,
+   "vl": 5,
+   "kurz": "Abkürzungen der Extrusionsverfahren",
+   "frage": "Wofür stehen FFF, FDM, FLM? Nennen Sie 4 Abkürzungen für Extrusionsverfahren.",
+   "antwort": "**FFF** = Fused Filament Fabrication · **FDM** = Fused Deposition Modeling (Markenname Stratasys) · **FLM** = Fused Layer Modeling/Manufacturing (VDI 3405) · **MEX** = Material Extrusion (ISO/ASTM 52900) · (APF = Arburg Plastic Freeforming)",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Wissen / Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 80,
+   "vl": 5,
+   "kurz": "Materialantrieb beim FFF",
+   "frage": "Welcher Materialantrieb wird vorwiegend beim FFF-Verfahren eingesetzt? / Wie wird das Filament angetrieben?",
+   "antwort": "**Rollenantrieb** (Zahnrad-/Andruckrollen, „pinch roller feed system“), angetrieben über Schrittmotor.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 81,
+   "vl": 5,
+   "kurz": "Anforderungen an die Bauplattform",
+   "frage": "Welche zwei Anforderungen werden an die Bauplattform (FFF/FDM) gestellt?",
+   "antwort": "1. **Hohe Adhäsion während der Fertigung** · 2. **Leichtes Ablösen nach der Fertigung**",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Aufzählung (2)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 82,
+   "vl": 5,
+   "kurz": "Vorteile FFF",
+   "frage": "Nennen Sie (2–3) Vorteile des FFF/FLM/FDM-Verfahrens.",
+   "antwort": "1. Aufbringen **großer Volumen und massiver Strukturen in kurzer Zeit** · 2. **Einfache technische Umsetzung** (günstige Anlagen) · 3. Eingesetztes **Material wird vollständig verwendet** · 4. **Verschiedene Materialien**, sogar innerhalb einer Schicht (Mehrdüsen) · 5. Maschinen sind **bürotauglich**",
+   "neu": 5,
+   "ges": 5,
+   "typ": "Aufzählung (2–3)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 83,
+   "vl": 5,
+   "kurz": "Nachteile FFF",
+   "frage": "Nennen Sie (2–3) Nachteile des FFF-Verfahrens.",
+   "antwort": "1. **Strukturen feiner als die Extrusionsbreite** können nicht realisiert werden · 2. Bei Beginn der Extrusion bildet sich materialabhängig ein **sichtbarer Ansatz (Naht)** · 3. **Fäden- oder Kondenswasserbildung** bei einigen Materialien · 4. **Düsen neigen zum Verstopfen** · (5. starke Anisotropie, sichtbare Schichten, Stützen nötig)",
+   "neu": 5,
+   "ges": 5,
+   "typ": "Aufzählung (2–3)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 84,
+   "vl": 5,
+   "kurz": "Kunststoffe / Werkstoffe beim FFF",
+   "frage": "Nennen Sie 4 beim FFF verwendete Kunststoffe/Werkstoffe (Abkürzung genügt).",
+   "antwort": "**PLA**, **ABS**, **PETG**, **PA** (Nylon), **TPU** (flexibel), **PC**, **ASA**, **PEEK/PEI** (Hochleistung), **HIPS/PVA** (Stützmaterial), faserverstärkte Filamente (CF), Metall-gefüllte Filamente.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 85,
+   "vl": 5,
+   "kurz": "R/F & MC: Werkstoffe FFF",
+   "frage": "Richtig oder falsch?\na) Beim FFF wird flüssiges Ausgangsmaterial verwendet.\nb) ABS ist ein thermoplastischer Kunststoff.\nc) ABS ist amorph.\nd) Beim FFF wird ein Kunststoffdraht verarbeitet.\ne) PET ist ein thermoplastischer Kunststoff.\nMC: In der FFF können … verarbeitet werden?",
+   "antwort": "a) **falsch** (ML; festes Filament wird aufgeschmolzen) · b) **richtig** (ML) · c) **richtig** · d) **richtig** · e) **richtig**\nMC (ML): „**Sowohl amorphe als auch teilkristalline Thermoplaste**“ (keine Duroplaste).",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Richtig/Falsch / MC",
+   "quelle": "✅ ML (a, b, MC) / 📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 86,
+   "vl": 5,
+   "kurz": "Hotend: Druckabfall",
+   "frage": "Welches Bauteil ist für den Druckabfall im Hotend verantwortlich?",
+   "antwort": "Die **Düse** (Düsenspitze/Verengung mit kleinem Durchmesser) – dort tritt der größte Strömungswiderstand und damit der Hauptdruckabfall auf.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 87,
+   "vl": 5,
+   "kurz": "MC: Hotend",
+   "frage": "Was ist richtig für das Hotend eines FFF-Druckers?\n- Wird eingeteilt in Einlaufbereich, Mischungszone, Kalibrierzone\n- Bereiche werden mit Lüftern oder Wasserkühlung gekühlt / muss an manchen Stellen gekühlt werden\n- Wird immer aus Bronze gefertigt (weniger Anhaften)\n- Hat immer einen Materialdurchsatz- oder Temperaturmesser",
+   "antwort": "„Immer Bronze“ und „immer Durchsatzmesser“ sind sicher **falsch** (Signalwort „immer“). Wahrscheinlich gemeint: **„Wird eingeteilt in Einlauf-, Misch-/Schmelz- und Kalibrierzone“** (Analogie zum Extruder; Kalibrierzone = Düse). Technisch ist aber auch die Kühlung des Einlaufbereichs (Heatbreak/Kühlkörper mit Lüfter) korrekt → **mit Folien klären**, welche Option als richtig gilt.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Multiple Choice",
+   "quelle": "⚠️ unsicher",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 88,
+   "vl": 5,
+   "kurz": "Bowden-Extruder: Nachteile",
+   "frage": "Nennen Sie 3 Nachteile des Bowden-Extruders.",
+   "antwort": "1. **Lange Strecke zwischen Antrieb und Düse** → Spiel/Federwirkung, **verzögerte Förderung** · 2. **Retraction schwieriger** (größere Rückzugswege, mehr Stringing) · 3. **Ungeeignet für flexible Filamente** (TPU knickt/staucht im Schlauch) · 4. Höhere Reibung → höhere Förderkräfte, ungenauere Extrusion",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 89,
+   "vl": 5,
+   "kurz": "Direkt-Extruder: Vorteile",
+   "frage": "Nennen Sie 3 Vorteile des Direkt-Extruders.",
+   "antwort": "1. **Präzise, direkte Materialförderung** (kurzer Weg Antrieb–Düse) · 2. **Flexible Filamente** (TPU) druckbar · 3. **Kurze Retraction** → weniger Fädenziehen · 4. Höhere Vorschubkraft möglich, bessere Kontrolle bei abrasiven/gefüllten Materialien\n(Nachteil: höhere bewegte Masse am Druckkopf → geringere Druckgeschwindigkeit.)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 90,
+   "vl": 5,
+   "kurz": "FFF nicht in Büroräumen?",
+   "frage": "Warum sollte man FFF-Drucker nicht (unbelüftet) in Büroräumen betreiben?",
+   "antwort": "Beim Aufschmelzen entstehen **Emissionen: ultrafeine Partikel (UFP)** und **flüchtige organische Verbindungen (VOC)**, z. B. **Styrol bei ABS**, Caprolactam bei PA → gesundheitsbedenklich, Geruch. Daher Lüftung/Einhausung mit Filter. (Hinweis: ML nennt „bürotauglich“ als Vorteil – gemeint ist die Größe/einfache Bedienung, nicht die Emissionsfreiheit.)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 91,
+   "vl": 5,
+   "kurz": "Filamentmetalldruck",
+   "frage": "Wie funktioniert der Filamentmetalldruck, und welcher Nachteil besteht?",
+   "antwort": "Filament aus **Metallpulver in Polymerbinder** wird per FFF zu einem **Grünling** gedruckt → **Entbindern** (chemisch/thermisch) → **Sintern im Ofen** (Ofennachbehandlung) zum Metallbauteil.\n**Nachteile:** starke **Schwindung beim Sintern** (~15–20 %) → Maßhaltigkeit, **Restporosität** (geringere Festigkeit), **lange Prozesskette** (Entbindern + Sintern), Größen-/Wandstärkenbegrenzung.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 92,
+   "vl": 5,
+   "kurz": "FFF-Prinzip",
+   "frage": "Beschreiben Sie das FFF-Prinzip und seine Hauptkomponenten.",
+   "antwort": "**Filament** wird von der **Fördereinheit/Extruder (Rollenantrieb)** in das **Hotend** (Schmelzkammer, „liquifier chamber“) gefördert, aufgeschmolzen und durch die **Düse** strangförmig auf die **Bauplattform** abgelegt. Der Druckkopf verfährt in x-y, die Plattform in z (schichtweise). Komponenten (ML): **Plattform, Bauteil, Hotend, Fördereinheit/Extruder, Filament, Düse.**",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 93,
+   "vl": 5,
+   "kurz": "FLM/FDM: je ein Vor- und Nachteil (Kurzform)",
+   "frage": "Nennen Sie je einen Vor- und Nachteil von FLM.",
+   "antwort": "**Vorteil:** einfache, günstige Technik / Material wird vollständig verwendet. **Nachteil:** Strukturen feiner als Extrusionsbreite nicht möglich / Düsen verstopfen / starke Anisotropie.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (1+1)",
+   "quelle": "✅ ML (s. K-082/083)",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 94,
+   "vl": 5,
+   "kurz": "FFF: Rolle der Düse & Extrusionsbreite",
+   "frage": "Was begrenzt die minimale Strukturgröße beim FFF?",
+   "antwort": "Die **Extrusionsbreite** (≈ Düsendurchmesser, typ. 0,4 mm) und die **Schichthöhe** – Strukturen feiner als ein Strang können nicht realisiert werden.",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 95,
+   "vl": 6,
+   "kurz": "Definition Polymerisation",
+   "frage": "Definieren Sie Polymerisation.",
+   "antwort": "**Chemische Reaktion**, bei der **Monomere** (mit C=C-Doppelbindungen oder Ringen) **ohne Abspaltung von Nebenprodukten** in einer **Kettenreaktion** zu **Makromolekülen (Polymeren)** verknüpft werden. Bei der **Photopolymerisation** wird die Reaktion durch **Licht (meist UV)** über einen Photoinitiator gestartet.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 96,
+   "vl": 6,
+   "kurz": "Bildungsverfahren der Stereolithografie & 3 Stufen",
+   "frage": "Wie heißt das Bildungsverfahren der Stereolithografie, und welche 3 Stufen hat es? (Nennen Sie 2 Polymerisationsverfahren.)",
+   "antwort": "**(Radikalische) Photopolymerisation** (Kettenpolymerisation). Stufen:\n1. **Initiation (Kettenstart):** Photoinitiator zerfällt durch UV-Licht in Radikale, die ein Monomer angreifen\n2. **Kettenwachstum (Propagation):** fortlaufende Anlagerung von Monomeren → Kette wächst\n3. **Kettenabbruch (Termination):** Rekombination/Disproportionierung zweier Radikale\n**Polymerisationsarten:** **radikalisch** (Acrylate) und **kationisch** (Epoxide).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen / Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 97,
+   "vl": 6,
+   "kurz": "R/F: Polymerisation & SLA",
+   "frage": "Richtig oder falsch?\na) Bei der Polymerisation schrumpfen die vom Initiator kreierten Ketten durch Anlagerung von Monomeren.\nb) Stereolithografie verarbeitet flüssige Kunstharze.\nc) Stereolithografie nutzt Infrarotlicht.\nMC: In der Stereolithografie härtet das Harz …?",
+   "antwort": "a) **falsch** – die Ketten **wachsen** (das Harz schrumpft makroskopisch zwar volumetrisch, aber die Ketten nicht) · b) **richtig** · c) **falsch** (UV/kurzwellig sichtbar)\nMC (ML): „**Durch Strahlung einer bestimmten Wellenlänge aus.**“",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Richtig/Falsch / MC",
+   "quelle": "✅ ML (MC) / 📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 98,
+   "vl": 6,
+   "kurz": "Lichtquellen bei SLA",
+   "frage": "Nennen Sie (2–3 UV-)Lichtquellen, die bei SLA/Photopolymerisation genutzt werden.",
+   "antwort": "1. **UV-Laser** (z. B. He-Cd-Laser 325 nm, frequenzverdreifachter Festkörperlaser Nd:YVO₄ 355 nm, Diodenlaser 405 nm) · 2. **UV-LED** (z. B. 385/405 nm, bei LCD/MSLA) · 3. **DLP-Projektor** (mit Lampe/LED) · 4. **Quecksilberdampflampe**",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (2–3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 99,
+   "vl": 6,
+   "kurz": "Bauformen von SLA-Anlagen",
+   "frage": "Nennen Sie die beiden Bauformen von SLA-Anlagen.",
+   "antwort": "1. **Top-down (Standard-SLA):** Belichtung **von oben** auf die Harzoberfläche, Plattform taucht schrittweise tiefer ins Harzbad, Recoater/Wischer glättet die Schicht. 2. **Bottom-up („Upside-down“):** Belichtung **von unten durch den transparenten Wannenboden**, Plattform hängt kopfüber und wird schichtweise nach **oben** gezogen.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (2)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 100,
+   "vl": 6,
+   "kurz": "Vorteile des Upside-Down-Verfahrens",
+   "frage": "Nennen Sie 4 Vorteile des Upside-Down-Verfahrens.",
+   "antwort": "1. **Geringe Harzmenge** in der Wanne nötig (Bauhöhe unabhängig von Wannentiefe) · 2. **Kein Recoater/Wischer** – Schichtdicke wird durch Spalt Plattform–Wannenboden exakt definiert · 3. **Keine Sauerstoffinhibierung** an der belichteten Fläche (Kontakt zum Boden) · 4. **Kompakte, günstige Anlagen** · 5. Schneller Materialwechsel, einfache Handhabung\n(Nachteil: **Abzugs-/Trennkräfte** beim Lösen vom Wannenboden → Stützen nötig, Folienverschleiß.)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 101,
+   "vl": 6,
+   "kurz": "Unterschied SLA / DLP",
+   "frage": "Nennen Sie den Unterschied zwischen DLP und SLA.",
+   "antwort": "**SLA:** Belichtung **punkt-/linienweise** mit einem **Laser**, der über **Galvanometer-Scanner** über die Schicht geführt wird. **DLP (Digital Light Processing):** Belichtung der **gesamten Schicht auf einmal** mit einem **Projektor (DMD-Mikrospiegelchip)** als Maske → **schneller** (Belichtungszeit unabhängig von Querschnittsfläche), Auflösung durch **Pixelgröße** (Voxel) begrenzt.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 102,
+   "vl": 6,
+   "kurz": "Vorteile der Photopolymerisation",
+   "frage": "Nennen Sie (4–5) Vorteile der Photopolymerisation/SLA.",
+   "antwort": "1. **Sehr hohe Genauigkeit und Detailauflösung** · 2. **Sehr gute Oberflächengüte** · 3. **Feine, filigrane Strukturen** · 4. **Transparente** Bauteile möglich · 5. **Ausgereiftes, ältestes AM-Verfahren** · 6. Dichte, nahezu isotrope Bauteile · 7. Gut als Urmodelle (Feinguss, Abformung)",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Aufzählung (4–5)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 103,
+   "vl": 6,
+   "kurz": "Nachteile der Photopolymerisation",
+   "frage": "Nennen Sie (2–3) Nachteile der Photopolymerisation/SLA.",
+   "antwort": "1. **Stützstrukturen** immer nötig · 2. **Aufwendige Nachbehandlung** (Waschen, Nachhärten) · 3. **Harze teuer, hautreizend/toxisch** · 4. **Alterung/Versprödung** unter UV-Licht, begrenzte mechanische und thermische Belastbarkeit · 5. Eingeschränkte Materialauswahl (nur Photopolymere) · 6. Schwindung/Verzug",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (2–3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 104,
+   "vl": 6,
+   "kurz": "Schritte der Nachbehandlung",
+   "frage": "Nennen Sie die 3 Schritte der Nachbehandlung (Photopolymerisation).",
+   "antwort": "1. **Reinigen/Waschen** (Harzreste mit Isopropanol entfernen) · 2. **Entfernen der Stützstrukturen** · 3. **UV-Nachhärten (Post-Curing)** – vollständige Aushärtung, Endfestigkeit · (optional: Schleifen, Lackieren)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 105,
+   "vl": 6,
+   "kurz": "Komponenten eines Harzsystems",
+   "frage": "Nennen Sie 4 Komponenten eines Harzsystems.",
+   "antwort": "1. **Monomere** (Reaktivverdünner) · 2. **Oligomere / Prepolymere** (bestimmen Eigenschaften) · 3. **Photoinitiator** · 4. **Additive**: Füllstoffe, Stabilisatoren/Inhibitoren, Farbstoffe/Pigmente, UV-Absorber",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 106,
+   "vl": 6,
+   "kurz": "Anwendungsgebiete Photopolymerisation",
+   "frage": "Nennen Sie 4 Anwendungsgebiete der Photopolymerisation.",
+   "antwort": "1. **Dentaltechnik** (Modelle, Schienen, Aligner-Formen, Bohrschablonen) · 2. **Hörgeräte** (In-Ear-Schalen) · 3. **Schmuck / Feinguss** (ausbrennbare Gussmodelle) · 4. **Prototypen / Design- und Anschauungsmodelle** · 5. **Medizinische Modelle** (OP-Planung) · 6. Mikrofluidik, Abformmaster",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 107,
+   "vl": 6,
+   "kurz": "Material Jetting / PolyJet (Prinzip)",
+   "frage": "Beschreiben Sie das Material-Jetting-/PolyJet-Verfahren.",
+   "antwort": "Ein **Inkjet-Druckkopf** mit vielen Düsen jettet **Tröpfchen aus Photopolymer (Modellmaterial)** und **Stützmaterial (gelartig/wasserlöslich)** schichtweise auf die Bauplattform; **UV-Lampen am Druckkopf** härten jede Schicht sofort aus, eine **Walze/Roller** egalisiert die Schicht. Die **Plattform senkt sich** um eine Schichtdicke (~16–30 µm). Mehrere Materialien/Farben gleichzeitig möglich.",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 108,
+   "vl": 6,
+   "kurz": "Vollfarb-fähige AM-Verfahren",
+   "frage": "Nennen Sie 3 additive Fertigungsverfahren (Abkürzung + ausgeschrieben), die in Vollfarbe funktionieren.",
+   "antwort": "1. **BJ / 3DP / CJP** – Binder Jetting / 3D Printing / ColorJet Printing (Gipspulver + farbiger Binder) · 2. **MJ / PolyJet** – Material Jetting · 3. **MJF** – Multi Jet Fusion (HP) · 4. **SDL** – Selective Deposition Lamination (Mcor, Papier)",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3, ausgeschrieben)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 109,
+   "vl": 6,
+   "kurz": "Photopolymerisation: welche Belichtung bei DLP?",
+   "frage": "Welches Bauelement erzeugt bei DLP die Schichtmaske?",
+   "antwort": "Ein **DMD (Digital Micromirror Device)** – ein Chip mit Hunderttausenden kippbaren Mikrospiegeln (je ein Pixel), der das Licht der Quelle schichtweise auf die Harzwanne projiziert.",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 110,
+   "vl": 6,
+   "kurz": "Sauerstoffinhibierung",
+   "frage": "Was ist Sauerstoffinhibierung bei der radikalischen Photopolymerisation?",
+   "antwort": "Luftsauerstoff reagiert mit den Radikalen und **bricht die Kettenreaktion ab** → an der Harzoberfläche (Kontakt zur Luft) bleibt eine **klebrige, unvollständig ausgehärtete Schicht**. Beim Upside-down-Verfahren wird an der Belichtungsfläche gegen den Wannenboden belichtet (bzw. bei CLIP gezielt eine „Dead Zone“ genutzt).",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 111,
+   "vl": 6,
+   "kurz": "Stereolithografie – Ablauf (Top-down)",
+   "frage": "Beschreiben Sie den Ablauf der klassischen (Top-down-)Stereolithografie.",
+   "antwort": "Plattform liegt knapp unter der Harzoberfläche → **UV-Laser** härtet über **Scanner** die Schichtkontur → Plattform **senkt sich** um eine Schichtdicke → **Wischer/Recoater** glättet frisches Harz → nächste Schicht. Danach Waschen, Supportentfernung, Nachhärten.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 112,
+   "vl": 7,
+   "kurz": "Binder Jetting: Prinzip (MC)",
+   "frage": "Beim Binderdrucken …?",
+   "antwort": "„**… wird Bindemittel auf ein Pulver getropft.**“ (Falsch: UV-Tinte auf Binder; nur zur Fixierung von Farbpigmenten.)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Multiple Choice",
+   "quelle": "📘 aus Protokoll",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 113,
+   "vl": 7,
+   "kurz": "Binder Jetting: Vorteile",
+   "frage": "Nennen Sie 2 Vorteile des Binderdruckens.",
+   "antwort": "1. **Keine Stützstrukturen** (Pulverbett trägt) · 2. **Hohe Aufbaurate / schnell, große Bauräume** · 3. **Vollfarbe** möglich · 4. **Kein thermischer Eintrag** → keine Eigenspannungen/Verzug während des Drucks · 5. **Breites Werkstoffspektrum** (Gips, Sand, Metall, Keramik), günstig",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (2)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 114,
+   "vl": 7,
+   "kurz": "Binder Jetting: Nachteile",
+   "frage": "Nennen Sie 3 Nachteile des Binderdruckens.",
+   "antwort": "1. **Geringe Grünfestigkeit** (fragile Bauteile) · 2. **Nachbehandlung nötig** (Infiltrieren, bei Metall: Entbindern + Sintern) · 3. **Schwindung beim Sintern** → Maßungenauigkeit · 4. **Porosität**, geringere mech. Eigenschaften · 5. **Raue Oberfläche**, geringe Genauigkeit",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 115,
+   "vl": 7,
+   "kurz": "Zwei Arten von Bindern",
+   "frage": "Welche zwei Arten von Bindern gibt es?",
+   "antwort": "*(wahrscheinlich eine dieser Einteilungen)*\n- **Flüssiger Binder wird gedruckt** vs. **Binder liegt im Pulver vor** (wird durch gedruckte Aktivatorflüssigkeit, z. B. Wasser, aktiviert)\n- bzw. **organische** (z. B. Furanharz, Phenolharz) vs. **anorganische Binder** (z. B. Wasserglas/Silikat – v. a. Sanddruck)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (2)",
+   "quelle": "⚠️ unsicher (Folien prüfen)",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 116,
+   "vl": 7,
+   "kurz": "LOM-Verfahren",
+   "frage": "Beschreiben Sie das LOM-Verfahren.",
+   "antwort": "**Laminated Object Manufacturing (Schichtlaminierverfahren):** Folie/Papier mit Kleberbeschichtung wird von einer **Vorratsrolle** über die Bauplattform gezogen, mit einer **beheizten Walze** auflaminiert, ein **Laser (oder Messer)** schneidet die Schichtkontur und **schraffiert das Überschussmaterial** (Würfel zum Entfernen); Restfolie wird auf die **Aufwickelrolle** gewickelt, Plattform senkt sich.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen (Skizze s. K-158)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 117,
+   "vl": 7,
+   "kurz": "MJF Vor- und Nachteile",
+   "frage": "Nennen Sie Vor- und Nachteile des Multi Jet Fusion (MJF).",
+   "antwort": "- **Vorteile:** **mechanische Bauteilqualität ähnlich SLM/Spritzguss** · **verschiedene Agents** → lokal variable optische Eigenschaften (Farbe) · verschiedene Pulverwerkstoffe → unterschiedliche mechanische/biokompatible Eigenschaften\n- **Nachteile:** **lange Abkühlzeiten** · **begrenzte Texturqualität** · **komplexer Druckprozess → Schwankungen (print variability)**",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (1+1 bzw. 2+2)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 118,
+   "vl": 7,
+   "kurz": "MJF Prinzip",
+   "frage": "Wie funktioniert Multi Jet Fusion?",
+   "antwort": "Polymerpulver (PA12) wird schichtweise aufgetragen; ein Inkjet-Kopf druckt einen **Fusing Agent** (IR-absorbierend) auf die zu verschmelzenden Bereiche und einen **Detailing Agent** an die Konturen; anschließend überfährt eine **IR-Lampe** die Schicht → bedruckte Bereiche schmelzen/versintern. Keine Stützen.",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 119,
+   "vl": 7,
+   "kurz": "Welche Verfahren benötigen keine Stützen?",
+   "frage": "Welche Verfahren benötigen keine Stützstrukturen, welche schon?",
+   "antwort": "**Ohne Stützen:** SLS, MJF, Binder Jetting, LOM (Pulver bzw. Material trägt). **Mit Stützen:** SLM, EBM (weniger), FFF, SLA/DLP, Material Jetting.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 120,
+   "vl": 7,
+   "kurz": "ISO-Verfahrenskategorien",
+   "frage": "Welche 7 Verfahrenskategorien unterscheidet ISO/ASTM 52900?",
+   "antwort": "1. **Vat Photopolymerization** (SLA, DLP) · 2. **Material Extrusion** (FFF) · 3. **Material Jetting** (PolyJet) · 4. **Binder Jetting** · 5. **Powder Bed Fusion** (SLM, SLS, EBM, MJF) · 6. **Directed Energy Deposition** (LMD) · 7. **Sheet Lamination** (LOM)",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 121,
+   "vl": 8,
+   "kurz": "Strahlparameterprodukt",
+   "frage": "Geben Sie die Formel für das Strahlparameterprodukt an.",
+   "antwort": "**BPP = w₀ · θ** (Strahltaillenradius × halber Divergenzwinkel im Fernfeld) = **M² · λ / π**. Kleines BPP → gute Fokussierbarkeit (M² = 1 für idealen Gaußstrahl).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Formel",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 122,
+   "vl": 8,
+   "kurz": "Streu- und Reflexionsformel",
+   "frage": "Wie heißt die Streu- und Reflexionsformel (ausgeschrieben)?",
+   "antwort": "Vermutlich **BSSRDF = Bidirectional Scattering-Surface Reflectance Distribution Function** (beschreibt Reflexion **und Volumenstreuung**/Transluzenz; Spezialfall ohne Streuung: BRDF = Bidirectional Reflectance Distribution Function). Alternativ: **Kubelka-Munk-Theorie** (Absorption/Streuung in Farbschichten). → Folien prüfen.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "⚠️ unsicher",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 123,
+   "vl": 8,
+   "kurz": "Hochfrequenter Quantisierungsfehler",
+   "frage": "Warum ist beim Farbdruck ein hochfrequenter Quantisierungsfehler erwünscht?",
+   "antwort": "Beim **Halftoning/Dithering** können nur wenige Grundfarben (diskret) gesetzt werden; der Fehler wird verteilt (Error Diffusion). Ist er **hochfrequent („blue noise“)**, wird er vom **menschlichen Auge (wirkt als Tiefpassfilter)** nicht aufgelöst → Farben erscheinen als **kontinuierliche Mischtöne**. Niederfrequente Fehler wären als **Muster/Streifen (Banding, Moiré)** sichtbar.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 124,
+   "vl": 8,
+   "kurz": "MC: Empfindungsgemäße Darstellung",
+   "frage": "Eine empfindungsgemäße Darstellung von Körpern …?",
+   "antwort": "„**… erfordert neben der Farbe die Betrachtung zahlreicher weiterer Parameter**“ (z. B. **Glanz, Transluzenz, Textur/Oberflächenstruktur**, Beleuchtung).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Multiple Choice",
+   "quelle": "📘 aus Protokoll",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 125,
+   "vl": 8,
+   "kurz": "R/F: MRT-Bild",
+   "frage": "Bild eines Gehirns: Ist dies ein MRT-Bild?",
+   "antwort": "Unterscheidung: **MRT** zeigt **Weichgewebe kontrastreich** (graue/weiße Substanz gut unterscheidbar), **CT** zeigt v. a. **Knochen hell**, Weichgewebe kontrastarm. → Weichteilreiche Hirnschnitte mit klarer Struktur = MRT; heller Schädelknochen + kontrastarmes Hirn = CT.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Richtig/Falsch (Bild)",
+   "quelle": "⚠️ unsicher (Bild nicht vorhanden)",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 126,
+   "vl": 9,
+   "kurz": "Betriebsfestigkeit – Definition",
+   "frage": "Womit beschäftigt sich die Betriebsfestigkeit?",
+   "antwort": "Mit der **Auslegung von zyklisch beanspruchten/belasteten Bauteilen und Strukturen** (Lebensdauer unter Betriebslasten).",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 127,
+   "vl": 9,
+   "kurz": "Fertigungsbedingte Einflüsse auf die Betriebsfestigkeit",
+   "frage": "Welche fertigungsbedingten Einflüsse sind beim Betriebsfestigkeitsnachweis additiv gefertigter Bauteile zu beachten?",
+   "antwort": "1. **Oberfläche** (Rauheit) · 2. **Anisotropie** · 3. **Temperaturführung** (Eigenspannungen, Gefüge) · 4. **Poren** (je 1 P)",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Aufzählung (4)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 128,
+   "vl": 9,
+   "kurz": "R/F: Betriebsfestigkeit",
+   "frage": "Richtig oder falsch?\na) Bei der Betriebsfestigkeit wird das Verhalten bei statischer Belastung betrachtet.\nb) Die Schwingspielzahl N ist eine wichtige Größe der Betriebsfestigkeit.\nc) Die Betriebsfestigkeit ist abhängig von Werkstoff, Fertigung, Belastung und Konstruktion.\nd) Poren in der Oberflächenzone/Wand von AM-Bauteilen haben keinen Einfluss auf die Betriebsfestigkeit.\ne) Poren in der Wand des Bauteils beeinflussen die Bauteilfestigkeit.",
+   "antwort": "a) **falsch** (zyklische Belastung) · b) **richtig** · c) **richtig** · d) **falsch** (Oberflächennahe Poren wirken als Kerben/Rissstarter) · e) **richtig**",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Richtig/Falsch",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 129,
+   "vl": 9,
+   "kurz": "Gaßner-Linie",
+   "frage": "Was ist eine Gaßner-Linie?",
+   "antwort": "**Lebensdauerlinie für Betriebsbelastungen mit variabler Amplitude (Lastkollektiv)** – Darstellung der ertragbaren Maximalamplitude des Kollektivs über der Schwingspielzahl (Betriebsfestigkeit; im Gegensatz zur Wöhlerlinie mit konstanter Amplitude). → Spielt eine Rolle bei der **Bauteil-/Betriebsfestigkeit**.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Multiple Choice",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 130,
+   "vl": 9,
+   "kurz": "Incremental Step Test",
+   "frage": "Diagramm mit stufenweise steigender Belastungsamplitude über der Zeit – welche Prüfung ist das?",
+   "antwort": "**Incremental Step Test (Laststeigerungsversuch / Stufenversuch):** Die Lastamplitude wird nach jeweils einer festen Anzahl Schwingspiele **stufenweise erhöht**, bis Versagen auftritt; liefert mit **nur einer Probe** eine schnelle Abschätzung der Schwingfestigkeit/zyklischen Kennwerte (z. B. zyklische Spannungs-Dehnungs-Kurve).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Bild erkennen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 131,
+   "vl": 9,
+   "kurz": "Wöhlerlinie (Grundlage)",
+   "frage": "Was stellt eine Wöhlerlinie dar?",
+   "antwort": "Ertragbare **Spannungsamplitude σ_a über der Schwingspielzahl N** (doppeltlogarithmisch) bei konstanter Amplitude; Bereiche: Kurzzeitfestigkeit, Zeitfestigkeit, (Dauerfestigkeit).",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 132,
+   "vl": 9,
+   "kurz": "Topologieoptimierung",
+   "frage": "Was ist Topologieoptimierung?",
+   "antwort": "**Ein im Leichtbau angewendetes (rechnergestütztes) Verfahren**, das innerhalb eines Bauraums unter gegebenen Lasten und Randbedingungen die **optimale Materialverteilung** ermittelt (Material nur entlang der Lastpfade, z. B. SIMP-Methode). Ergebnis sind organische, oft nur additiv fertigbare Strukturen.\nFalsch: Bauteilanordnung (= Nesting), Minimierung von Stützstrukturen.",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Multiple Choice / Wissen",
+   "quelle": "📘 aus Protokoll + ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 133,
+   "vl": 9,
+   "kurz": "Praktische Versuche vs. FEM",
+   "frage": "Bauteilfestigkeit von AM-Teilen: reichen FEM-Analysen, oder sind praktische Versuche nötig?",
+   "antwort": "Wegen **Poren, Anisotropie, Oberflächeneinflüssen und Eigenspannungen** sind rein rechnerische Nachweise unsicher; **experimentelle Bauteilversuche** sind zur Absicherung weiterhin wichtig (FEM + Versuch ergänzen sich). Exakte Aussage aus Klausur nicht überliefert.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Richtig/Falsch",
+   "quelle": "⚠️ unsicher (Aussage im Protokoll unvollständig)",
+   "klausuren": [
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 134,
+   "vl": 9,
+   "kurz": "Kerbwirkung der Oberfläche",
+   "frage": "Warum ist die Oberfläche (as-built) für die Schwingfestigkeit additiver Bauteile kritisch?",
+   "antwort": "Die **hohe Rauheit** (anhaftende Pulverpartikel, Treppenstufen) wirkt als **Mikrokerben** → Spannungsüberhöhung, **Rissinitiierung** → deutlich reduzierte Schwingfestigkeit. Abhilfe: spanende Nachbearbeitung, Strahlen, Polieren, HIP (für Poren).",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 135,
+   "vl": 9,
+   "kurz": "Maßnahmen gegen Poren/Eigenspannungen",
+   "frage": "Mit welchen Nachbehandlungen lassen sich Poren und Eigenspannungen in SLM-Bauteilen reduzieren?",
+   "antwort": "**Heißisostatisches Pressen (HIP)** – schließt innere Poren · **Spannungsarmglühen** (noch auf der Plattform) · **Lösungsglühen/Auslagern** (Gefügeeinstellung) · Oberflächennachbearbeitung (Fräsen, Strahlen).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS22",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 136,
+   "vl": 10,
+   "kurz": "R/F: Bioprinting & Medizin",
+   "frage": "Richtig oder falsch?\na) Unter Bioprinting versteht man den Druck menschlicher Organe (Haut, Leber etc.).\nb) Durch die Nutzung von 3D-Druck (in der Medizin) lässt sich eine kürzere OP-Zeit realisieren.\nc) Bioprinting trägt zur Reduzierung von Tierversuchen bei.\nd) Die beim Bioprinting eingesetzten Hydrogele haben einen Wassergehalt von > 90 %.",
+   "antwort": "a) ⚠️ vermutlich **falsch** – Bioprinting = schichtweiser Druck von **lebenden Zellen und Biomaterialien (Biotinten)** zu gewebeähnlichen Strukturen; funktionsfähige Organe sind (noch) nicht druckbar. Folienformulierung prüfen.\nb) **richtig** (Planungsmodelle, Schnitt-/Bohrschablonen, individuelle Implantate)\nc) **richtig** (Gewebemodelle für Wirkstofftests)\nd) **richtig** (typisch 90–99 %)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Richtig/Falsch",
+   "quelle": "📘 ergänzt / ⚠️ (a)",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 137,
+   "vl": 10,
+   "kurz": "Konventionelle Tissue-Engineering-Methoden",
+   "frage": "Nennen Sie 3 konventionelle Tissue-Engineering-Methoden (Scaffold-Herstellung).",
+   "antwort": "1. **Solvent Casting / Particulate Leaching** (Salzauswaschung) · 2. **Gasschäumen** (Gas Foaming) · 3. **Elektrospinnen** · 4. **Gefriertrocknung** (Freeze Drying) · 5. **Phasenseparation** · (anschließend Zellaussaat auf den Scaffold)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 138,
+   "vl": 10,
+   "kurz": "Nachteile konventioneller TE-Methoden",
+   "frage": "Nennen Sie 3 Nachteile der konventionellen Tissue-Engineering-Methoden.",
+   "antwort": "1. **Keine präzise Kontrolle** über Porengröße, -form und Architektur · 2. **Inhomogene Zellverteilung** (Zellen nur außen, nicht im Inneren) · 3. **Keine gezielte Anordnung mehrerer Zelltypen** · 4. **Toxische Lösungsmittelrückstände** · 5. Schlechte **Vaskularisierung**, geringe Reproduzierbarkeit, keine patientenindividuelle Geometrie",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 139,
+   "vl": 10,
+   "kurz": "Die 3 Phasen des Bioprinting",
+   "frage": "Nennen Sie die 3 Phasen des Bioprinting.",
+   "antwort": "1. **Pre-Bioprinting:** Bildgebung (CT/MRT), Modellierung/Design, Auswahl & Vermehrung der Zellen, Herstellung der Biotinte · 2. **Bioprinting:** eigentlicher Druckprozess · 3. **Post-Bioprinting:** Vernetzung, **Reifung/Kultivierung im Bioreaktor**, Gewebebildung",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 140,
+   "vl": 10,
+   "kurz": "Herausforderungen des Bioprinting",
+   "frage": "Nennen Sie 3 Herausforderungen des (Bio-)3D-Drucks.",
+   "antwort": "1. **Vaskularisierung** (Versorgung dicker Gewebe mit Nährstoffen/Sauerstoff) · 2. **Zellviabilität** (Scherspannungen, Temperatur, UV beim Druck) · 3. **Geeignete Biotinten** (Zielkonflikt Druckbarkeit ↔ Biokompatibilität/Zellfreundlichkeit) · 4. **Mechanische Stabilität** & Auflösung · 5. **Reifung/Funktionalität**, Skalierung, Regulatorik/Zulassung",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 141,
+   "vl": 10,
+   "kurz": "Bioprinting-Druckverfahren",
+   "frage": "Nennen Sie (3–4) Verfahren/Druckmethoden für den Bio-3D-Druck.",
+   "antwort": "1. **Extrusionsbasiertes Bioprinting** (pneumatisch/kolben-/schneckengetrieben) · 2. **Inkjet-/tropfenbasiertes Bioprinting** (thermisch, piezoelektrisch) · 3. **Laserunterstütztes Bioprinting** (LIFT – Laser-Induced Forward Transfer) · 4. **Stereolithografie-/DLP-basiertes Bioprinting** (photovernetzbare Hydrogele)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (3–4)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 142,
+   "vl": 10,
+   "kurz": "Merkmale von Hydrogelen",
+   "frage": "Nennen Sie 2 Eigenschaften/Merkmale von Hydrogelen.",
+   "antwort": "1. **Sehr hoher Wassergehalt** (> 90 %), **quellfähig** · 2. **Dreidimensional vernetztes, hydrophiles Polymernetzwerk** (physikalisch oder chemisch vernetzt) · 3. **Biokompatibel, ähnlich der extrazellulären Matrix** (ECM) · 4. **Viskoelastisch/scherverdünnend** (wichtig für Druckbarkeit)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Aufzählung (2)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 143,
+   "vl": 10,
+   "kurz": "Beispiele Hydrogele",
+   "frage": "Nennen Sie typische Hydrogele/Biotinten.",
+   "antwort": "**Natürlich:** Alginat, Gelatine, Kollagen, Fibrin, Hyaluronsäure, Agarose. **Synthetisch/modifiziert:** **GelMA** (Gelatine-Methacrylat), PEG(DA), Pluronic F-127.",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 144,
+   "vl": 10,
+   "kurz": "Medizinische Anwendungen des 3D-Drucks",
+   "frage": "Nennen Sie medizinische Anwendungen des 3D-Drucks.",
+   "antwort": "**OP-Planungsmodelle** (aus CT/MRT) · **Bohr-/Schnittschablonen** · **patientenindividuelle Implantate** (Ti, poröse Strukturen) · **Prothesen & Orthesen** · **Dental** (Kronen, Schienen, Modelle) · **Hörgeräte** · **Bioprinting** (Gewebemodelle).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 145,
+   "vl": 10,
+   "kurz": "Datenquelle Medizin: CT vs. MRT",
+   "frage": "Welche Bildgebungsverfahren liefern Daten für medizinische AM-Modelle, und wie gelangt man zum druckbaren Modell?",
+   "antwort": "**CT** (Röntgen, gut für Knochen) und **MRT** (Magnetresonanz, gut für Weichgewebe) liefern Schichtbilder im **DICOM**-Format → **Segmentierung** (Schwellwerte) → Oberflächenmodell (**STL**) → Glättung/Reparatur → Druck.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 146,
+   "vl": 10,
+   "kurz": "Bioprinting – Definition",
+   "frage": "Was versteht man unter Bioprinting?",
+   "antwort": "Schichtweise, computergesteuerte **Positionierung von lebenden Zellen, Biomaterialien und bioaktiven Molekülen (Biotinte)** zur Herstellung **gewebeähnlicher, dreidimensionaler Strukturen** (Tissue Engineering, Gewebemodelle, perspektivisch Organe).",
+   "neu": 4,
+   "ges": 4,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 147,
+   "vl": 10,
+   "kurz": "Tissue Engineering – Prinzip",
+   "frage": "Was ist das Grundprinzip des (konventionellen) Tissue Engineering?",
+   "antwort": "Körpereigene Zellen werden entnommen, **in vitro vermehrt**, auf ein **poröses, biologisch abbaubares Gerüst (Scaffold)** ausgesät, im **Bioreaktor** kultiviert und das entstehende Gewebe implantiert.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 148,
+   "vl": 11,
+   "kurz": "Flugzeug-Bracket (SS19, ML)",
+   "frage": "Ein Bauteil (300 g) wird additiv gefertigt, das Gewicht halbiert sich. Durch Treibstoffeinsparung werden 200 €/kg eingespartes Gewicht toleriert. AM-Kosten: 500 €/kg Material, 100 € Rüst-/Nachbearbeitung pro Teil, 125 € Maschinen-/Gemeinkosten pro Druckauftrag. Konventionell: 200 €/Teil.\na) Kosten für ein einziges AM-Bracket? b) Tolerierte Zusatzkosten pro Teil? c) Ab welcher Stückzahl lohnt sich AM? Realistisch für SLM-Bauraum?",
+   "antwort": "a) K_add = 500 €/kg · 0,3 kg · 0,5 + 100 € + 125 € = 75 € + 100 € + 125 € = **300 €**\nb) K_plus = 200 €/kg · 0,15 kg = **30 €**\nc) n · (75 + 100 − 30) € + 125 € < n · 200 € → 125 € < 55 € · n → n > 2,27 → **ab 3 Bauteilen** pro Druckauftrag (ML: „n > 2“). **Realistisch:** ja – 3 kleine Brackets passen problemlos in den Bauraum einer typischen SLM-Anlage.",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Rechnung",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 149,
+   "vl": 11,
+   "kurz": "Sitzbefestigung: SLM vs. CNC vs. Filamentmetalldruck (WS19)",
+   "frage": "| Kosten | SLM | CNC-Fräse | Filamentmetalldruck |\n|---|---|---|---|\n| Material €/kg | 500 | 100 | 300 |\n| Masse/Teil | 0,5 kg | 2 kg (Rohteil) | 0,5 kg |\n| Maschine | 1500 €/Plattform, 100 Teile/Plattform | 50 €/h, 1 h/Stk | 20 €/h, 2 h/Stk |\n| Nachbearbeitung €/Stk | 100 | 5 | 50 |\n\nStückkosten je Verfahren? Billigstes Verfahren? Ein Nachteil davon?",
+   "antwort": "- **SLM:** 500 · 0,5 + 1500/100 + 100 = 250 + 15 + 100 = **365 €**\n- **CNC:** 100 · 2 + 50 · 1 + 5 = 200 + 50 + 5 = **255 €**\n- **Filamentmetalldruck:** 300 · 0,5 + 20 · 2 + 50 = 150 + 40 + 50 = **240 €**\n- **Billigstes: Filamentmetalldruck (240 €).** Nachteil: **Sinterschwindung** (Maßhaltigkeit), **Restporosität** → geringere Festigkeit, lange Prozesskette (Entbindern + Sintern). (Ohne Taschenrechner lösbar!)",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Rechnung",
+   "quelle": "📘 nachgerechnet",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS19",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 150,
+   "vl": 11,
+   "kurz": "Gebisse: SLS vs. Fräsen (SS18)",
+   "frage": "Anlage SLS 1.000.000 €, Fräse 500.000 €; 10.000 Stück/Jahr, Auslegung 5 Jahre.\nSLS: Material 100 €/Plattform, Belichtung 1500 €/Plattform, 100 Stk/Plattform, Nachbearbeitung 120 €/Stk.\nFräsen: Material 15 €/Stk, Werkzeug 50 €/Stk, Produktion 100 €/Stk, Nachbearbeitung 20 €/Stk.\na) Anschaffungskosten pro Bauteil? b) Fertigungskosten pro Bauteil? c) Welches billiger, welcher Nachteil?",
+   "antwort": "Stückzahl gesamt: 5 · 10.000 = 50.000\na) SLS: 1.000.000 / 50.000 = **20 €/Stk** · Fräse: 500.000 / 50.000 = **10 €/Stk**\nb) SLS: (100 + 1500)/100 + 120 = 16 + 120 = **136 €/Stk** · Fräse: 15 + 50 + 100 + 20 = **185 €/Stk**\nc) Gesamt: SLS **156 €** < Fräse **195 €** → **SLS billiger.** Nachteil SLS: hohe Investition/Kapitalbindung, **hoher Nachbearbeitungsaufwand** (größter Kostenanteil), raue Oberfläche, eingeschränkte Werkstoffe/Genauigkeit.",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Rechnung",
+   "quelle": "📘 nachgerechnet",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 151,
+   "vl": 11,
+   "kurz": "10.000 Teile: SLM vs. Fräsen (WS20)",
+   "frage": "10.000 Teile/Jahr (m = 0,01 kg), Auslegung 5 Jahre.\nSLM: Anlage 1.000.000 €, Material 1000 €/kg, Belichtung 1500 €/Platte, Beschichtung 100 €/Platte, 100 Stk/Platte, Nachbearbeitung 120 €/Stk.\nFräsen: Anlage 500.000 €, Material 100 €/kg, Werkzeug 50 €/Stk, Bearbeitung 100 €/Stk, Bediener 50 €/Stk, Nachbearbeitung 4 €/Stk.\na) Anlagenkosten/Stk b) Gesamtkosten/Stk c) Welches billiger?",
+   "antwort": "a) SLM: 1.000.000/50.000 = **20 €** · Fräse: 500.000/50.000 = **10 €**\nb) SLM: 20 + 1000 · 0,01 + 1500/100 + 100/100 + 120 = 20 + 10 + 15 + 1 + 120 = **166 €**\n   Fräse: 10 + 100 · 0,01 + 50 + 100 + 50 + 4 = 10 + 1 + 50 + 100 + 50 + 4 = **215 €**\nc) **SLM ist billiger** (166 € < 215 €).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Rechnung",
+   "quelle": "📘 nachgerechnet",
+   "klausuren": [
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 152,
+   "vl": 11,
+   "kurz": "Kostenstruktur AM – allgemeines Vorgehen",
+   "frage": "Wie setzen sich die Stückkosten bei AM zusammen (Rechenschema)?",
+   "antwort": "**K_Stück = Anlagenkosten/Gesamtstückzahl + Materialkosten (€/kg · Masse) + Plattformkosten (Belichtung + Beschichtung)/Teile pro Plattform + Nachbearbeitung/Stk**\nMerke: Plattform-/Auftragskosten **durch Anzahl Teile teilen**; Gewichtseinsparung als **Gutschrift** abziehen; Break-even über Ungleichung n · k_var,AM + K_fix,AM < n · k_konv.",
+   "neu": 0,
+   "ges": 0,
+   "typ": "Wissen",
+   "quelle": "📘 ergänzt",
+   "klausuren": []
+  },
+  {
+   "nr": 153,
+   "vl": 11,
+   "kurz": "Kostenrechnung WS18 (3 Verfahren)",
+   "frage": "Fräsen: 100 €/kg, 2 kg, 50 €/h, 1 h/Stk, 5 € Nachbearbeitung · SLM: 500 €/kg, 0,5 kg/Stk, 1500 €/Plattform, 100 Stk/Plattform, Nachbearbeitung ? · FFF (Metall): 300 €/kg, 0,5 kg, 20 €/h, 2 h/Stk, 50 € Ofennachbehandlung.",
+   "antwort": "Fräsen **255 €** · SLM **265 € + Nachbearbeitung** (bei 100 € wie WS19: 365 €) · FFF **240 €** → FFF-Metalldruck am günstigsten (identisch zu K-149).",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Rechnung",
+   "quelle": "📘 nachgerechnet (SLM-Nachbearbeitung im Protokoll unbekannt)",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 154,
+   "vl": 12,
+   "kurz": "Skizze SLM-Verfahren",
+   "frage": "Skizzieren und beschriften Sie das SLM-Verfahren.",
+   "antwort": "*– zu beschriftende Komponenten (ML)*\n**Laser** (CO₂/Faserlaser) · **Strahlführungssystem** · **Scanner** (Galvo-Spiegel) · **Laserfenster** · **Prozesskammer** mit **Prozesskammerfenster** · **Pulverbett** (Bauplattform, absenkbar) · **Pulver-Transportwalze / Rakel** · **Vorratsbehälter** · **Überlaufbehälter** · (Schutzgaszufuhr, Bauteil, Stützstrukturen)\n```\n   [Laser]══════[Strahlführung]═══╗\n                                 [Scanner]\n                                   ║  Laserfenster\n   ┌───────────────────────────────╨────────────────────┐\n   │ Prozesskammer (Schutzgas)     ╲                    │\n   │                                ╲ Laserstrahl       │\n   │   ┌──────┐  Rakel →  ┌─────────▼─────┐  ┌──────┐   │\n   │   │Vorrat│  ▬▬▬      │  Pulverbett   │  │Über- │   │\n   │   │  ↑   │           │  [Bauteil]    │  │lauf  │   │\n   │   │Kolben│           │  Plattform ↓  │  │      │   │\n   └───┴──────┴───────────┴───────────────┴──┴──────┴───┘\n```",
+   "neu": 2,
+   "ges": 2,
+   "typ": "Skizze (10 P)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    },
+    {
+     "k": "WS16",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 155,
+   "vl": 12,
+   "kurz": "Skizze FFF-Verfahren",
+   "frage": "Skizzieren Sie das FFF-Verfahren.",
+   "antwort": "*– Komponenten (ML)*\n**Filament** · **Fördereinheit/Extruder** (Rollenantrieb, „pinch roller feed“) · **Hotend** (Schmelzkammer, „liquifier chamber“) · **Düse** (nozzle tip) · **Bauteil** · **Plattform** · Achsen: Kopf x-y, Plattform z↓\n```\n          ↓ Filament\n        (O)|(O)      ← Förderrollen (Extruder)\n        ┌──┴──┐\n        │ ▓▓▓ │      ← Hotend / Schmelzkammer (beheizt)\n        └─┬─┬─┘\n           ▼         ← Düse         → x-y\n      ▬▬▬▬▬▬▬▬▬▬     ← Bauteil (Schichten)\n   ═══════════════   ← Bauplattform  ↓ z\n```",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Skizze (6 P)",
+   "quelle": "✅ ML",
+   "klausuren": [
+    {
+     "k": "SS19-ML",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 156,
+   "vl": 12,
+   "kurz": "Skizze Upside-Down-(Laser-)SLA",
+   "frage": "Skizzieren Sie das „Upside-Down“-Laser-SLA-System und beschriften Sie die Komponenten.",
+   "antwort": "*– Komponenten*\n**Bauplattform** (hängend, z-Achse ↑) · **Bauteil** (kopfüber) mit **Stützstrukturen** · **Harzwanne/Tank** mit **transparentem Boden** (Glas/FEP-Folie, ggf. Antihaft-Beschichtung) · **flüssiges Photopolymerharz** · **UV-Laser** · **Galvanometer-Scanner / Umlenkspiegel** (unterhalb der Wanne) · (z-Achsen-Antrieb, ggf. Kipp-/Schälmechanismus)\n```\n          ↑ z (Plattform wird schichtweise hochgezogen)\n      ════════════        ← Bauplattform\n        ┆┆┆┆┆┆           ← Stützen\n        ▓▓▓▓▓▓            ← Bauteil (kopfüber)\n   │~~~~~~~~~~~~~~~~│     ← Harz in Wanne\n   └══transparent═══┘     ← Wannenboden (FEP/Glas)\n            ▲  Laserstrahl\n          ╱\n   [Scanner/Spiegel] ◄═══ [UV-Laser]\n```",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Skizze (7–10 P)",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS19",
+     "g": "voll"
+    },
+    {
+     "k": "WS21a",
+     "g": "voll"
+    },
+    {
+     "k": "WS21b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 157,
+   "vl": 12,
+   "kurz": "Skizze Material Jetting / PolyJet",
+   "frage": "Zeichnen Sie das Material-Jetting-(PolyJet-)Verfahren und benennen Sie die wichtigsten Bauteile.",
+   "antwort": "*– Komponenten*\n**Druckkopf** mit Inkjet-Düsen (verfährt x-y) · **Materialzufuhr/-kartuschen**: **Modellmaterial** (Photopolymer) + **Stützmaterial** · **UV-Lampen** (links/rechts am Druckkopf) · **Walze/Roller** (Nivellierung) · **Bauteil** · **Stützmaterial** · **Bauplattform** (z ↓)\n```\n   [UV]  [ Druckkopf: Modell | Support ]  [UV]   → x-y\n              • • • •   ← Tropfen\n   (Walze)\n        ▓▓▓▓░░░▓▓▓▓       ▓ Modellmaterial, ░ Stützmaterial\n   ═════════════════════  ← Bauplattform ↓ z\n```",
+   "neu": 3,
+   "ges": 3,
+   "typ": "Skizze",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "SS18",
+     "g": "voll"
+    },
+    {
+     "k": "WS20a",
+     "g": "voll"
+    },
+    {
+     "k": "WS20b",
+     "g": "voll"
+    }
+   ]
+  },
+  {
+   "nr": 158,
+   "vl": 12,
+   "kurz": "Skizze LOM-Verfahren",
+   "frage": "Zeichnen Sie das LOM-Verfahren.",
+   "antwort": "*– Komponenten*\n**Laser** + **Umlenkspiegel/x-y-Optik** · **Vorratsrolle** (Folie/Papier mit Klebstoff) · **beheizte Laminierwalze** · **Aufwickelrolle** (Restfolie) · **Bauteil** mit **schraffiertem Überschussmaterial** · **Bauplattform** (z ↓)\n```\n              [Laser]→[Spiegel]\n                          ↓   Kontur schneiden\n   (Vorrat)   ══(heiße Walze)══   (Aufwickel)\n      ◯  ───────────────────────►  ◯\n             ┌─#####▓▓▓▓#####─┐   # = Überschuss (gewürfelt)\n             │ Schichtstapel  │   ▓ = Bauteil\n           ════ Plattform ↓ z ════\n```",
+   "neu": 1,
+   "ges": 1,
+   "typ": "Skizze",
+   "quelle": "📘 ergänzt",
+   "klausuren": [
+    {
+     "k": "WS18",
+     "g": "voll"
+    }
+   ]
+  }
+ ],
+ "aufgaben": []
+}

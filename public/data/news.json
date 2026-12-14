@@ -1,0 +1,4 @@
+{
+  "_hinweis": "Fallback, falls /api/news nicht erreichbar ist.",
+  "news": []
+}

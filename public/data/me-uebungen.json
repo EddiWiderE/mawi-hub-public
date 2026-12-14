@@ -1,0 +1,51 @@
+{
+ "_hinweis": "Musterlösungen zu den Übungen „Characterization Methods in Materials Science“ (Prof. Kübel) – ausgearbeitet für den Mawi Hub, bitte mit den Folien abgleichen.",
+ "stand": "2026-11-28",
+ "uebungen": [
+  {
+   "nr": 1,
+   "titel": "Grundlagen",
+   "datum": "2026-10-22",
+   "thema": "Nachweisgrenze, S/N, Photonen, Streuung, Auflösung",
+   "blatt": "Methoden der Materialwissenschaft/Fundamentals of microscopy &amp; spectroscopy/2026 WS MdMW - 01 - Basics Exercises Questions.pdf",
+   "vorlesung": "Methoden der Materialwissenschaft/Fundamentals of microscopy &amp; spectroscopy/2026 WS MdMW - 01 Basics.pdf",
+   "fragen": [
+    {
+     "nr": 1,
+     "frage": "What is the LOD (absolute and relative)?",
+     "antwort": "**Nachweisgrenze (LOD)**: kleinste Menge, die sich noch mit statistischer Sicherheit vom Untergrund unterscheiden lässt – üblich: Signal ≥ 3 σ des Untergrunds (Blindwert).\n• **absolut**: kleinste nachweisbare *Stoffmenge* (g, Anzahl Atome) – z. B. 10^{-15} g im Analysevolumen\n• **relativ**: kleinste nachweisbare *Konzentration* in der Matrix (ppm, at-%, wt-%)\nKleines Analysevolumen → gute absolute, aber oft schlechte relative LOD (und umgekehrt)."
+    },
+    {
+     "nr": 2,
+     "frage": "What is the signal-to-noise ratio?",
+     "antwort": "**S/N** = Nutzsignal / Rauschen (Standardabweichung σ des Untergrunds).\nBei Zählstatistik (Poisson): σ = √N → S/N = N/√N = **√N**. Vierfache Messzeit → doppeltes S/N.\nFaustregeln: S/N ≥ 3 → nachweisbar (LOD), S/N ≥ 10 → quantifizierbar (LOQ)."
+    },
+    {
+     "nr": 3,
+     "frage": "Relation between photon energy and frequency?",
+     "antwort": "**E = h·ν = h·c/λ** (h = 6,626·10^{-34} J s)\nPraktisch: **E [keV] ≈ 1,24 / λ [nm]** bzw. E [eV] ≈ 1240 / λ [nm]."
+    },
+    {
+     "nr": 4,
+     "frage": "Typical energies and wavelengths of Vis and X-ray photons?",
+     "antwort": "| | Wellenlänge | Energie |\n|---|---|---|\n| Vis | 380–780 nm | ≈ 1,6–3,3 eV |\n| Röntgen | ≈ 0,01–10 nm | ≈ 0,1–100 keV |\nBeispiel: Cu Kα = 8,04 keV ↔ 0,154 nm (Größenordnung der Atomabstände → Beugung)."
+    },
+    {
+     "nr": 5,
+     "frage": "Difference between Rayleigh and Raman scattering?",
+     "antwort": "• **Rayleigh**: *elastisch* – gestreutes Licht hat dieselbe Frequenz ν_{0}; stärkster Anteil.\n• **Raman**: *inelastisch* – Energieaustausch mit Schwingungs-/Rotationszuständen: ν_{0} − ν_{vib} (Stokes) bzw. ν_{0} + ν_{vib} (Anti-Stokes); nur ≈ 10^{-6}–10^{-8} der Intensität.\nDie Raman-Verschiebung ist ein Fingerabdruck der Bindungen → chemische/strukturelle Information."
+    },
+    {
+     "nr": 6,
+     "frage": "Main factors limiting the resolution of optical lenses?",
+     "antwort": "1. **Beugung** (Abbe/Rayleigh): d = 0,61 λ / NA mit NA = n·sin α (max. ≈ 1,4 mit Öl) → bei Vis ≈ 200 nm\n2. **Linsenfehler**: sphärische und chromatische Aberration, Astigmatismus\n3. Kontrast/Rauschen (S/N) und Pixelgröße des Detektors"
+    },
+    {
+     "nr": 7,
+     "frage": "Why much higher resolution in electron microscopy?",
+     "antwort": "Elektronen haben eine viel kleinere **De-Broglie-Wellenlänge**: λ = h/p ≈ 1,226 nm/√U[V] (nichtrelativistisch).\n• 200 kV (relativistisch): λ ≈ **2,5 pm** statt 400–700 nm\n• Damit ist die Beugungsgrenze kein Problem mehr; begrenzend sind die Aberrationen der Magnetlinsen (kleine Aperturwinkel α ≈ 10 mrad) → ≈ 0,1 nm, mit C_{s}-Korrektur < 0,05 nm.\nElektronen sind geladen → mit elektromagnetischen Linsen fokussier- und rasterbar."
+    }
+   ]
+  }
+ ]
+}

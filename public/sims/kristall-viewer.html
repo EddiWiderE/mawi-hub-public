@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kristall-Viewer 3D · Mawi Hub</title>
+<!--
+  MaWi Hub · Simulation „Kristall-Viewer 3D“ (MaWi III · VL1 · Ü1)
+  Vorgeschlagene Route: /mw3/kristall
+  Modi (über #hash direkt ansteuerbar): #zellen, #packung, #luecken, #miller
+  Eigenständige Datei: Design (Liquid Glass), Logik und Farben sind komplett enthalten.
+  Für die Einbindung: Header-Link „← Lernen“ zeigt auf /lernen; Fonts werden von Google Fonts geladen
+  (auf der Seite bereits vorhanden – Link kann dann entfallen).
+-->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* ===== MaWi Hub · Liquid Glass Simulation Base ===== */
+:root{
+  --bg:#050506; --bg-2:#0b0b0d;
+  --text:#f4f4f6; --muted:#9b9ba6; --faint:#5d5d68;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --radius:20px;
+  /* Werkzeugpalette – wird pro Seite überschrieben */
+  --a1:#5c9de2; --a2:#9085e9; --a3:#4cc48a; --a4:#e9b949; --a5:#f07a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb,var(--a1) 18%,transparent), transparent 60%),
+    radial-gradient(900px 520px at -10% 30%, color-mix(in srgb,var(--a2) 13%,transparent), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, color-mix(in srgb,var(--a3) 9%,transparent), transparent 60%),
+    linear-gradient(var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* feines Raster */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);
+}
+.wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 22px 40px}
+
+/* ---------- Liquid Glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 40%,rgba(255,255,255,.04));
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 20px 50px -20px rgba(0,0,0,.7),
+    0 2px 6px rgba(0,0,0,.35);
+}
+.glass::after{ /* Lichtkante */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 28%,transparent 72%,rgba(255,255,255,.05));
+  mix-blend-mode:screen;opacity:.7;
+}
+
+/* ---------- Header ---------- */
+header.top{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(140deg,var(--a1),var(--a2));color:#0a0a0b;box-shadow:0 0 22px -4px var(--a1)}
+.titles h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.titles .sub{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+header.top .spacer{flex:1}
+.chip{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted);background:rgba(255,255,255,.03)}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);transition:.2s}
+a.back:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+
+/* ---------- Modus-Leiste ---------- */
+.modebar{display:flex;gap:4px;padding:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.modebar::-webkit-scrollbar{display:none}
+.modebar button{
+  position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+  font:500 13px var(--sans);padding:9px 16px;border-radius:14px;cursor:pointer;transition:color .25s;white-space:nowrap
+}
+.modebar button:hover{color:var(--text)}
+.modebar button.on{color:#fff}
+.modebar .pill{
+  position:absolute;z-index:1;top:5px;bottom:5px;border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 55%,transparent),color-mix(in srgb,var(--a2) 40%,transparent));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 22px -6px var(--a1);
+  transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);
+}
+.modebar .num{font-family:var(--mono);font-size:10px;opacity:.55;margin-right:6px}
+
+/* ---------- Layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:1fr}}
+.stage{padding:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:min(66vh,620px);border-radius:14px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.035),rgba(0,0,0,.25));touch-action:none}
+.stage.tall canvas{height:min(74vh,700px)}
+.readout{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px}
+.kv{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.kv b{color:var(--text);font-weight:500}
+.kv.hl{border-color:color-mix(in srgb,var(--a1) 60%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.kv.hl b{color:#fff}
+.hint{font-size:12px;color:var(--faint);padding:6px 6px 0}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px}
+.panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px;font-family:var(--mono)}
+.ctrl{margin-bottom:14px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:7px}
+.ctrl .lab span:last-child{font-family:var(--mono);font-size:12px;color:var(--a1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--a1) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#d8d8e0);border:0;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 4px color-mix(in srgb,var(--a1) 25%,transparent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f1f1f5;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+select{width:100%;font:13px var(--sans);color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:12px;padding:9px 12px;outline:none;cursor:pointer}
+select option{background:#141416}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:500 12.5px var(--sans);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  border-radius:11px;padding:7px 12px;cursor:pointer;transition:.2s}
+.seg button:hover,.btn:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.seg button.on{color:#fff;border-color:color-mix(in srgb,var(--a1) 70%,transparent);background:color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.primary{color:#0a0a0b;border:0;background:linear-gradient(150deg,var(--a1),color-mix(in srgb,var(--a1) 60%,var(--a2)));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -6px var(--a1)}
+.btn.primary:hover{filter:brightness(1.1);color:#000}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer;user-select:none}
+.tog input{display:none}
+.tog .sw{width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.25s;border:1px solid var(--line-strong)}
+.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#e9e9ee;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tog input:checked+.sw{background:color-mix(in srgb,var(--a1) 70%,transparent)}
+.tog input:checked+.sw::after{left:18px}
+
+.info{font-size:13.5px;line-height:1.6;color:#d6d6de}
+.info p{margin-bottom:9px}
+.info b{color:#fff;font-weight:600}
+.info .f{display:block;font-family:var(--mono);font-size:12.5px;padding:9px 12px;margin:8px 0;border-radius:12px;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:#fff;overflow-x:auto;white-space:nowrap}
+.info .tip{font-size:12.5px;color:var(--muted);border-left:2px solid var(--a1);padding-left:10px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.colorbar{height:10px;border-radius:99px;margin:6px 0 4px}
+.cbl{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+
+/* Dynamische Listen */
+.listbox h3{margin-top:6px}
+.item{border:1px solid var(--line-strong);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.item .ctrl{margin-bottom:10px}
+.itemhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:8px}
+.itemhd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;box-shadow:0 0 8px currentColor}
+.itemhd .x{border:0;background:rgba(255,255,255,.06);color:var(--muted);width:24px;height:24px;border-radius:8px;cursor:pointer;font-size:12px}
+.itemhd .x:hover{background:rgba(255,93,93,.25);color:#fff}
+.addrow{display:flex;align-items:center;gap:10px}
+.btn.add{border-style:dashed;flex:1}
+.btn.add:disabled{opacity:.35;cursor:default}
+.cnt{font:11px var(--mono);color:var(--muted)}
+.item.collapsed .ctrl{display:none}
+.item.collapsed{padding-bottom:2px}
+.itemhd span::after{content:" ▾";color:var(--faint);font-weight:400}
+.item.collapsed .itemhd span::after{content:" ▸"}
+@media (min-width:981px){.stage{position:sticky;top:14px}}
+
+:root{--a1:#4fc3d9;--a2:#7b8cf0;--a3:#e9b949;--a4:#ef6a4c;--a5:#4cc48a;}
+</style>
+<!-- Mawi Hub: Handy-Breite und Einbettung (doppelte Kopf-/Modusleiste im Hub ausblenden) -->
+<script>if (window.top !== window.self) document.documentElement.classList.add('eingebettet');</script>
+<style id="mawi-anpassung">
+.main > *, header.top .titles { min-width: 0; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 640px) {
+  header.top { flex-wrap: wrap; gap: 8px 12px; }
+  header.top .spacer { display: none; }
+  header.top .titles { flex: 1 1 60%; }
+  .stage canvas { height: min(58vh, 520px); }
+  .stage.tall canvas { height: min(64vh, 560px); }
+}
+html.eingebettet header.top, html.eingebettet .modebar { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== MaWi Hub · Simulations-Kern (H) ===== */
+const H = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fmt = (x, d = 2) => {
+    if (!isFinite(x)) return '–';
+    const a = Math.abs(x);
+    if (a !== 0 && (a < 1e-3 || a >= 1e5)) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(d) + '·10' + sup(e); }
+    return x.toFixed(d).replace('.', ',');
+  };
+  const sub = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c] ?? c).join('');
+  const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? (c === '-' ? '⁻' : c)).join('');
+
+  // ---------- Farben ----------
+  const hex2rgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const ramp = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], f))).join(',')})`;
+  };
+  const rampRGB = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]); return a.map((v, k) => lerp(v, b[k], f));
+  };
+  // Spannungsskala: Druck (blau) – 0 (dunkel/neutral) – Zug (rot)
+  const STRESS = ['#2a3cff', '#00b2ff', '#24e08e', '#ffd93b', '#ff3b3b']; // Jet-Skala wie im Mohr-Konstruktor
+  const stress = ramp(STRESS); const stressRGB = rampRGB(STRESS);
+  const heat = ramp(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const heatRGB = rampRGB(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const alpha = (c, a) => { if (c.startsWith('#')) { const [r, g, b] = hex2rgb(c); return `rgba(${r},${g},${b},${a})`; } return c.replace('rgb(', 'rgba(').replace(')', `,${a})`); };
+
+  // ---------- Canvas ----------
+  function canvas(cv, onResize) {
+    const ctx = cv.getContext('2d'); const g = { cv, ctx, w: 0, h: 0, dpr: 1 };
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); g.dpr = Math.min(2, window.devicePixelRatio || 1);
+      g.w = r.width; g.h = r.height; cv.width = Math.round(r.width * g.dpr); cv.height = Math.round(r.height * g.dpr);
+      ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0); onResize && onResize();
+    };
+    new ResizeObserver(fit).observe(cv); fit(); return g;
+  }
+
+  // Koordinatensystem in Rechteck {x,y,w,h}
+  function plot(ctx, r, o) {
+    const X = x => r.x + (x - o.x0) / (o.x1 - o.x0) * r.w;
+    const Y = y => r.y + r.h - (y - o.y0) / (o.y1 - o.y0) * r.h;
+    const IX = px => o.x0 + (px - r.x) / r.w * (o.x1 - o.x0);
+    const IY = py => o.y0 + (r.y + r.h - py) / r.h * (o.y1 - o.y0);
+    const p = { X, Y, IX, IY, r, o };
+    p.axes = (opt = {}) => {
+      ctx.save(); ctx.font = '11px ' + css('--mono');
+      const tick = (a, b, n) => { const s = niceStep((b - a) / n); const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(10)); return out; };
+      const xt = opt.xticks || tick(o.x0, o.x1, opt.nx || 8), yt = opt.yticks || tick(o.y0, o.y1, opt.ny || 6);
+      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1;
+      if (opt.grid !== false) {
+        xt.forEach(v => { ctx.beginPath(); ctx.moveTo(X(v), r.y); ctx.lineTo(X(v), r.y + r.h); ctx.stroke(); });
+        yt.forEach(v => { ctx.beginPath(); ctx.moveTo(r.x, Y(v)); ctx.lineTo(r.x + r.w, Y(v)); ctx.stroke(); });
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      const ax = clamp(0, o.y0, o.y1), ay = clamp(0, o.x0, o.x1);
+      const yAxisX = opt.frame ? r.x : X(ay), xAxisY = opt.frame ? r.y + r.h : Y(ax);
+      ctx.beginPath(); ctx.moveTo(r.x, xAxisY); ctx.lineTo(r.x + r.w, xAxisY); ctx.moveTo(yAxisX, r.y); ctx.lineTo(yAxisX, r.y + r.h); ctx.stroke();
+      ctx.fillStyle = '#7d7d88'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const fx = opt.fx || (v => fmtTick(v)), fy = opt.fy || (v => fmtTick(v));
+      xt.forEach(v => { if (Math.abs(X(v) - yAxisX) > 3 || opt.frame) ctx.fillText(fx(v), X(v), xAxisY + 5); });
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      yt.forEach(v => { if (Math.abs(Y(v) - xAxisY) > 3 || opt.frame) ctx.fillText(fy(v), yAxisX - 6, Y(v)); });
+      ctx.fillStyle = '#b5b5c0'; ctx.font = '12px ' + css('--sans');
+      // x-Beschriftung: unter den Tick-Zahlen, wenn die Achse unten liegt, sonst rechts über der Achse mit Hintergrund
+      if (opt.xl) { ctx.textAlign = 'right'; if (xAxisY >= r.y + r.h - 2) { ctx.textBaseline = 'top'; ctx.fillText(opt.xl, r.x + r.w, xAxisY + 19); }
+        else { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.xl).width; ctx.fillStyle = 'rgba(6,9,20,.75)'; ctx.fillRect(r.x + r.w - tw - 4, xAxisY - 22, tw + 6, 16); ctx.fillStyle = '#b5b5c0'; ctx.fillText(opt.xl, r.x + r.w, xAxisY - 7); } }
+      // y-Beschriftung: über dem Diagramm, damit sie nie mit Kurven oder Legenden kollidiert
+      if (opt.yl) { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.yl).width; const lx = Math.min(yAxisX - 4, r.x + r.w - tw); ctx.textAlign = 'left'; ctx.fillText(opt.yl, Math.max(2, lx), r.y - 5); }
+      ctx.restore(); return p;
+    };
+    p.line = (f, col, lw = 2, n = 400, dash) => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const x = o.x0 + (o.x1 - o.x0) * i / n; const y = f(x);
+        if (!isFinite(y) || y > o.y1 + (o.y1 - o.y0) * 3 || y < o.y0 - (o.y1 - o.y0) * 3) { pen = false; continue; }
+        pen ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); pen = true; }
+      ctx.stroke(); ctx.restore(); return p;
+    };
+    p.pts = (arr, col, lw = 2, dash) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+      arr.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); ctx.restore(); return p; };
+    p.clip = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); fn(); ctx.restore(); return p; };
+    return p;
+  }
+  function niceStep(raw) { const e = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+  function fmtTick(v) { if (v === 0) return '0'; const a = Math.abs(v); if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e', 'e'); return (+v.toPrecision(4)).toString().replace('.', ','); }
+
+  // ---------- Zeichenhilfen ----------
+  function arrow(ctx, x1, y1, x2, y2, col, lw = 2, head = 9) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 1) return;
+    const hh = Math.min(head, L * .45);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hh * .8, y2 - Math.sin(a) * hh * .8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - hh * Math.cos(a - .38), y2 - hh * Math.sin(a - .38)); ctx.lineTo(x2 - hh * Math.cos(a + .38), y2 - hh * Math.sin(a + .38)); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function text(ctx, s, x, y, o = {}) {
+    ctx.save(); ctx.font = `${o.w || 500} ${o.size || 12}px ${o.mono ? css('--mono') : css('--sans')}`; ctx.fillStyle = o.col || '#e6e6ee';
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.bg) { const m = ctx.measureText(s); const pw = m.width + 10, ph = (o.size || 12) + 8; let bx = x - (o.align === 'center' ? pw / 2 : o.align === 'right' ? pw - 5 : 5);
+      ctx.fillStyle = o.bg; roundRect(ctx, bx, y - ph / 2, pw, ph, 6); ctx.fill(); ctx.fillStyle = o.col || '#e6e6ee'; }
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function ball(ctx, x, y, r, col, a = 1) {
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,' + (.85 * a) + ')'); g.addColorStop(.25, alpha(col, a)); g.addColorStop(1, alpha(darken(col, .45), a));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  function darken(c, f) { const [r, g, b] = c.startsWith('#') ? hex2rgb(c) : c.match(/\d+/g).map(Number); return `rgb(${Math.round(r * (1 - f))},${Math.round(g * (1 - f))},${Math.round(b * (1 - f))})`; }
+
+  // 3D-Hilfe: Rotation + Perspektive
+  function cam(yaw, pitch, scale, cx, cy, dist = 6) {
+    const cy_ = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return ([x, y, z]) => {
+      let X = cy_ * x + sy * z, Z = -sy * x + cy_ * z; let Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+      const f = dist / (dist + Z); return { x: cx + X * scale * f, y: cy - Y * scale * f, z: Z, f };
+    };
+  }
+  function orbit(cv, st, redraw) { // Ziehen zum Drehen
+    let d = null;
+    cv.addEventListener('pointerdown', e => { if (!st.orbit) return; d = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!d) return; st.yaw = d.yaw + (e.clientX - d.x) * .01; st.pitch = clamp(d.pitch + (e.clientY - d.y) * .01, -1.5, 1.5); redraw(); });
+    cv.addEventListener('pointerup', () => d = null);
+  }
+
+  // ---------- App ----------
+  function app(cfg) {
+    document.title = cfg.title + ' · Mawi Hub';
+    const root = $('#app');
+    root.innerHTML = `
+      <header class="top glass"><div class="logo">${cfg.logo || 'Mw'}</div>
+        <div class="titles"><h1>${cfg.title}</h1><div class="sub">${cfg.sub || ''}</div></div>
+        <div class="spacer"></div><span class="chip">${cfg.course}</span><a class="back" href="${cfg.back || '/lernen'}">← Lernen</a></header>
+      <nav class="modebar glass"><div class="pill"></div></nav>
+      <div class="main"><section class="stage glass ${cfg.tall ? 'tall' : ''}"><canvas></canvas><div class="readout"></div><div class="hint"></div></section>
+        <aside class="side"><div class="panel glass"><h3>Steuerung</h3><div class="ctrls"></div></div>
+          <div class="panel glass"><h3>Was passiert hier?</h3><div class="info"></div></div></aside></div>`;
+    const bar = $('.modebar', root), pill = $('.pill', bar), ctrls = $('.ctrls', root), info = $('.info', root), ro = $('.readout', root), hint = $('.hint', root);
+    const cv = $('canvas', root);
+    const A = { mode: null, S: {}, t: 0, cv, root };
+    const g = canvas(cv, () => A.draw && A.draw());
+    A.g = g;
+    A.readout = (items) => { ro.innerHTML = items.map(([k, v, hl]) => `<span class="kv ${hl ? 'hl' : ''}">${k} <b>${v}</b></span>`).join(''); };
+    A.draw = () => { if (!A.mode) return; const { ctx, w, h } = g; ctx.clearRect(0, 0, w, h); A.mode.draw(ctx, w, h, A.S, A); };
+    const ui = {
+      slider(key, label, min, max, step, val, f = v => fmt(v, 2)) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${label}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min, max, step, value: val });
+        d.append(l, inp); ctrls.append(d); A.S[key] = +val;
+        const upd = () => { A.S[key] = +inp.value; l.lastChild.textContent = f(+inp.value); inp.style.setProperty('--p', ((inp.value - min) / (max - min) * 100) + '%'); };
+        inp.addEventListener('input', () => { upd(); A.mode.change && A.mode.change(key, A.S, A); A.draw(); }); upd();
+        return { set(v) { inp.value = v; upd(); }, el: d };
+      },
+      seg(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); if (label) d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('div', 'seg'); d.append(s); ctrls.append(d); A.S[key] = val;
+        opts.forEach(([v, t]) => { const b = el('button', v === val ? 'on' : '', t); b.onclick = () => { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); A.S[key] = v; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; s.append(b); });
+        return d;
+      },
+      select(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('select'); opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = val; d.append(s); ctrls.append(d); A.S[key] = val;
+        s.onchange = () => { A.S[key] = s.value; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return s;
+      },
+      toggle(key, label, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('label', 'ctrl tog', `<span>${label}</span><input type="checkbox" ${val ? 'checked' : ''}><span class="sw"></span>`); ctrls.append(d); A.S[key] = val;
+        d.querySelector('input').onchange = e => { A.S[key] = e.target.checked; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return d;
+      },
+      buttons(list) { const d = el('div', 'ctrl btnrow'); list.forEach(([t, fn, cls]) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = () => { fn(A.S, A); A.draw(); }; d.append(b); }); ctrls.append(d); return d; },
+      html(h) { const d = el('div', 'ctrl', h); ctrls.append(d); return d; },
+      // Dynamische Liste: Einträge mit eigenen Reglern, „＋“ zum Hinzufügen, „✕“ zum Entfernen
+      list(key, o) {
+        const box = el('div', 'ctrl listbox'); ctrls.append(box);
+        if (!(cfg.keep && Array.isArray(A.S[key]))) A.S[key] = (o.init || []).map(x => ({ ...x }));
+        const arr = () => A.S[key];
+        const render = () => {
+          box.innerHTML = o.title ? `<h3>${o.title}</h3>` : '';
+          arr().forEach((it, i) => {
+            const card = el('div', 'item' + ((it._open === false || (it._open == null && i < arr().length - 1 && arr().length > 4)) ? ' collapsed' : '')); const hd = el('div', 'itemhd', `<span><i style="background:${(o.colors || [])[i % ((o.colors || []).length || 1)] || 'var(--a1)'}"></i>${o.label(i, it)}</span>`);
+            if (arr().length > (o.min ?? 0)) { const x = el('button', 'x', '✕'); x.title = 'Entfernen'; x.onclick = () => { arr().splice(i, 1); render(); A.draw(); }; hd.append(x); }
+            hd.firstChild.style.cursor = 'pointer'; hd.firstChild.title = 'Auf-/Zuklappen'; hd.firstChild.onclick = () => { it._open = card.classList.contains('collapsed'); card.classList.toggle('collapsed'); };
+            card.append(hd);
+            o.fields.forEach(([k, lab, mn, mx, st, f]) => { if (mn === 'select') { const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${lab}</span><span></span>`)); const sel = el('select'); mx.forEach(([v, t]) => sel.append(new Option(t, v))); sel.value = it[k]; sel.onchange = () => { it[k] = sel.value; render(); A.draw(); }; d.append(sel); card.append(d); return; } const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${lab}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min: mn, max: mx, step: st, value: it[k] });
+              const upd = () => { it[k] = +inp.value; l.lastChild.textContent = (f || (v => fmt(v, 2)))(+inp.value); inp.style.setProperty('--p', ((inp.value - mn) / (mx - mn) * 100) + '%'); };
+              inp.addEventListener('input', () => { upd(); A.draw(); }); upd(); d.append(l, inp); card.append(d); });
+            box.append(card);
+          });
+          const add = el('button', 'btn add', `＋ ${o.add}`); add.disabled = arr().length >= o.max; add.onclick = () => { arr().push(o.make(arr().length, arr())); render(); A.draw(); };
+          const cnt = el('span', 'cnt', `${arr().length} / ${o.max}`); const row = el('div', 'addrow'); row.append(add, cnt); box.append(row);
+        };
+        render(); return { render };
+      },
+      heading(t) { const d = el('h3', '', t); d.style.marginTop = '18px'; ctrls.append(d); return d; },
+    };
+    A.ui = ui;
+    function setMode(i) {
+      const m = cfg.modes[i]; A.mode = m; if (!cfg.keep) A.S = {}; A.t = 0; ctrls.innerHTML = ''; ro.innerHTML = ''; hint.textContent = m.hint || '';
+      info.innerHTML = m.info || ''; bar.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+      const b = bar.querySelectorAll('button')[i]; pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+      if (!cfg.keep || A.S.yaw == null) { A.S.yaw = .6; A.S.pitch = .35; } A.S.orbit = !!m.orbit;
+      m.setup && m.setup(ui, A.S, A); A.draw();
+      try { history.replaceState(null, '', '#' + m.id); } catch (e) { }
+    }
+    cfg.modes.forEach((m, i) => { const b = el('button', '', `<span class="num">${String(i + 1).padStart(2, '0')}</span>${m.name}${m.link ? ' ↗' : ''}`); b.onclick = () => m.link ? (location.href = m.link) : setMode(i); bar.append(b); });
+    // Zeiger
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    ['pointerdown', 'pointermove', 'pointerup', 'pointerleave'].forEach(t => cv.addEventListener(t, e => { if (A.mode && A.mode.pointer) { const [x, y] = pos(e); if (A.mode.pointer(t.replace('pointer', ''), x, y, A.S, A, e) !== false) A.draw(); } }));
+    orbit(cv, new Proxy({}, { get: (_, k) => A.S[k], set: (_, k, v) => (A.S[k] = v, true) }), () => A.draw());
+    // Animation
+    let last = performance.now();
+    // Safari lässt Animationsframes in Rahmen/Stromsparmodus aus: dann nach 100 ms trotzdem weiter (Mawi Hub)
+    const bild = f => { let ok = false; const id = requestAnimationFrame(t => { ok = true; f(t); }); setTimeout(() => { if (!ok) { cancelAnimationFrame(id); f(performance.now()); } }, 100); };
+    const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (A.mode && A.mode.tick && !document.hidden) { if (A.mode.tick(dt, A.S, A) !== false) A.draw(); } bild(loop); };
+    bild(loop);
+    let start = cfg.modes.findIndex(m => '#' + m.id === location.hash && !m.link); if (start < 0) start = cfg.modes.findIndex(m => !m.link);
+    { let los = false; const go = () => { if (!los) { los = true; setMode(start); } }; requestAnimationFrame(go); setTimeout(go, 50); } // Start auch ohne Frame (Safari)
+    window.addEventListener('resize', () => { const b = bar.querySelector('button.on'); if (b) { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; } });
+    return A;
+  }
+
+  // Zufall mit Seed
+  function rng(seed = 1) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  const gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // erf
+  function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return s * y; }
+  const erfc = x => 1 - erf(x);
+
+  return { sub, $, el, css, clamp, lerp, fmt, sup, ramp, rampRGB, stress, stressRGB, STRESS, heat, heatRGB, alpha, darken, canvas, plot, arrow, text, roundRect, ball, cam, app, rng, gauss, erf, erfc };
+})();
+
+</script>
+<script>
+/*@ {"title":"Kristall-Viewer 3D","course":"MaWi III · VL1 · Ü1","route":"/mw3/kristall","palette":{"a1":"#4fc3d9","a2":"#7b8cf0","a3":"#e9b949","a4":"#ef6a4c","a5":"#4cc48a"}} @*/
+const CY = '#4fc3d9', IND = '#7b8cf0', GOLD = '#e9b949', RED = '#ef6a4c', GRN = '#4cc48a';
+const S3 = Math.sqrt(3), S2 = Math.SQRT2;
+const STRUCT = {
+  kp: { name: 'kubisch primitiv (kP)', z: 1, kz: 6, rA: .5, touch: 'Würfelkante', pd: Math.PI / 6 },
+  krz: { name: 'kubisch raumzentriert (krz)', z: 2, kz: 8, rA: S3 / 4, touch: 'Raumdiagonale', pd: Math.PI * S3 / 8 },
+  kfz: { name: 'kubisch flächenzentriert (kfz)', z: 4, kz: 12, rA: S2 / 4, touch: 'Flächendiagonale', pd: Math.PI / (3 * S2) },
+  hdp: { name: 'hexagonal dichteste Packung (hdp)', z: 6, kz: 12, rA: .5, touch: 'Basiskante a', pd: Math.PI / (3 * S2) },
+};
+function atomsOf(t) {
+  const A = []; const cube = () => { for (let i = 0; i < 8; i++) A.push({ p: [i & 1, i >> 1 & 1, i >> 2 & 1], w: 1 / 8, k: 'Ecke' }); };
+  if (t === 'kp') cube();
+  if (t === 'krz') { cube(); A.push({ p: [.5, .5, .5], w: 1, k: 'Mitte' }); }
+  if (t === 'kfz') { cube(); [[.5, .5, 0], [.5, .5, 1], [.5, 0, .5], [.5, 1, .5], [0, .5, .5], [1, .5, .5]].forEach(p => A.push({ p, w: .5, k: 'Fläche' })); }
+  if (t === 'hdp') { const c = 1.633;
+    for (const z of [0, c]) { for (let i = 0; i < 6; i++) A.push({ p: [.5 + Math.cos(i * Math.PI / 3), .5 + Math.sin(i * Math.PI / 3), z], w: 1 / 6, k: 'Ecke' }); A.push({ p: [.5, .5, z], w: .5, k: 'Basismitte' }); }
+    for (let i = 0; i < 3; i++) { const a = Math.PI / 6 + i * 2 * Math.PI / 3, r = 1 / S3; A.push({ p: [.5 + r * Math.cos(a), .5 + r * Math.sin(a), c / 2], w: 1, k: 'innen' }); } }
+  return A;
+}
+const view = (S, w, h, s = 2.1, cz = .5) => { const P0 = H.cam(S.yaw, S.pitch, Math.min(w, h) / s, w / 2, h / 2 + 10, 6); return v => P0([v[0] - .5, v[2] - cz, v[1] - .5]); };
+function cellEdges(ctx, P, t, col = 'rgba(255,255,255,.35)') {
+  ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 1.3;
+  const seg = (a, b) => { const p = P(a), q = P(b); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); };
+  if (t === 'hdp') { const c = 1.633; const hx = z => [...Array(6)].map((_, i) => [.5 + Math.cos(i * Math.PI / 3), .5 + Math.sin(i * Math.PI / 3), z]);
+    const b = hx(0), u = hx(c); for (let i = 0; i < 6; i++) { seg(b[i], b[(i + 1) % 6]); seg(u[i], u[(i + 1) % 6]); seg(b[i], u[i]); } }
+  else { const v = i => [i & 1, i >> 1 & 1, i >> 2 & 1]; [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => seg(v(a), v(b))); }
+  ctx.restore();
+}
+function axesLbl(ctx, P) { [['x', [1.25, 0, 0], RED], ['y', [0, 1.25, 0], GRN], ['z', [0, 0, 1.25], CY]].forEach(([n, v, c]) => { const o = P([0, 0, 0]), q = P(v); ctx.save(); ctx.globalAlpha = .6; H.arrow(ctx, o.x, o.y, q.x, q.y, c, 1.5, 7); ctx.restore(); H.text(ctx, n, q.x + 6, q.y, { col: c, mono: true }); }); }
+const drawBalls = (ctx, P, list) => list.map(o => ({ ...o, q: P(o.p) })).sort((a, b) => b.q.z - a.q.z).forEach(o => { if (o.ring) { ctx.strokeStyle = o.col; ctx.lineWidth = 2; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.arc(o.q.x, o.q.y, o.r * o.q.f, 0, 7); ctx.stroke(); ctx.setLineDash([]); } else H.ball(ctx, o.q.x, o.q.y, o.r * o.q.f, o.col, o.a ?? .92); });
+
+// Lücken
+const HOLES = {
+  kfz: { okt: { pos: [[.5, .5, .5], [.5, 0, 0], [0, .5, 0], [0, 0, .5], [.5, 1, 0], [1, .5, 0], [.5, 0, 1], [0, .5, 1], [1, 0, .5], [0, 1, .5], [.5, 1, 1], [1, .5, 1], [1, 1, .5]], n: 4, rr: S2 - 1, sel: [.5, .5, .5] },
+    tet: { pos: [.25, .75].flatMap(x => [.25, .75].flatMap(y => [.25, .75].map(z => [x, y, z]))), n: 8, rr: Math.sqrt(1.5) - 1, sel: [.25, .25, .25] } },
+  krz: { okt: { pos: [[.5, .5, 0], [.5, .5, 1], [.5, 0, .5], [.5, 1, .5], [0, .5, .5], [1, .5, .5], [.5, 0, 0], [0, .5, 0], [0, 0, .5], [.5, 1, 1], [1, .5, 1], [1, 1, .5], [.5, 1, 0], [1, .5, 0], [.5, 0, 1], [0, .5, 1], [1, 0, .5], [0, 1, .5]], n: 6, rr: 2 / S3 - 1, sel: [.5, .5, 0] },
+    tet: { pos: [[.5, .25, 0], [.5, .75, 0], [.25, .5, 0], [.75, .5, 0], [.5, .25, 1], [.5, .75, 1], [.25, .5, 1], [.75, .5, 1], [0, .5, .25], [0, .5, .75], [0, .25, .5], [0, .75, .5], [1, .5, .25], [1, .5, .75], [1, .25, .5], [1, .75, .5], [.5, 0, .25], [.5, 0, .75], [.25, 0, .5], [.75, 0, .5], [.5, 1, .25], [.5, 1, .75], [.25, 1, .5], [.75, 1, .5]], n: 12, rr: Math.sqrt(5 / 3) - 1, sel: [.5, .25, 0] } },
+};
+const FE = { kfz: { a: .3647, lab: 'γ-Fe (912 °C)' }, krz: { a: .2866, lab: 'α-Fe (RT)' } };
+const INT = { C: .077, N: .071, H: .046, B: .087, O: .060 };
+
+// Miller-Ebene ∩ Einheitswürfel
+function planePoly(h, k, l, n = 1) {
+  const o = [h < 0 ? 1 : 0, k < 0 ? 1 : 0, l < 0 ? 1 : 0]; const N = [h, k, l];
+  const f = p => N[0] * (p[0] - o[0]) + N[1] * (p[1] - o[1]) + N[2] * (p[2] - o[2]) - n;
+  const v = i => [i & 1, i >> 1 & 1, i >> 2 & 1]; const pts = [];
+  [[0, 1], [2, 3], [4, 5], [6, 7], [0, 2], [1, 3], [4, 6], [5, 7], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(([a, b]) => { const A = v(a), B = v(b), fa = f(A), fb = f(B);
+    if (Math.abs(fa) < 1e-9) pts.push(A); if ((fa < 0 && fb > 0) || (fa > 0 && fb < 0)) { const t = fa / (fa - fb); pts.push(A.map((x, i) => x + t * (B[i] - x))); } });
+  const uniq = []; pts.forEach(p => { if (!uniq.some(q => Math.hypot(...q.map((x, i) => x - p[i])) < 1e-6)) uniq.push(p); }); if (uniq.length < 3) return null;
+  const c = uniq.reduce((s, p) => s.map((x, i) => x + p[i] / uniq.length), [0, 0, 0]); const nn = Math.hypot(...N); const nz = N.map(x => x / nn);
+  let u = Math.abs(nz[0]) < .9 ? [1, 0, 0] : [0, 1, 0]; const d = u.reduce((s, x, i) => s + x * nz[i], 0); u = u.map((x, i) => x - d * nz[i]); const ul = Math.hypot(...u); u = u.map(x => x / ul);
+  const vv = [nz[1] * u[2] - nz[2] * u[1], nz[2] * u[0] - nz[0] * u[2], nz[0] * u[1] - nz[1] * u[0]];
+  return uniq.map(p => ({ p, a: Math.atan2(p.reduce((s, x, i) => s + (x - c[i]) * vv[i], 0), p.reduce((s, x, i) => s + (x - c[i]) * u[i], 0)) })).sort((a, b) => a.a - b.a).map(o => o.p);
+}
+const poly = (ctx, P, pts, fill, stroke) => { ctx.beginPath(); pts.forEach((p, i) => { const q = P(p); i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y); }); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); };
+const mi = a => a.map(x => x < 0 ? Math.abs(x) + '̅' : x).join('');
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+
+H.app({
+  title: 'Kristall-Viewer 3D', sub: 'Elementarzellen · Packung · Lücken · Miller-Indizes', course: 'MaWi III', logo: '◇', tall: true,
+  modes: [
+    { id: 'zellen', name: 'Elementarzellen', orbit: true,
+      info: `<p>Atome auf Ecken, Flächen und Kanten gehören mehreren Zellen gleichzeitig. Zählregel (kubisch):</p>
+        <span class="f">Ecke ⅛ · Kante ¼ · Fläche ½ · innen 1</span>
+        <p>Beim hdp-Prisma: Ecke ⅙, Basismitte ½, innen 1 → 6 Atome. (Die primitive Zelle ist ⅓ davon mit 2 Atomen.)</p>
+        <p><b>Koordinationszahl</b> = Anzahl nächster Nachbarn.</p>
+        <p class="tip">„Anteile“ zeigt nur den Teil jedes Atoms, der in der Zelle liegt, als Füllstand.</p>`,
+      hint: 'Ziehen dreht die Zelle.',
+      setup(ui) { ui.seg('t', 'Struktur', [['kp', 'kP'], ['krz', 'krz'], ['kfz', 'kfz'], ['hdp', 'hdp']], 'kfz'); ui.slider('r', 'Kugelgröße (relativ)', .2, 1, .01, .45, v => Math.round(v * 100) + ' %'); ui.toggle('frac', 'Anteile pro Zelle zeigen', false); ui.toggle('nn', 'Nachbarn eines Atoms markieren', false); },
+      draw(ctx, w, h, S, A) {
+        const st = STRUCT[S.t], at = atomsOf(S.t); const P = view(S, w, h, S.t === 'hdp' ? 3.2 : 2.1, S.t === 'hdp' ? .8 : .5);
+        cellEdges(ctx, P, S.t); axesLbl(ctx, P);
+        const R = st.rA * S.r * Math.min(w, h) / (S.t === 'hdp' ? 3.2 : 2.1);
+        let ref = null; if (S.nn) { ref = S.t === 'krz' ? [.5, .5, .5] : S.t === 'kfz' ? [.5, .5, 1] : S.t === 'hdp' ? [.5, .5, 1.633 / 2] : [0, 0, 0]; }
+        drawBalls(ctx, P, at.map(a => { const d = ref ? Math.hypot(...a.p.map((x, i) => x - ref[i])) : 9; const near = ref && d > .01 && d < st.rA * 2 + .02;
+          return { p: a.p, r: R, col: near ? GOLD : (ref && d < .01) ? RED : a.k === 'Ecke' ? CY : a.k === 'innen' || a.k === 'Mitte' ? IND : '#a9b7ff', a: S.frac ? .25 + .7 * a.w : .92 }; }));
+        if (S.frac) at.forEach(a => { const q = P(a.p); H.text(ctx, a.w === 1 ? '1' : a.w === .5 ? '½' : a.w === .125 ? '⅛' : '⅙', q.x, q.y, { align: 'center', col: '#fff', w: 700, size: 12 }); });
+        const counts = {}; at.forEach(a => counts[a.k] = (counts[a.k] || 0) + 1);
+        A.readout([['Struktur', st.name], ['Atome/Zelle', Object.entries(counts).map(([k, n]) => `${n}×${k}`).join(' + ') + ' = ' + st.z, true], ['KZ', st.kz], ['PD', H.fmt(st.pd * 100, 1) + ' %'], ['Beispiele', { kp: 'Po', krz: 'α-Fe, Cr, W, Mo', kfz: 'Cu, Al, Ni, γ-Fe', hdp: 'Mg, Zn, Ti, Co' }[S.t]]]);
+      } },
+    { id: 'packung', name: 'Packungsdichte', orbit: true,
+      info: `<p>Packungsdichte = Volumen der Atome / Zellvolumen. Die Atome berühren sich entlang der dichtest gepackten Richtung:</p>
+        <span class="f">kP:  a = 2R  →  PD = π/6 ≈ 52 %</span>
+        <span class="f">krz: √3·a = 4R  →  PD = π√3/8 ≈ 68 %</span>
+        <span class="f">kfz: √2·a = 4R  →  PD = π/(3√2) ≈ 74 %</span>
+        <p>kfz und hdp sind gleich dicht. Sie unterscheiden sich nur in der Stapelfolge der dichtesten Ebenen: <b>ABCABC</b> gegen <b>ABAB</b>.</p>`,
+      hint: 'Ziehen dreht die Zelle. Gelb: Berührlinie.',
+      setup(ui) { ui.seg('t', 'Struktur', [['kp', 'kP'], ['krz', 'krz'], ['kfz', 'kfz']], 'krz'); ui.select('el', 'Element (für a)', [['2.866|Fe', 'α-Fe (krz, a = 0,2866 nm)'], ['3.615|Cu', 'Cu (kfz, a = 0,3615 nm)'], ['4.05|Al', 'Al (kfz, a = 0,405 nm)'], ['3.165|W', 'W (krz, a = 0,3165 nm)'], ['3.36|Po', 'Po (kP, a = 0,336 nm)']], '2.866|Fe'); ui.toggle('cut', 'Schnittebene der Berührung', true); },
+      draw(ctx, w, h, S, A) {
+        const st = STRUCT[S.t], at = atomsOf(S.t); const P = view(S, w, h, 2.1); const sc = Math.min(w, h) / 2.1; cellEdges(ctx, P, S.t);
+        const tl = S.t === 'kp' ? [[0, 0, 0], [1, 0, 0]] : S.t === 'krz' ? [[0, 0, 0], [1, 1, 1]] : [[0, 0, 0], [1, 1, 0]];
+        if (S.cut) { const pl = S.t === 'kp' ? [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]] : S.t === 'krz' ? [[0, 0, 0], [1, 1, 0], [1, 1, 1], [0, 0, 1]] : [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]; poly(ctx, P, pl, 'rgba(233,185,73,.10)', 'rgba(233,185,73,.4)'); }
+        drawBalls(ctx, P, at.map(a => ({ p: a.p, r: st.rA * sc, col: a.k === 'Ecke' ? CY : IND, a: .55 })));
+        const a = P(tl[0]), b = P(tl[1]); ctx.strokeStyle = GOLD; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        const [av, el] = S.el.split('|'); const aa = +av / 10, R = aa * st.rA;
+        A.readout([['Berührung', st.touch], ['R / a', H.fmt(st.rA, 4)], ['Atome/Zelle', st.z], ['PD', H.fmt(st.pd * 100, 2) + ' %', true], [`R (${el}, falls ${S.t})`, H.fmt(R, 4) + ' nm'], ['Leervolumen', H.fmt(100 - st.pd * 100, 1) + ' %']]);
+      } },
+    { id: 'luecken', name: 'Lücken', orbit: true,
+      info: `<p>Zwischengitterplätze in dichten Packungen: Die größte Kugel, die in eine Lücke passt, hat den Radius r = (Abstand Lücke–Atom) − R.</p>
+        <span class="f">kfz:  r_Okt = 0,414 R  ·  r_Tet = 0,225 R</span>
+        <span class="f">krz:  r_Okt = 0,155 R  ·  r_Tet = 0,291 R</span>
+        <p><b>Wo passt C in γ-Fe?</b> In die Oktaederlücke: r_Okt ≈ 0,053 nm. C (≈ 0,077 nm) weitet das Gitter auf, deshalb ist die Löslichkeit in γ-Fe hoch (bis 2,1 Gew.-%).</p>
+        <p>Im <b>α-Fe</b> sind alle Lücken sehr klein. C sitzt trotzdem auf Oktaederplätzen, weil dort nur 2 Fe-Atome eng anliegen (Achse in c-Richtung). Das erzeugt eine tetragonale Verzerrung, Löslichkeit max. 0,02 Gew.-%.</p>`,
+      hint: 'Ziehen dreht die Zelle. Die gelbe Kugel ist die größte, die in die markierte Lücke passt.',
+      setup(ui) { ui.seg('t', 'Gitter', [['kfz', 'kfz (γ-Fe)'], ['krz', 'krz (α-Fe)']], 'kfz'); ui.seg('hl', 'Lücke', [['okt', 'Oktaeder'], ['tet', 'Tetraeder']], 'okt'); ui.seg('ia', 'Fremdatom', Object.keys(INT).map(k => [k, k]), 'C'); ui.toggle('all', 'Alle Lücken dieses Typs zeigen', false); ui.slider('r', 'Wirtsatome (Größe)', .15, 1, .01, .35, v => Math.round(v * 100) + ' %'); },
+      draw(ctx, w, h, S, A) {
+        const st = STRUCT[S.t], at = atomsOf(S.t), Hh = HOLES[S.t][S.hl]; const P = view(S, w, h, 2.1); const sc = Math.min(w, h) / 2.1; cellEdges(ctx, P, S.t);
+        const R = st.rA, rh = Hh.rr * R; const sel = Hh.sel;
+        // Koordinationspolyeder
+        const nb = at.map(a => a.p).concat(S.t === 'kfz' ? [] : []).filter(p => Math.abs(Math.hypot(...p.map((x, i) => x - sel[i])) - (R + rh)) < .02);
+        // für krz-Oktaeder fehlen Nachbarzellen-Atome: ergänzen
+        let nbs = nb; if (S.t === 'krz' && S.hl === 'okt') nbs = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [1, 1, 0], [.5, .5, .5], [.5, .5, -.5]];
+        if (S.t === 'krz' && S.hl === 'tet') nbs = [[0, 0, 0], [1, 0, 0], [.5, .5, .5], [.5, .5, -.5]];
+        ctx.strokeStyle = H.alpha(GOLD, .6); ctx.lineWidth = 1.5; nbs.forEach((p, i) => nbs.forEach((q, j) => { if (j <= i) return; const d = Math.hypot(...p.map((x, k) => x - q[k])); const lim = S.hl === 'okt' ? (S.t === 'kfz' ? .72 : 1.01) : 1.01; if (d < lim + .01 && d > .01) { const a = P(p), b = P(q); ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }));
+        const list = at.map(a => ({ p: a.p, r: R * S.r * sc, col: nbs.some(q => Math.hypot(...q.map((x, i) => x - a.p[i])) < 1e-6) ? '#c9d6ff' : CY, a: .5 }));
+        nbs.filter(q => !at.some(a => Math.hypot(...q.map((x, i) => x - a.p[i])) < 1e-6)).forEach(p => list.push({ p, r: R * S.r * sc, col: '#c9d6ff', a: .3 }));
+        if (S.all) Hh.pos.forEach(p => list.push({ p, r: 5, col: S.hl === 'okt' ? RED : GRN, a: .9 }));
+        const fe = FE[S.t]; const rnm = rh * fe.a, Rnm = R * fe.a, ri = INT[S.ia];
+        list.push({ p: sel, r: rh * sc, col: GOLD, a: .95 }); list.push({ p: sel, r: (ri / fe.a) * sc, col: '#fff', ring: true });
+        drawBalls(ctx, P, list);
+        const q = P(sel); H.text(ctx, S.ia + ' (gestrichelt)', q.x + (ri / fe.a) * sc * q.f + 8, q.y, { col: '#fff', size: 11, bg: 'rgba(0,0,0,.55)' });
+        A.readout([['Gitter', fe.lab + ', a = ' + fe.a + ' nm'], ['Lücken/Zelle', Hh.n], ['r / R', H.fmt(Hh.rr, 3), true], ['R_Fe', H.fmt(Rnm, 4) + ' nm'], ['r_Lücke', H.fmt(rnm, 4) + ' nm', true], [`r_${S.ia}`, ri + ' nm'], ['Aufweitung', ri > rnm ? '+' + H.fmt((ri / rnm - 1) * 100, 0) + ' %' : 'passt']]);
+      } },
+    { id: 'miller', name: 'Miller-Indizes', orbit: true,
+      info: `<p><b>Ebene (hkl):</b> Achsenabschnitte in Einheiten von a bestimmen, Kehrwerte bilden, auf kleinste ganze Zahlen bringen. Index 0 bedeutet parallel zur Achse. Negative Indizes: Ursprung in die Nachbarecke verschieben.</p>
+        <p><b>Richtung [uvw]:</b> Vektor vom Ursprung zum Punkt (u, v, w).</p>
+        <span class="f">d_hkl = a / √(h² + k² + l²)    (kubisch)</span>
+        <span class="f">[uvw] liegt in (hkl)  ⇔  hu + kv + lw = 0</span>
+        <p class="tip">Quiz-Modus: Es wird eine zufällige Ebene gezeigt. Stelle h, k, l so ein, dass deine Ebene (blau) mit der gelben übereinstimmt.</p>`,
+      hint: 'Ziehen dreht die Zelle.',
+      setup(ui, S) {
+        ui.slider('h', 'h', -3, 3, 1, 1, v => v); ui.slider('k', 'k', -3, 3, 1, 1, v => v); ui.slider('l', 'l', -3, 3, 1, 1, v => v);
+        ui.toggle('par', 'Parallele Ebenen der Schar', false);
+        ui.heading('Richtung [uvw]'); ui.slider('u', 'u', -2, 2, 1, 1, v => v); ui.slider('v', 'v', -2, 2, 1, -1, v => v); ui.slider('w', 'w', -2, 2, 1, 0, v => v);
+        ui.buttons([['🎲 Quiz: Ebene erkennen', S => { const r = () => Math.floor(Math.random() * 5) - 2; let q; do q = [r(), r(), r()]; while (q.every(x => !x) || gcd(gcd(q[0], q[1]), q[2]) !== 1); S.quiz = q; }, 'primary'], ['Quiz beenden', S => S.quiz = null]]);
+        S.quiz = null;
+      },
+      draw(ctx, w, h, S, A) {
+        const P = view(S, w, h, 2.0); cellEdges(ctx, P, 'kp'); axesLbl(ctx, P);
+        drawBalls(ctx, P, atomsOf('kp').map(a => ({ p: a.p, r: 6, col: CY, a: .8 })));
+        const N = [S.h, S.k, S.l], zero = N.every(x => !x);
+        if (S.quiz) { const pq = planePoly(...S.quiz); if (pq) poly(ctx, P, pq, 'rgba(233,185,73,.28)', GOLD); }
+        if (!zero) {
+          const g = gcd(gcd(S.h, S.k), S.l);
+          if (S.par) for (let n = -6; n <= 6; n++) { if (n === 1) continue; const p = planePoly(S.h, S.k, S.l, n); if (p) poly(ctx, P, p, 'rgba(123,140,240,.06)', 'rgba(123,140,240,.35)'); }
+          const pp = planePoly(S.h, S.k, S.l); if (pp) poly(ctx, P, pp, 'rgba(79,195,217,.25)', CY);
+          // Achsenabschnitte
+          N.forEach((x, i) => { if (!x) return; const o = N.map(y => y < 0 ? 1 : 0); const p = o.slice(); p[i] = o[i] + 1 / x; const q = P(p); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q.x, q.y, 4, 0, 7); ctx.fill(); H.text(ctx, '1/' + x, q.x + 6, q.y - 8, { col: '#fff', size: 11, mono: true }); });
+        }
+        const U = [S.u, S.v, S.w];
+        if (U.some(x => x)) { const o = U.map(x => x < 0 ? 1 : 0), m = Math.max(...U.map(Math.abs)); const e = o.map((x, i) => x + U[i] / m); const a = P(o), b = P(e); H.arrow(ctx, a.x, a.y, b.x, b.y, RED, 3.5, 12); H.text(ctx, '[' + mi(U) + ']', b.x + 8, b.y, { col: RED, w: 700 }); }
+        const nn = Math.hypot(...N), un = Math.hypot(...U); const dp = N[0] * U[0] + N[1] * U[1] + N[2] * U[2];
+        const ang = nn && un ? Math.acos(H.clamp(dp / nn / un, -1, 1)) * 180 / Math.PI : NaN;
+        const items = [['Ebene', zero ? '–' : '(' + mi(N) + ')'], ['d_hkl', zero ? '–' : 'a / ' + H.fmt(nn, 3) + ' = ' + H.fmt(1 / nn, 3) + ' a'], ['Richtung', '[' + mi(U) + ']'], ['hu+kv+lw', dp + (dp === 0 && !zero && un ? ' → liegt in Ebene' : '')], ['∠(n, [uvw])', isFinite(ang) ? H.fmt(ang, 1) + '°' : '–']];
+        if (S.quiz) { const ok = !zero && (N.every((x, i) => x === S.quiz[i]) || N.every((x, i) => x === -S.quiz[i])); items.unshift(['Quiz', ok ? '✓ richtig: (' + mi(S.quiz) + ')' : 'gelbe Ebene finden …', ok]); }
+        A.readout(items);
+      } },
+  ]
+});
+
+</script>
+</body>
+</html>

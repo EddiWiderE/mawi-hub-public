@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Simulation · Mawi Hub</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mawi Hub">
+  <meta name="theme-color" content="#050506">
+  <script>try{var e=JSON.parse(localStorage.getItem('mawi-einstellungen')||'{}');if(e.akzent&&e.akzent!=='schwarzglanz')document.documentElement.dataset.akzent=e.akzent}catch(_){}</script>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="simseite">
+  <nav class="nav" id="kopf" aria-label="Hauptnavigation"></nav>
+  <script src="/js/kopf.js"></script>
+  <div class="sim-leiste">
+    <div class="wrap sim-leiste-innen">
+      <a class="sim-zurueck" id="sim-zurueck" href="/lernen">← Lernen</a>
+      <div class="sim-titel"><b id="sim-titel">Simulation</b><small id="sim-refs" class="muted"></small></div>
+      <div class="sim-modi" id="sim-modi" role="tablist" aria-label="Modus"></div>
+      <a class="btn small sim-karten-link" id="sim-karten" hidden></a>
+      <a class="btn small" id="sim-neu" target="_blank" rel="noopener" title="In neuem Tab öffnen">↗</a>
+    </div>
+  </div>
+  <p class="wrap error" id="sim-fehler" hidden></p>
+  <iframe id="sim-rahmen" class="sim-rahmen" title="Simulation" allow="fullscreen" allowfullscreen></iframe>
+  <script type="module" src="/js/sim.js"></script>
+</body>
+</html>

@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auger-Labor · Mawi Hub</title>
+<!--
+  MaWi Hub · Simulation „Auger-Labor“ (Methoden der MaWi · VL 6 AES)
+  Modi: #uebergang, #cma, #spektrum, #partikel, #tiefenprofil
+-->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* ===== MaWi Hub · Liquid Glass Simulation Base ===== */
+:root{
+  --bg:#050506; --bg-2:#0b0b0d;
+  --text:#f4f4f6; --muted:#9b9ba6; --faint:#5d5d68;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --radius:20px;
+  /* Werkzeugpalette – wird pro Seite überschrieben */
+  --a1:#5c9de2; --a2:#9085e9; --a3:#4cc48a; --a4:#e9b949; --a5:#f07a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb,var(--a1) 18%,transparent), transparent 60%),
+    radial-gradient(900px 520px at -10% 30%, color-mix(in srgb,var(--a2) 13%,transparent), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, color-mix(in srgb,var(--a3) 9%,transparent), transparent 60%),
+    linear-gradient(var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* feines Raster */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);
+}
+.wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 22px 40px}
+
+/* ---------- Liquid Glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 40%,rgba(255,255,255,.04));
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 20px 50px -20px rgba(0,0,0,.7),
+    0 2px 6px rgba(0,0,0,.35);
+}
+.glass::after{ /* Lichtkante */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 28%,transparent 72%,rgba(255,255,255,.05));
+  mix-blend-mode:screen;opacity:.7;
+}
+
+/* ---------- Header ---------- */
+header.top{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(140deg,var(--a1),var(--a2));color:#0a0a0b;box-shadow:0 0 22px -4px var(--a1)}
+.titles h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.titles .sub{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+header.top .spacer{flex:1}
+.chip{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted);background:rgba(255,255,255,.03)}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);transition:.2s}
+a.back:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+
+/* ---------- Modus-Leiste ---------- */
+.modebar{display:flex;gap:4px;padding:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.modebar::-webkit-scrollbar{display:none}
+.modebar button{
+  position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+  font:500 13px var(--sans);padding:9px 16px;border-radius:14px;cursor:pointer;transition:color .25s;white-space:nowrap
+}
+.modebar button:hover{color:var(--text)}
+.modebar button.on{color:#fff}
+.modebar .pill{
+  position:absolute;z-index:1;top:5px;bottom:5px;border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 55%,transparent),color-mix(in srgb,var(--a2) 40%,transparent));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 22px -6px var(--a1);
+  transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);
+}
+.modebar .num{font-family:var(--mono);font-size:10px;opacity:.55;margin-right:6px}
+
+/* ---------- Layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:1fr}}
+.stage{padding:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:min(66vh,620px);border-radius:14px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.035),rgba(0,0,0,.25));touch-action:none}
+.stage.tall canvas{height:min(74vh,700px)}
+.readout{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px}
+.kv{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.kv b{color:var(--text);font-weight:500}
+.kv.hl{border-color:color-mix(in srgb,var(--a1) 60%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.kv.hl b{color:#fff}
+.hint{font-size:12px;color:var(--faint);padding:6px 6px 0}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px}
+.panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px;font-family:var(--mono)}
+.ctrl{margin-bottom:14px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:7px}
+.ctrl .lab span:last-child{font-family:var(--mono);font-size:12px;color:var(--a1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--a1) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#d8d8e0);border:0;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 4px color-mix(in srgb,var(--a1) 25%,transparent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f1f1f5;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+select{width:100%;font:13px var(--sans);color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:12px;padding:9px 12px;outline:none;cursor:pointer}
+select option{background:#141416}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:500 12.5px var(--sans);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  border-radius:11px;padding:7px 12px;cursor:pointer;transition:.2s}
+.seg button:hover,.btn:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.seg button.on{color:#fff;border-color:color-mix(in srgb,var(--a1) 70%,transparent);background:color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.primary{color:#0a0a0b;border:0;background:linear-gradient(150deg,var(--a1),color-mix(in srgb,var(--a1) 60%,var(--a2)));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -6px var(--a1)}
+.btn.primary:hover{filter:brightness(1.1);color:#000}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer;user-select:none}
+.tog input{display:none}
+.tog .sw{width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.25s;border:1px solid var(--line-strong)}
+.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#e9e9ee;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tog input:checked+.sw{background:color-mix(in srgb,var(--a1) 70%,transparent)}
+.tog input:checked+.sw::after{left:18px}
+
+.info{font-size:13.5px;line-height:1.6;color:#d6d6de}
+.info p{margin-bottom:9px}
+.info b{color:#fff;font-weight:600}
+.info .f{display:block;font-family:var(--mono);font-size:12.5px;padding:9px 12px;margin:8px 0;border-radius:12px;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:#fff;overflow-x:auto;white-space:nowrap}
+.info .tip{font-size:12.5px;color:var(--muted);border-left:2px solid var(--a1);padding-left:10px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.colorbar{height:10px;border-radius:99px;margin:6px 0 4px}
+.cbl{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+
+/* Dynamische Listen */
+.listbox h3{margin-top:6px}
+.item{border:1px solid var(--line-strong);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.item .ctrl{margin-bottom:10px}
+.itemhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:8px}
+.itemhd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;box-shadow:0 0 8px currentColor}
+.itemhd .x{border:0;background:rgba(255,255,255,.06);color:var(--muted);width:24px;height:24px;border-radius:8px;cursor:pointer;font-size:12px}
+.itemhd .x:hover{background:rgba(255,93,93,.25);color:#fff}
+.addrow{display:flex;align-items:center;gap:10px}
+.btn.add{border-style:dashed;flex:1}
+.btn.add:disabled{opacity:.35;cursor:default}
+.cnt{font:11px var(--mono);color:var(--muted)}
+.item.collapsed .ctrl{display:none}
+.item.collapsed{padding-bottom:2px}
+.itemhd span::after{content:" ▾";color:var(--faint);font-weight:400}
+.item.collapsed .itemhd span::after{content:" ▸"}
+@media (min-width:981px){.stage{position:sticky;top:14px}}
+
+:root{--a1:#43f5c8;--a2:#b9a2ff;--a3:#ffd93b;--a4:#00b2ff;--a5:#ff5d5d;}
+</style>
+<!-- Mawi Hub: Handy-Breite und Einbettung (doppelte Kopf-/Modusleiste im Hub ausblenden) -->
+<script>if (window.top !== window.self) document.documentElement.classList.add('eingebettet');</script>
+<style id="mawi-anpassung">
+.main > *, header.top .titles { min-width: 0; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 640px) {
+  header.top { flex-wrap: wrap; gap: 8px 12px; }
+  header.top .spacer { display: none; }
+  header.top .titles { flex: 1 1 60%; }
+  .stage canvas { height: min(58vh, 520px); }
+  .stage.tall canvas { height: min(64vh, 560px); }
+}
+html.eingebettet header.top, html.eingebettet .modebar { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== MaWi Hub · Simulations-Kern (H) ===== */
+const H = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fmt = (x, d = 2) => {
+    if (!isFinite(x)) return '–';
+    const a = Math.abs(x);
+    if (a !== 0 && (a < 1e-3 || a >= 1e5)) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(d) + '·10' + sup(e); }
+    return x.toFixed(d).replace('.', ',');
+  };
+  const sub = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c] ?? c).join('');
+  const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? (c === '-' ? '⁻' : c)).join('');
+
+  // ---------- Farben ----------
+  const hex2rgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const ramp = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], f))).join(',')})`;
+  };
+  const rampRGB = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]); return a.map((v, k) => lerp(v, b[k], f));
+  };
+  // Spannungsskala: Druck (blau) – 0 (dunkel/neutral) – Zug (rot)
+  const STRESS = ['#2a3cff', '#00b2ff', '#24e08e', '#ffd93b', '#ff3b3b']; // Jet-Skala wie im Mohr-Konstruktor
+  const stress = ramp(STRESS); const stressRGB = rampRGB(STRESS);
+  const heat = ramp(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const heatRGB = rampRGB(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const alpha = (c, a) => { if (c.startsWith('#')) { const [r, g, b] = hex2rgb(c); return `rgba(${r},${g},${b},${a})`; } return c.replace('rgb(', 'rgba(').replace(')', `,${a})`); };
+
+  // ---------- Canvas ----------
+  function canvas(cv, onResize) {
+    const ctx = cv.getContext('2d'); const g = { cv, ctx, w: 0, h: 0, dpr: 1 };
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); g.dpr = Math.min(2, window.devicePixelRatio || 1);
+      g.w = r.width; g.h = r.height; cv.width = Math.round(r.width * g.dpr); cv.height = Math.round(r.height * g.dpr);
+      ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0); onResize && onResize();
+    };
+    new ResizeObserver(fit).observe(cv); fit(); return g;
+  }
+
+  // Koordinatensystem in Rechteck {x,y,w,h}
+  function plot(ctx, r, o) {
+    const X = x => r.x + (x - o.x0) / (o.x1 - o.x0) * r.w;
+    const Y = y => r.y + r.h - (y - o.y0) / (o.y1 - o.y0) * r.h;
+    const IX = px => o.x0 + (px - r.x) / r.w * (o.x1 - o.x0);
+    const IY = py => o.y0 + (r.y + r.h - py) / r.h * (o.y1 - o.y0);
+    const p = { X, Y, IX, IY, r, o };
+    p.axes = (opt = {}) => {
+      ctx.save(); ctx.font = '11px ' + css('--mono');
+      const tick = (a, b, n) => { const s = niceStep((b - a) / n); const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(10)); return out; };
+      const xt = opt.xticks || tick(o.x0, o.x1, opt.nx || 8), yt = opt.yticks || tick(o.y0, o.y1, opt.ny || 6);
+      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1;
+      if (opt.grid !== false) {
+        xt.forEach(v => { ctx.beginPath(); ctx.moveTo(X(v), r.y); ctx.lineTo(X(v), r.y + r.h); ctx.stroke(); });
+        yt.forEach(v => { ctx.beginPath(); ctx.moveTo(r.x, Y(v)); ctx.lineTo(r.x + r.w, Y(v)); ctx.stroke(); });
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      const ax = clamp(0, o.y0, o.y1), ay = clamp(0, o.x0, o.x1);
+      const yAxisX = opt.frame ? r.x : X(ay), xAxisY = opt.frame ? r.y + r.h : Y(ax);
+      ctx.beginPath(); ctx.moveTo(r.x, xAxisY); ctx.lineTo(r.x + r.w, xAxisY); ctx.moveTo(yAxisX, r.y); ctx.lineTo(yAxisX, r.y + r.h); ctx.stroke();
+      ctx.fillStyle = '#7d7d88'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const fx = opt.fx || (v => fmtTick(v)), fy = opt.fy || (v => fmtTick(v));
+      xt.forEach(v => { if (Math.abs(X(v) - yAxisX) > 3 || opt.frame) ctx.fillText(fx(v), X(v), xAxisY + 5); });
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      yt.forEach(v => { if (Math.abs(Y(v) - xAxisY) > 3 || opt.frame) ctx.fillText(fy(v), yAxisX - 6, Y(v)); });
+      ctx.fillStyle = '#b5b5c0'; ctx.font = '12px ' + css('--sans');
+      // x-Beschriftung: unter den Tick-Zahlen, wenn die Achse unten liegt, sonst rechts über der Achse mit Hintergrund
+      if (opt.xl) { ctx.textAlign = 'right'; if (xAxisY >= r.y + r.h - 2) { ctx.textBaseline = 'top'; ctx.fillText(opt.xl, r.x + r.w, xAxisY + 19); }
+        else { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.xl).width; ctx.fillStyle = 'rgba(6,9,20,.75)'; ctx.fillRect(r.x + r.w - tw - 4, xAxisY - 22, tw + 6, 16); ctx.fillStyle = '#b5b5c0'; ctx.fillText(opt.xl, r.x + r.w, xAxisY - 7); } }
+      // y-Beschriftung: über dem Diagramm, damit sie nie mit Kurven oder Legenden kollidiert
+      if (opt.yl) { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.yl).width; const lx = Math.min(yAxisX - 4, r.x + r.w - tw); ctx.textAlign = 'left'; ctx.fillText(opt.yl, Math.max(2, lx), r.y - 5); }
+      ctx.restore(); return p;
+    };
+    p.line = (f, col, lw = 2, n = 400, dash) => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const x = o.x0 + (o.x1 - o.x0) * i / n; const y = f(x);
+        if (!isFinite(y) || y > o.y1 + (o.y1 - o.y0) * 3 || y < o.y0 - (o.y1 - o.y0) * 3) { pen = false; continue; }
+        pen ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); pen = true; }
+      ctx.stroke(); ctx.restore(); return p;
+    };
+    p.pts = (arr, col, lw = 2, dash) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+      arr.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); ctx.restore(); return p; };
+    p.clip = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); fn(); ctx.restore(); return p; };
+    return p;
+  }
+  function niceStep(raw) { const e = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+  function fmtTick(v) { if (v === 0) return '0'; const a = Math.abs(v); if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e', 'e'); return (+v.toPrecision(4)).toString().replace('.', ','); }
+
+  // ---------- Zeichenhilfen ----------
+  function arrow(ctx, x1, y1, x2, y2, col, lw = 2, head = 9) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 1) return;
+    const hh = Math.min(head, L * .45);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hh * .8, y2 - Math.sin(a) * hh * .8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - hh * Math.cos(a - .38), y2 - hh * Math.sin(a - .38)); ctx.lineTo(x2 - hh * Math.cos(a + .38), y2 - hh * Math.sin(a + .38)); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function text(ctx, s, x, y, o = {}) {
+    ctx.save(); ctx.font = `${o.w || 500} ${o.size || 12}px ${o.mono ? css('--mono') : css('--sans')}`; ctx.fillStyle = o.col || '#e6e6ee';
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.bg) { const m = ctx.measureText(s); const pw = m.width + 10, ph = (o.size || 12) + 8; let bx = x - (o.align === 'center' ? pw / 2 : o.align === 'right' ? pw - 5 : 5);
+      ctx.fillStyle = o.bg; roundRect(ctx, bx, y - ph / 2, pw, ph, 6); ctx.fill(); ctx.fillStyle = o.col || '#e6e6ee'; }
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function ball(ctx, x, y, r, col, a = 1) {
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,' + (.85 * a) + ')'); g.addColorStop(.25, alpha(col, a)); g.addColorStop(1, alpha(darken(col, .45), a));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  function darken(c, f) { const [r, g, b] = c.startsWith('#') ? hex2rgb(c) : c.match(/\d+/g).map(Number); return `rgb(${Math.round(r * (1 - f))},${Math.round(g * (1 - f))},${Math.round(b * (1 - f))})`; }
+
+  // 3D-Hilfe: Rotation + Perspektive
+  function cam(yaw, pitch, scale, cx, cy, dist = 6) {
+    const cy_ = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return ([x, y, z]) => {
+      let X = cy_ * x + sy * z, Z = -sy * x + cy_ * z; let Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+      const f = dist / (dist + Z); return { x: cx + X * scale * f, y: cy - Y * scale * f, z: Z, f };
+    };
+  }
+  function orbit(cv, st, redraw) { // Ziehen zum Drehen
+    let d = null;
+    cv.addEventListener('pointerdown', e => { if (!st.orbit) return; d = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!d) return; st.yaw = d.yaw + (e.clientX - d.x) * .01; st.pitch = clamp(d.pitch + (e.clientY - d.y) * .01, -1.5, 1.5); redraw(); });
+    cv.addEventListener('pointerup', () => d = null);
+  }
+
+  // ---------- App ----------
+  function app(cfg) {
+    document.title = cfg.title + ' · Mawi Hub';
+    const root = $('#app');
+    root.innerHTML = `
+      <header class="top glass"><div class="logo">${cfg.logo || 'Mw'}</div>
+        <div class="titles"><h1>${cfg.title}</h1><div class="sub">${cfg.sub || ''}</div></div>
+        <div class="spacer"></div><span class="chip">${cfg.course}</span><a class="back" href="${cfg.back || '/lernen'}">← Lernen</a></header>
+      <nav class="modebar glass"><div class="pill"></div></nav>
+      <div class="main"><section class="stage glass ${cfg.tall ? 'tall' : ''}"><canvas></canvas><div class="readout"></div><div class="hint"></div></section>
+        <aside class="side"><div class="panel glass"><h3>Steuerung</h3><div class="ctrls"></div></div>
+          <div class="panel glass"><h3>Was passiert hier?</h3><div class="info"></div></div></aside></div>`;
+    const bar = $('.modebar', root), pill = $('.pill', bar), ctrls = $('.ctrls', root), info = $('.info', root), ro = $('.readout', root), hint = $('.hint', root);
+    const cv = $('canvas', root);
+    const A = { mode: null, S: {}, t: 0, cv, root };
+    const g = canvas(cv, () => A.draw && A.draw());
+    A.g = g;
+    A.readout = (items) => { ro.innerHTML = items.map(([k, v, hl]) => `<span class="kv ${hl ? 'hl' : ''}">${k} <b>${v}</b></span>`).join(''); };
+    A.draw = () => { if (!A.mode) return; const { ctx, w, h } = g; ctx.clearRect(0, 0, w, h); A.mode.draw(ctx, w, h, A.S, A); };
+    const ui = {
+      slider(key, label, min, max, step, val, f = v => fmt(v, 2)) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${label}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min, max, step, value: val });
+        d.append(l, inp); ctrls.append(d); A.S[key] = +val;
+        const upd = () => { A.S[key] = +inp.value; l.lastChild.textContent = f(+inp.value); inp.style.setProperty('--p', ((inp.value - min) / (max - min) * 100) + '%'); };
+        inp.addEventListener('input', () => { upd(); A.mode.change && A.mode.change(key, A.S, A); A.draw(); }); upd();
+        return { set(v) { inp.value = v; upd(); }, el: d };
+      },
+      seg(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); if (label) d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('div', 'seg'); d.append(s); ctrls.append(d); A.S[key] = val;
+        opts.forEach(([v, t]) => { const b = el('button', v === val ? 'on' : '', t); b.onclick = () => { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); A.S[key] = v; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; s.append(b); });
+        return d;
+      },
+      select(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('select'); opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = val; d.append(s); ctrls.append(d); A.S[key] = val;
+        s.onchange = () => { A.S[key] = s.value; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return s;
+      },
+      toggle(key, label, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('label', 'ctrl tog', `<span>${label}</span><input type="checkbox" ${val ? 'checked' : ''}><span class="sw"></span>`); ctrls.append(d); A.S[key] = val;
+        d.querySelector('input').onchange = e => { A.S[key] = e.target.checked; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return d;
+      },
+      buttons(list) { const d = el('div', 'ctrl btnrow'); list.forEach(([t, fn, cls]) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = () => { fn(A.S, A); A.draw(); }; d.append(b); }); ctrls.append(d); return d; },
+      html(h) { const d = el('div', 'ctrl', h); ctrls.append(d); return d; },
+      // Dynamische Liste: Einträge mit eigenen Reglern, „＋“ zum Hinzufügen, „✕“ zum Entfernen
+      list(key, o) {
+        const box = el('div', 'ctrl listbox'); ctrls.append(box);
+        if (!(cfg.keep && Array.isArray(A.S[key]))) A.S[key] = (o.init || []).map(x => ({ ...x }));
+        const arr = () => A.S[key];
+        const render = () => {
+          box.innerHTML = o.title ? `<h3>${o.title}</h3>` : '';
+          arr().forEach((it, i) => {
+            const card = el('div', 'item' + ((it._open === false || (it._open == null && i < arr().length - 1 && arr().length > 4)) ? ' collapsed' : '')); const hd = el('div', 'itemhd', `<span><i style="background:${(o.colors || [])[i % ((o.colors || []).length || 1)] || 'var(--a1)'}"></i>${o.label(i, it)}</span>`);
+            if (arr().length > (o.min ?? 0)) { const x = el('button', 'x', '✕'); x.title = 'Entfernen'; x.onclick = () => { arr().splice(i, 1); render(); A.draw(); }; hd.append(x); }
+            hd.firstChild.style.cursor = 'pointer'; hd.firstChild.title = 'Auf-/Zuklappen'; hd.firstChild.onclick = () => { it._open = card.classList.contains('collapsed'); card.classList.toggle('collapsed'); };
+            card.append(hd);
+            o.fields.forEach(([k, lab, mn, mx, st, f]) => { if (mn === 'select') { const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${lab}</span><span></span>`)); const sel = el('select'); mx.forEach(([v, t]) => sel.append(new Option(t, v))); sel.value = it[k]; sel.onchange = () => { it[k] = sel.value; render(); A.draw(); }; d.append(sel); card.append(d); return; } const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${lab}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min: mn, max: mx, step: st, value: it[k] });
+              const upd = () => { it[k] = +inp.value; l.lastChild.textContent = (f || (v => fmt(v, 2)))(+inp.value); inp.style.setProperty('--p', ((inp.value - mn) / (mx - mn) * 100) + '%'); };
+              inp.addEventListener('input', () => { upd(); A.draw(); }); upd(); d.append(l, inp); card.append(d); });
+            box.append(card);
+          });
+          const add = el('button', 'btn add', `＋ ${o.add}`); add.disabled = arr().length >= o.max; add.onclick = () => { arr().push(o.make(arr().length, arr())); render(); A.draw(); };
+          const cnt = el('span', 'cnt', `${arr().length} / ${o.max}`); const row = el('div', 'addrow'); row.append(add, cnt); box.append(row);
+        };
+        render(); return { render };
+      },
+      heading(t) { const d = el('h3', '', t); d.style.marginTop = '18px'; ctrls.append(d); return d; },
+    };
+    A.ui = ui;
+    function setMode(i) {
+      const m = cfg.modes[i]; A.mode = m; if (!cfg.keep) A.S = {}; A.t = 0; ctrls.innerHTML = ''; ro.innerHTML = ''; hint.textContent = m.hint || '';
+      info.innerHTML = m.info || ''; bar.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+      const b = bar.querySelectorAll('button')[i]; pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+      if (!cfg.keep || A.S.yaw == null) { A.S.yaw = .6; A.S.pitch = .35; } A.S.orbit = !!m.orbit;
+      m.setup && m.setup(ui, A.S, A); A.draw();
+      try { history.replaceState(null, '', '#' + m.id); } catch (e) { }
+    }
+    cfg.modes.forEach((m, i) => { const b = el('button', '', `<span class="num">${String(i + 1).padStart(2, '0')}</span>${m.name}${m.link ? ' ↗' : ''}`); b.onclick = () => m.link ? (location.href = m.link) : setMode(i); bar.append(b); });
+    // Zeiger
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    ['pointerdown', 'pointermove', 'pointerup', 'pointerleave'].forEach(t => cv.addEventListener(t, e => { if (A.mode && A.mode.pointer) { const [x, y] = pos(e); if (A.mode.pointer(t.replace('pointer', ''), x, y, A.S, A, e) !== false) A.draw(); } }));
+    orbit(cv, new Proxy({}, { get: (_, k) => A.S[k], set: (_, k, v) => (A.S[k] = v, true) }), () => A.draw());
+    // Animation
+    let last = performance.now();
+    // Safari lässt Animationsframes in Rahmen/Stromsparmodus aus: dann nach 100 ms trotzdem weiter (Mawi Hub)
+    const bild = f => { let ok = false; const id = requestAnimationFrame(t => { ok = true; f(t); }); setTimeout(() => { if (!ok) { cancelAnimationFrame(id); f(performance.now()); } }, 100); };
+    const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (A.mode && A.mode.tick && !document.hidden) { if (A.mode.tick(dt, A.S, A) !== false) A.draw(); } bild(loop); };
+    bild(loop);
+    let start = cfg.modes.findIndex(m => '#' + m.id === location.hash && !m.link); if (start < 0) start = cfg.modes.findIndex(m => !m.link);
+    { let los = false; const go = () => { if (!los) { los = true; setMode(start); } }; requestAnimationFrame(go); setTimeout(go, 50); } // Start auch ohne Frame (Safari)
+    window.addEventListener('resize', () => { const b = bar.querySelector('button.on'); if (b) { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; } });
+    return A;
+  }
+
+  // Zufall mit Seed
+  function rng(seed = 1) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  const gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // erf
+  function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return s * y; }
+  const erfc = x => 1 - erf(x);
+
+  return { sub, $, el, css, clamp, lerp, fmt, sup, ramp, rampRGB, stress, stressRGB, STRESS, heat, heatRGB, alpha, darken, canvas, plot, arrow, text, roundRect, ball, cam, app, rng, gauss, erf, erfc };
+})();
+
+</script>
+<script>
+/*@ {"title":"Auger-Labor","course":"Methoden der MaWi · AES","palette":{"a1":"#43f5c8","a2":"#b9a2ff","a3":"#ffd93b","a4":"#00b2ff","a5":"#ff5d5d"}} @*/
+const MI = '#43f5c8', VI = '#b9a2ff', YE = '#ffd93b', BL = '#00b2ff', RE = '#ff5d5d', AM = '#ffb02e';
+// Bindungsenergien (eV, bezogen auf E_F) und gemessene Auger-Linien (eV)
+const EL = {
+  C: { Z: 6, lv: { K: 284.2, L1: 18, 'L2,3': 7 }, mess: { 'KL2,3L2,3': 272 } },
+  O: { Z: 8, lv: { K: 543.1, L1: 41.6, 'L2,3': 7.1 }, mess: { 'KL2,3L2,3': 503 } },
+  Al: { Z: 13, lv: { K: 1559.6, L1: 117.8, 'L2,3': 72.8, V: 3 }, mess: { 'KL2,3L2,3': 1396, 'L2,3VV': 68 } },
+  Si: { Z: 14, lv: { K: 1839, L1: 149.7, 'L2,3': 99.5, V: 3 }, mess: { 'KL1L1': 1489, 'KL1L2,3': 1555, 'KL2,3L2,3': 1619, 'L2,3VV': 92 } },
+  Ti: { Z: 22, lv: { L1: 560.9, L3: 453.8, 'M2,3': 32.6, 'M4,5': 1 }, mess: { 'L3M2,3M2,3': 387, 'L3M2,3M4,5': 418 } },
+  Fe: { Z: 26, lv: { L1: 844.6, L3: 706.8, 'M2,3': 52.7, 'M4,5': 2 }, mess: { 'L3M2,3M4,5': 651, 'L3M4,5M4,5': 703 } },
+  Ni: { Z: 28, lv: { L1: 1008.6, L3: 852.7, 'M2,3': 68, 'M4,5': 2 }, mess: { 'L3M2,3M4,5': 783, 'L3M4,5M4,5': 848 } },
+  Cu: { Z: 29, lv: { L1: 1096.7, L3: 932.7, 'M2,3': 75.1, 'M4,5': 2.5 }, mess: { 'L3M2,3M4,5': 840, 'L3M4,5M4,5': 920 } },
+};
+const PHI = 4.5; // Austrittsarbeit des Analysators
+const omega = (Z, sh) => { const [A, B, C] = sh === 'K' ? [.015, .0327, -.64e-6] : [-.11107, .01368, -2.177e-7]; const q = (A + B * Z + C * Z ** 3) ** 4; return q / (1 + q); };
+const kette = (a, b, c) => a + b + c;
+// IMFP nach Seah & Dench (Elemente), nm
+const imfp = E => (538 / E ** 2 + .41 * Math.sqrt(.25 * E)) * .25;
+
+// ---------- Modus 1: Übergang ----------
+function uebergaenge(el) {
+  const lv = Object.keys(EL[el].lv); const out = [];
+  lv.forEach((w, i) => lv.slice(i + 1).forEach((x, j) => lv.slice(i + 1 + j).forEach(y => out.push([w, x, y]))));
+  return out;
+}
+const name3 = (t) => t[0] + t[1] + t[2];
+
+// ---------- Modus 2: CMA ----------
+const R1 = 1, R2 = 2.5, LN = Math.log(R2 / R1), ALPHA = 42.3 * Math.PI / 180, ZDET = 6.13;
+function bahn(ratio, a = ALPHA, mit = false) { // ratio = E/V; Elektron startet auf der Achse bei z = 0
+  const pts = mit ? [[0, 0]] : null; let z = R1 / Math.tan(a), r = R1; if (mit) pts.push([z, r]);
+  let vr = Math.sin(a), vz = Math.cos(a); const k = 1 / (2 * ratio * LN); const dt = .002;
+  for (let i = 0; i < 20000; i++) { const ar = -k / r; vr += ar * dt; r += vr * dt; z += vz * dt; if (mit && i % 20 === 0) pts.push([z, r]); if (r >= R2) return { z: NaN, pts, hit: 'außen' }; if (r < R1) break; }
+  // zurück im feldfreien Raum: gerade zur Achse
+  const zf = z + r * vz / -vr; if (mit) { pts.push([z, R1]); pts.push([zf, 0]); } return { z: zf, pts };
+}
+// Passenergie-Faktor: E/V, für den der Fokus genau am Detektor liegt
+const KPASS = (() => { let lo = .6, hi = 2.1; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; const z = bahn(m).z; if (!isFinite(z) || z > ZDET) hi = m; else lo = m; } return (lo + hi) / 2; })();
+
+// ---------- Modus 3: Spektrum ----------
+const LINIEN = { // E (eV), Breite, relative Empfindlichkeit S (3 keV, ≈ PHI-Handbuch)
+  C: [[272, 9, .18]], O: [[503, 10, .5], [483, 8, .15]], Si: [[92, 6, .35], [1619, 14, .06]], Fe: [[703, 12, .2], [651, 10, .14], [598, 9, .07], [47, 5, .1]],
+  Ni: [[848, 12, .27], [783, 10, .15], [61, 5, .1]], Cu: [[920, 12, .22], [840, 10, .1], [60, 5, .1]], Al: [[68, 5, .3], [1396, 12, .07]], Ti: [[418, 9, .45], [387, 8, .3]],
+};
+function spektrum(S, E0) {
+  const conc = Object.keys(LINIEN).map(k => [k, S['c' + k] || 0]).filter(([, c]) => c > 0); const sum = conc.reduce((s, [, c]) => s + c, 0) || 1;
+  return E => {
+    let n = 1.6e4 * E / (E + 4.5) ** 4 * 30 + .25 + .35 * (E / E0) ** 2; // Sekundärelektronen + Rückstreuuntergrund
+    n += 3 * Math.exp(-(((E - E0) / 8) ** 2)); // elastischer Peak
+    conc.forEach(([k, c]) => LINIEN[k].forEach(([e, b, s]) => { if (e > E0) return; const amp = c / sum * s * 1.1; n += amp * (Math.exp(-(((E - e) / b) ** 2)) + .35 / (1 + Math.exp((E - e) / (b * .6))) * Math.exp(-Math.max(0, e - E) / 90)); }));
+    return n;
+  };
+}
+
+// ---------- Modus 5: Tiefenprofil ----------
+function profil(S) {
+  const d = S.d, n = 4; // Schichten: A/B/A/B/… auf Substrat B
+  const cA = z => { const i = Math.floor(z / d); return z < 0 ? 1 : i < 2 * n ? (i % 2 === 0 ? 1 : 0) : 0; };
+  const sig = z => Math.sqrt(S.mix ** 2 + (S.rau * (S.rot ? .25 : 1) * z / 100) ** 2 + (S.lam * 3 / 2.3) ** 2);
+  const Phi = x => .5 * (1 + H.erf(x / Math.SQRT2));
+  const meas = z => { const s = Math.max(sig(Math.max(z, 0)), 1e-3); let c = 0; for (let i = 0; i < 2 * n; i += 2) c += Phi(((i + 1) * d - z) / s) - (i ? Phi((i * d - z) / s) : 0);
+    if (S.pref !== 1) c = c * S.pref / (c * S.pref + (1 - c)); return c; };
+  return { cA, meas, sig, Z: 2 * n * d + 2 * d };
+}
+
+H.app({
+  title: 'Auger-Labor', sub: 'AES · Übergänge · CMA · Spektren · Oberflächenempfindlichkeit · Tiefenprofile', course: 'Methoden der MaWi', logo: 'AES',
+  modes: [
+    { id: 'uebergang', name: 'Auger-Übergang',
+      info: `<p>Ein Primärelektron erzeugt ein <b>Rumpfloch</b> (W). Ein Elektron aus X füllt es; die frei werdende Energie wird <b>strahlungslos</b> auf ein Elektron in Y übertragen, das die Probe verlässt.</p>
+        <span class="f">E_kin(WXY) ≈ E_W − E_X − E_Y − Φ_A</span>
+        <p>Die Energie hängt nur von den drei Niveaus ab – <b>nicht</b> von der Primärenergie. Der Endzustand ist zweifach ionisiert; deshalb liegt die gemessene Linie meist etwas tiefer als die einfache Rechnung (Zweiloch-Wechselwirkung, Relaxation).</p>
+        <p>Konkurrenzprozess: <b>Röntgenfluoreszenz</b> (hν = E_W − E_X). Für leichte Elemente gewinnt fast immer Auger.</p>
+        <p class="tip">Keine Dipol-Auswahlregeln: KL₁L₁ oder KL₁L₂ sind erlaubt, obwohl K–L₁ als Röntgenübergang verboten ist.</p>`,
+      hint: 'Element und Übergang wählen – „Abspielen“ zeigt die drei Schritte nacheinander.',
+      setup(ui, S, A) {
+        const sel = ui.select('el', 'Element', Object.keys(EL).map(k => [k, `${k} (Z = ${EL[k].Z})`]), 'Si');
+        const tr = ui.select('tr', 'Übergang WXY', [], '');
+        const fuell = () => { const l = uebergaenge(S.el); tr.innerHTML = ''; l.forEach(t => tr.append(new Option(name3(t), t.join('|')))); const bev = l.find(t => name3(t) === 'KL1L2,3') || l.find(t => EL[S.el].mess[name3(t)]) || l[0]; tr.value = bev.join('|'); S.tr = tr.value; };
+        fuell(); A.mode.change = (k) => { if (k === 'el') fuell(); S.t = 0; };
+        ui.buttons([['▶ Abspielen', S => { S.t = 0; S.play = true; }], ['Endzustand', S => { S.t = 4; S.play = false; }]]); S.t = 4;
+      },
+      tick(dt, S) { if (!S.play) return false; S.t += dt * .8; if (S.t > 4) { S.t = 4; S.play = false; } return true; },
+      draw(ctx, w, h, S, A) {
+        const e = EL[S.el]; const [W, X, Y] = (S.tr || '').split('|'); if (!Y) return; const lv = e.lv; const ek = lv[W] - lv[X] - lv[Y] - PHI; const mess = e.mess[name3([W, X, Y])];
+        const nam = Object.keys(lv); const top = 50, bot = h - 60; const maxE = Math.max(...Object.values(lv));
+        const yOf = E => top + 30 + (Math.log10(1 + E) / Math.log10(1 + maxE)) * (bot - top - 30); // logarithmisch: tiefe Niveaus weit unten
+        const x0 = w * .08, x1 = w * .55;
+        H.text(ctx, 'Vakuum', x0, top, { col: '#9b9ba6', size: 11 }); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(x0 + 60, top); ctx.lineTo(x1, top); ctx.stroke(); ctx.setLineDash([]);
+        H.text(ctx, 'E_F', x0, top + 22, { col: '#9b9ba6', size: 11 }); ctx.strokeStyle = 'rgba(255,255,255,.15)'; ctx.beginPath(); ctx.moveTo(x0 + 60, top + 22); ctx.lineTo(x1, top + 22); ctx.stroke();
+        const st = S.t; const loch = { [W]: st > .5, [X]: st > 2, [Y]: st > 3 }; const voll = { [W]: st > 2 };
+        nam.forEach(n => { const y = yOf(lv[n]); const akt = [W, X, Y].includes(n); ctx.strokeStyle = akt ? '#fff' : 'rgba(255,255,255,.3)'; ctx.lineWidth = akt ? 2.5 : 1.5; ctx.beginPath(); ctx.moveTo(x0 + 60, y); ctx.lineTo(x1, y); ctx.stroke();
+          H.text(ctx, n, x0, y, { w: 600, col: akt ? '#fff' : '#9b9ba6' }); H.text(ctx, H.fmt(lv[n], 1) + ' eV', x1 + 8, y, { size: 11, mono: true, col: '#9b9ba6' });
+          // Elektronen: zwei pro Niveau angedeutet
+          [0, 1].forEach(k => { const cx = x0 + 110 + k * 30 + nam.indexOf(n) * 6; let besetzt = true; if (n === W && k === 0) besetzt = !loch[W] || voll[W]; if (n === X && k === 0 && X !== W) besetzt = !loch[X]; if (n === Y && k === (X === Y ? 1 : 0)) besetzt = !loch[Y];
+            ctx.beginPath(); ctx.arc(cx, y, 6, 0, 7); if (besetzt) { ctx.fillStyle = BL; ctx.fill(); } else { ctx.strokeStyle = RE; ctx.lineWidth = 2; ctx.stroke(); } }); });
+        const yW = yOf(lv[W]), yX = yOf(lv[X]), yY = yOf(lv[Y]); const cx = x0 + 110;
+        if (st > 0 && st < 1.2) { const f = Math.min(1, st / .6); H.arrow(ctx, cx - 120, yW - 90 + f * 0, cx - 10, yW, YE, 2.5); H.text(ctx, '① Primärelektron', cx - 120, yW - 100, { col: YE, size: 12 }); }
+        if (st > .5) H.text(ctx, '① Loch in ' + W, x1 - 4, yW + 16, { col: RE, size: 11, align: 'right' });
+        if (st > 1.2) { H.arrow(ctx, cx + 40, yX + 8, cx + 8, yW - 8, MI, 2.5); H.text(ctx, '② ' + X + ' → ' + W, cx + 46, (yX + yW) / 2, { col: MI, size: 12 }); }
+        if (st > 2.6) { const yy = st > 3 ? top - 30 : yY; H.arrow(ctx, cx + 70, yY, cx + 150, Math.max(top - 30, yy), VI, 2.5); H.text(ctx, '③ Auger-Elektron aus ' + Y, cx + 156, Math.max(top - 22, yy + 4), { col: VI, size: 12 }); }
+        // rechte Seite: Energiebilanz + Konkurrenz
+        const bx = w * .68, by = 60; H.text(ctx, name3([W, X, Y]) + ' in ' + S.el, bx, by, { size: 18, w: 700 });
+        H.text(ctx, `E_kin ≈ ${H.fmt(lv[W], 1)} − ${H.fmt(lv[X], 1)} − ${H.fmt(lv[Y], 1)} − ${PHI}`, bx, by + 30, { mono: true, size: 12, col: '#cfd6ea' });
+        H.text(ctx, `= ${H.fmt(ek, 0)} eV`, bx, by + 54, { mono: true, size: 16, col: VI, w: 700 });
+        if (mess) H.text(ctx, `gemessen: ${mess} eV`, bx, by + 80, { mono: true, size: 12, col: MI });
+        const sh = W[0] === 'K' ? 'K' : 'L'; const om = omega(e.Z, sh);
+        const r = { x: bx, y: by + 120, w: Math.min(220, w - bx - 20), h: 16 }; H.text(ctx, `Zerfall eines ${sh}-Lochs (Z = ${e.Z})`, r.x, r.y - 12, { size: 11, col: '#9b9ba6' });
+        ctx.fillStyle = VI; ctx.fillRect(r.x, r.y, r.w * (1 - om), r.h); ctx.fillStyle = YE; ctx.fillRect(r.x + r.w * (1 - om), r.y, r.w * om, r.h);
+        H.text(ctx, `Auger ${H.fmt((1 - om) * 100, 1)} %`, r.x, r.y + 30, { size: 11, col: VI }); H.text(ctx, `Röntgen ${H.fmt(om * 100, 1)} %`, r.x + r.w, r.y + 30, { size: 11, col: YE, align: 'right' });
+        H.text(ctx, `Röntgenlinie wäre ${H.fmt(lv[W] - lv[X], 0)} eV${W[0] === 'K' && X === 'L1' ? ' (K–L₁ dipolverboten!)' : ''}`, r.x, r.y + 54, { size: 11, col: '#9b9ba6' });
+        A.readout([['Übergang', name3([W, X, Y]), true], ['E_kin (Näherung)', H.fmt(ek, 0) + ' eV'], ['gemessen', mess ? mess + ' eV' : '–'], ['IMFP λ', H.fmt(imfp(Math.max(ek, 20)), 2) + ' nm'], ['Info-Tiefe 3λ', H.fmt(3 * imfp(Math.max(ek, 20)), 1) + ' nm']]);
+      } },
+
+    { id: 'cma', name: 'CMA-Analysator',
+      info: `<p>Der <b>Cylindrical Mirror Analyzer</b> besteht aus zwei koaxialen Zylindern. Der innere liegt wie die Probe auf Masse, der äußere auf <b>−V</b>.</p>
+        <p>Elektronen verlassen die Probe unter ≈ 42,3° zur Achse, treten durch einen Ringspalt ins Gegenfeld und werden zur Achse zurückgelenkt. Nur wer die <b>Passenergie</b> hat, trifft den Austrittsspalt vor dem Detektor:</p>
+        <span class="f">E_pass = k · e · V   (k hängt von R₂/R₁ ab)</span>
+        <p>Spannung durchfahren → Spektrum. Vorteile: 360° Akzeptanz (hohe Transmission), Elektronenkanone im Inneren; die Auflösung ist <b>relativ</b> konstant (ΔE/E ≈ 0,3–0,5 %).</p>
+        <p class="tip">Bei 42,3° fokussiert der CMA in zweiter Ordnung: Elektronen mit leicht anderem Winkel landen trotzdem im selben Punkt.</p>`,
+      hint: 'Spannung am Außenzylinder verändern: Nur die passende Energie erreicht den Detektor.',
+      setup(ui, S) { ui.slider('V', 'Spannung am Außenzylinder −V', 50, 1500, 1, Math.round(503 / KPASS), v => '−' + H.fmt(v, 0) + ' V'); ui.slider('spr', 'Winkelstreuung ±', 0, 6, .5, 3, v => H.fmt(v, 1) + '°');
+        ui.toggle('scan', 'Spannung automatisch durchfahren', false); S.spek = {}; },
+      tick(dt, S, A) { if (!S.scan) return false; S.V += dt * 160; if (S.V > 1500) { S.V = 50; S.spek = {}; } const sl = A.root.querySelector('.ctrls input[type=range]'); sl.value = S.V; sl.dispatchEvent(new Event('input')); return true; },
+      draw(ctx, w, h, S, A) {
+        const E_list = [[92, 'Si LVV', MI], [272, 'C KLL', AM], [503, 'O KLL', RE], [1619, 'Si KLL', VI]];
+        const r = { x: 30, y: 30, w: w - 60, h: h * .55 }; const sc = Math.min(r.w / 9, r.h / 2.9); const X = z => r.x + 20 + z * sc, Y = rr => r.y + r.h - 10 - rr * sc;
+        // Zylinder
+        ctx.fillStyle = 'rgba(255,93,93,.12)'; ctx.fillRect(X(0), Y(R2) - 8, 8.3 * sc, 8); ctx.fillStyle = 'rgba(0,178,255,.12)'; ctx.fillRect(X(.3), Y(R1), 8 * sc, 4);
+        ctx.strokeStyle = RE; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(X(0), Y(R2)); ctx.lineTo(X(8.3), Y(R2)); ctx.stroke(); H.text(ctx, 'Außenzylinder −V', X(8.3), Y(R2) - 16, { col: RE, size: 11, align: 'right' });
+        ctx.strokeStyle = BL; ctx.beginPath(); const zin = R1 / Math.tan(ALPHA); ctx.moveTo(X(.3), Y(R1)); ctx.lineTo(X(zin - .25), Y(R1)); ctx.moveTo(X(zin + .25), Y(R1)); ctx.lineTo(X(ZDET - R1 / Math.tan(ALPHA) - .25), Y(R1)); ctx.moveTo(X(ZDET - R1 / Math.tan(ALPHA) + .25), Y(R1)); ctx.lineTo(X(8.3), Y(R1)); ctx.stroke();
+        H.text(ctx, 'Innenzylinder 0 V (Ringspalte)', X(4), Y(R1) + 14, { col: BL, size: 11, align: 'center' });
+        ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.setLineDash([4, 4]); ctx.beginPath(); ctx.moveTo(X(-.2), Y(0)); ctx.lineTo(X(8.5), Y(0)); ctx.stroke(); ctx.setLineDash([]); H.text(ctx, 'Achse', X(8.5), Y(0) + 12, { size: 10, col: '#777', align: 'right' });
+        H.ball(ctx, X(0), Y(0), 7, YE); H.text(ctx, 'Probe', X(0), Y(0) + 18, { size: 11, align: 'center', col: YE });
+        ctx.fillStyle = '#fff'; ctx.fillRect(X(ZDET) - 3, Y(0) - 12, 6, 24); H.text(ctx, 'Detektor', X(ZDET), Y(0) + 22, { size: 11, align: 'center' });
+        const treffer = [];
+        E_list.forEach(([E, n, col]) => { const ratio = E / S.V; [-1, 0, 1].forEach(s => { const a = ALPHA + s * S.spr * Math.PI / 180; const b = bahn(ratio, a, true); const ok = isFinite(b.z) && Math.abs(b.z - ZDET) < .18;
+          ctx.strokeStyle = H.alpha(col, ok ? .95 : .35); ctx.lineWidth = ok ? 2.2 : 1.2; ctx.beginPath(); b.pts.forEach(([z, rr], i) => { const px = X(Math.min(z, 8.6)), py = Y(Math.max(rr, 0)); i ? ctx.lineTo(px, py) : ctx.moveTo(px, py); }); ctx.stroke(); if (ok && s === 0) treffer.push([E, n, col]); }); });
+        // Spektrum durch Spannungsscan
+        const Ep = KPASS * S.V; const res = .004; S.spek = S.spek || {}; const bin = Math.round(S.V / 5) * 5;
+        const sig = E_list.reduce((s, [E], i) => s + [1, .35, .8, .25][i] * Math.exp(-(((Ep - E) / (E * res + 6)) ** 2)), 0) + .05; S.spek[bin] = sig;
+        const rs = { x: 50, y: r.y + r.h + 40, w: w - 90, h: h - r.y - r.h - 70 }; const p = H.plot(ctx, rs, { x0: 0, x1: KPASS * 1500, y0: 0, y1: 1.15 }).axes({ xl: 'Passenergie E = k·e·V [eV]', yl: 'Detektorsignal', frame: true, ny: 2 });
+        const pts = Object.entries(S.spek).map(([v, s]) => [KPASS * v, s]).sort((a, b) => a[0] - b[0]); if (pts.length > 1) p.pts(pts, MI, 2);
+        ctx.strokeStyle = YE; ctx.beginPath(); ctx.moveTo(p.X(Ep), rs.y); ctx.lineTo(p.X(Ep), rs.y + rs.h); ctx.stroke();
+        A.readout([['−V', H.fmt(S.V, 0) + ' V'], ['Passenergie', H.fmt(Ep, 0) + ' eV', true], ['k = E/eV', H.fmt(KPASS, 3)], ['ΔE (0,4 %)', H.fmt(Ep * .004, 1) + ' eV'], ['am Detektor', treffer.length ? treffer.map(t => t[1]).join(', ') : '–']]);
+      } },
+
+    { id: 'spektrum', name: 'N(E) & dN/dE',
+      info: `<p>Ein AES-Spektrum besteht aus einem großen Untergrund und kleinen Auger-Linien:</p>
+        <p>• <b>Sekundärelektronen</b> bei kleinen Energien (Maximum bei wenigen eV)<br>• <b>Rückgestreute</b> Elektronen und der <b>elastische Peak</b> bei E₀<br>• Auger-Linien mit Verlust-Schulter auf der niederenergetischen Seite</p>
+        <p>Darum zeigt man das Spektrum meist <b>differenziert (dN/dE)</b>: Der flache Untergrund verschwindet, die Linien werden zu Doppelausschlägen. Ihre Höhe (peak-to-peak) dient zur Quantifizierung:</p>
+        <span class="f">c_i = (I_i / S_i) / Σ_j (I_j / S_j)</span>
+        <p class="tip">S_i sind Empfindlichkeitsfaktoren für die gewählte Primärenergie. Matrixeffekte (Rückstreuung, λ, Linienform) machen das Ergebnis halbquantitativ (± 20–50 %).</p>`,
+      hint: 'Zusammensetzung der Oberfläche einstellen und zwischen N(E), E·N(E) und dN/dE wechseln.',
+      setup(ui, S) { ui.seg('art', 'Darstellung', [['n', 'N(E)'], ['en', 'E·N(E)'], ['d', 'dN/dE']], 'd'); ui.slider('E0', 'Primärenergie E₀', 1000, 5000, 100, 3000, v => H.fmt(v / 1000, 1) + ' keV');
+        ui.heading('Oberfläche (at-%)'); ['C', 'O', 'Si', 'Fe', 'Cu'].forEach((k, i) => ui.slider('c' + k, k, 0, 100, 1, [20, 30, 50, 0, 0][i], v => H.fmt(v, 0))); },
+      draw(ctx, w, h, S, A) {
+        const f = spektrum(S, S.E0); const xs = [], N = 900; for (let i = 0; i <= N; i++) xs.push(20 + (S.E0 + 150 - 20) * i / N);
+        let ys = xs.map(f); if (S.art === 'en') ys = ys.map((y, i) => y * xs[i] / 400); if (S.art === 'd') { const roh = ys; ys = roh.map((y, i) => (i && i < roh.length - 1 ? (roh[i + 1] - roh[i - 1]) / (xs[i + 1] - xs[i - 1]) * 40 : 0)); }
+        const mitte = ys.filter((_, i) => xs[i] > (S.art === 'n' ? 45 : 75) && xs[i] < S.E0 - 60); let y0 = Math.min(...mitte), y1 = Math.max(...mitte); if (S.art === 'n') { y0 = 0; y1 = Math.min(y1, 6); } const pad = (y1 - y0) * .1;
+        const r = { x: 60, y: 30, w: w - 90, h: h - 80 }; const p = H.plot(ctx, r, { x0: 20, x1: S.E0 + 150, y0: y0 - pad, y1: y1 + pad }).axes({ xl: 'kinetische Energie [eV]', yl: { n: 'N(E)', en: 'E·N(E)', d: 'dN/dE' }[S.art], frame: true, fy: () => '' });
+        p.clip(() => p.pts(xs.map((x, i) => [x, ys[i]]), MI, 1.8));
+        // Beschriftung + Quantifizierung
+        const tot = ['C', 'O', 'Si', 'Fe', 'Cu'].reduce((s, k) => s + (S['c' + k] || 0), 0) || 1; const q = [];
+        ['C', 'O', 'Si', 'Fe', 'Cu'].forEach(k => { const c = S['c' + k]; if (!c) return; const [e, , s] = LINIEN[k][0]; const pp = c / tot * s; q.push([k, pp, s]); if (e < S.E0) H.text(ctx, k, p.X(e), r.y + 12, { size: 11, align: 'center', col: YE, bg: 'rgba(6,9,20,.7)' }); });
+        const sumQ = q.reduce((s, [, pp, s0]) => s + pp / s0, 0) || 1;
+        H.text(ctx, 'elastischer Peak (abgeschnitten)', p.X(S.E0) - 6, r.y + 30, { size: 10, col: '#9b9ba6', align: 'right' });
+        A.readout(q.map(([k, pp, s0]) => [k + ' (S = ' + H.fmt(s0, 2) + ')', 'I ' + H.fmt(pp * 100, 1) + ' → ' + H.fmt(pp / s0 / sumQ * 100, 0) + ' at-%']));
+      } },
+
+    { id: 'partikel', name: 'AES vs. EPMA',
+      info: `<p>Beide Methoden regen mit Elektronen an – entscheidend ist, <b>woher das Signal noch herauskommt</b>.</p>
+        <p>• <b>EPMA</b>: Röntgenquanten entstehen im ganzen birnenförmigen Anregungsvolumen (≈ µm) und werden kaum absorbiert.<br>• <b>AES</b>: Auger-Elektronen haben wenige 100 eV; nur Elektronen ohne Energieverlust zählen → Informationstiefe ≈ 3 λ ≈ 1–5 nm.</p>
+        <span class="f">Anteil des Partikels ≈ V_Partikel / V_Analyse</span>
+        <p class="tip">Ein 10-nm-Partikel ist in der EPMA ≈ 10⁻⁶ des Volumens – unter jeder Nachweisgrenze. Im AES füllt es mit feinem Strahl fast das ganze Analysevolumen.</p>`,
+      hint: 'Partikelgröße und Strahlenergie verändern.',
+      setup(ui) { ui.slider('d', 'Partikeldurchmesser', 2, 500, 1, 10, v => H.fmt(v, 0) + ' nm'); ui.slider('E0', 'Strahlenergie', 3, 30, .5, 15, v => H.fmt(v, 1) + ' keV'); ui.slider('Eae', 'Auger-Energie', 50, 2000, 10, 920, v => H.fmt(v, 0) + ' eV'); ui.slider('sonde', 'AES-Strahldurchmesser', 5, 200, 1, 15, v => H.fmt(v, 0) + ' nm'); },
+      draw(ctx, w, h, S, A) {
+        const R = .0276 * 63.5 * S.E0 ** 1.67 / (29 ** .889 * 8.96) * 1000; // Kanaya-Okayama in nm (Cu-ähnliche Matrix)
+        const lam = imfp(S.Eae), info = 3 * lam;
+        const panel = (x, ttl, scale, fn, sy = 100) => { const pw = w * .44, ph = h - 60 - sy, cx = x + pw / 2; ctx.save(); ctx.beginPath(); ctx.rect(x, 50, pw, h - 110); ctx.clip();
+          ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fillRect(x, sy, pw, ph); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.moveTo(x, sy); ctx.lineTo(x + pw, sy); ctx.stroke(); fn(cx, sy, pw, ph); ctx.restore();
+          H.text(ctx, ttl, x, 36, { w: 700, size: 15 }); H.text(ctx, scale, x + pw, 36, { size: 11, col: '#9b9ba6', align: 'right', mono: true }); };
+        // EPMA: Maßstab so, dass R gut passt
+        const sE = (h - 160) / (R * 1.1); let fE = 0;
+        panel(20, 'EPMA (Röntgen)', 'Breite ' + H.fmt(w * .44 / sE / 1000, 2) + ' µm', (cx, sy) => {
+          const g = ctx.createRadialGradient(cx, sy + R * .35 * sE, 2, cx, sy + R * .35 * sE, R * .55 * sE); g.addColorStop(0, H.alpha(YE, .55)); g.addColorStop(1, H.alpha(YE, .03)); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(cx, sy + R * .42 * sE, R * .48 * sE, R * .48 * sE, 0, 0, 7); ctx.fill();
+          ctx.strokeStyle = BL; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx, 50); ctx.lineTo(cx, sy); ctx.stroke(); const dp = Math.max(2, S.d * sE); ctx.fillStyle = RE; ctx.beginPath(); ctx.arc(cx, sy - dp / 2, dp / 2, 0, 7); ctx.fill();
+          H.text(ctx, 'Anregungsvolumen R ≈ ' + H.fmt(R / 1000, 2) + ' µm', cx, sy + R * .95 * sE, { size: 11, align: 'center', col: YE }); fE = (S.d / 2) ** 3 / ((R * .48) ** 3 + (S.d / 2) ** 3); });
+        const sA = Math.min((h - 200) / (S.d * 1.2 + info * 4 + 10), (w * .44) / Math.max(S.sonde * 3, S.d * 3, 30)); const syA = 70 + S.d * sA + 12; let fA = 0;
+        panel(w * .52, 'AES (Auger-Elektronen)', 'Breite ' + H.fmt(w * .44 / sA, 0) + ' nm', (cx, sy) => {
+          ctx.fillStyle = H.alpha(VI, .35); ctx.fillRect(cx - S.sonde / 2 * sA, sy, S.sonde * sA, info * sA); H.text(ctx, 'Info-Tiefe 3λ = ' + H.fmt(info, 1) + ' nm', cx + S.sonde / 2 * sA + 8, sy + info * sA / 2 + 8, { size: 11, col: VI });
+          ctx.strokeStyle = BL; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - S.sonde / 2 * sA, 50); ctx.lineTo(cx - S.sonde / 2 * sA, sy - S.d * sA); ctx.moveTo(cx + S.sonde / 2 * sA, 50); ctx.lineTo(cx + S.sonde / 2 * sA, sy - S.d * sA); ctx.stroke();
+          const dp = S.d * sA; ctx.fillStyle = RE; ctx.beginPath(); ctx.arc(cx, sy - dp / 2, dp / 2, 0, 7); ctx.fill(); ctx.save(); ctx.beginPath(); ctx.arc(cx, sy - dp / 2, dp / 2, 0, 7); ctx.clip(); ctx.fillStyle = H.alpha(VI, .6); ctx.beginPath(); ctx.arc(cx, sy - dp / 2, dp / 2 + 1, 0, 7); ctx.arc(cx, sy - dp / 2, Math.max(0, dp / 2 - info * sA), 0, 7, true); ctx.fill(); ctx.restore(); H.text(ctx, 'Partikel ' + S.d + ' nm', cx, sy - dp - 10, { size: 11, align: 'center', col: RE });
+          const flaeche = Math.min(1, (S.d / S.sonde) ** 2); fA = flaeche * (1 - Math.exp(-S.d / lam)); }, syA);
+        const nachw = f => f > 1e-3 ? 'gut nachweisbar' : f > 1e-4 ? 'an der Grenze' : 'nicht nachweisbar';
+        A.readout([['EPMA: Partikelanteil', fE < 1e-3 ? H.fmt(fE * 1e6, 1) + ' ppm' : H.fmt(fE * 100, 2) + ' %'], ['EPMA', nachw(fE), fE < 1e-3], ['AES: Partikelanteil', H.fmt(fA * 100, 1) + ' %'], ['AES', nachw(fA), fA > 1e-3], ['λ (Auger)', H.fmt(lam, 2) + ' nm']]);
+      } },
+
+    { id: 'tiefenprofil', name: 'Sputter-Tiefenprofil',
+      info: `<p>Abwechselnd Ar⁺-Abtrag und AES-Messung ergibt die Zusammensetzung über der Tiefe. Ein ideal scharfes Schichtpaket wird dabei <b>verschmiert</b>:</p>
+        <p>• <b>Ionenmischung</b> (Recoils) – konstanter Beitrag, wächst mit der Ionenenergie<br>• <b>Aufrauung</b> – wächst mit der Tiefe (Δz ≈ 10 % von z); Probenrotation (Zalar) hilft<br>• <b>Informationstiefe</b> der Auger-Elektronen (≈ 3 λ)<br>• <b>Bevorzugtes Sputtern</b> – eine Komponente wird schneller abgetragen → die Oberfläche reichert die andere an</p>
+        <span class="f">Δz ≈ √(Δz_Mischung² + Δz_Rauheit² + Δz_λ²)</span>
+        <p class="tip">Dazu kommt: Die Sputterrate ist materialabhängig – die Zeitachse ist ohne Kalibrierung keine Tiefenachse.</p>`,
+      hint: 'Ideales Profil (gestrichelt) gegen gemessenes vergleichen.',
+      setup(ui) { ui.slider('d', 'Schichtdicke', 2, 30, .5, 10, v => H.fmt(v, 1) + ' nm'); ui.slider('mix', 'Mischungslänge (Ionenenergie)', .3, 4, .1, 1.2, v => H.fmt(v, 1) + ' nm'); ui.slider('rau', 'Aufrauung (% der Tiefe)', 0, 20, .5, 8, v => H.fmt(v, 1) + ' %');
+        ui.slider('lam', 'IMFP λ', .3, 3, .05, 1, v => H.fmt(v, 2) + ' nm'); ui.slider('pref', 'bevorzugtes Sputtern (Anreicherung A)', .5, 2, .05, 1, v => '× ' + H.fmt(v, 2)); ui.toggle('rot', 'Probenrotation (Zalar)', false); },
+      draw(ctx, w, h, S, A) {
+        const P = profil(S); const r = { x: 60, y: 40, w: w - 90, h: h - 100 }; const p = H.plot(ctx, r, { x0: 0, x1: P.Z, y0: -.05, y1: 1.1 }).axes({ xl: 'Tiefe [nm]', yl: 'Anteil A', frame: true });
+        const N = 500; const ideal = [], mess = []; for (let i = 0; i <= N; i++) { const z = P.Z * i / N; ideal.push([z, P.cA(z)]); mess.push([z, P.meas(z)]); }
+        p.pts(ideal, 'rgba(255,255,255,.4)', 1.5, [5, 4]); p.pts(mess, MI, 2.6); p.pts(mess.map(([z, c]) => [z, 1 - c]), VI, 2.2);
+        H.text(ctx, 'A (gemessen)', r.x + 8, r.y + 10, { col: MI, size: 12 }); H.text(ctx, 'B (gemessen)', r.x + 110, r.y + 10, { col: VI, size: 12 }); H.text(ctx, 'ideal', r.x + 210, r.y + 10, { col: '#aaa', size: 12 });
+        const dz = z => 2 * P.sig(z); A.readout([['Δz erste Grenzfläche', H.fmt(dz(S.d), 1) + ' nm', true], ['Δz letzte Grenzfläche', H.fmt(dz(8 * S.d), 1) + ' nm'], ['Anteil Δz/z (letzte)', H.fmt(dz(8 * S.d) / (8 * S.d) * 100, 0) + ' %']]);
+      } },
+  ],
+});
+</script>
+</body>
+</html>

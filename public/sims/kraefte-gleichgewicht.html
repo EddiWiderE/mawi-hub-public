@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kräfte und Gleichgewicht · Mawi Hub</title>
+<!--
+  MaWi Hub · Simulation „Kräfte und Gleichgewicht“ (Technische Mechanik · Kap. 1–4)
+  Vorgeschlagene Route: /tm/kraefte
+  Modi (über #hash direkt ansteuerbar): #krafteck, #zentral, #allgemein, #reibung, #seilreibung
+  Eigenständige Datei: Design (Liquid Glass), Logik und Farben sind komplett enthalten.
+  Für die Einbindung: Header-Link „← Lernen“ zeigt auf /lernen; Fonts werden von Google Fonts geladen
+  (auf der Seite bereits vorhanden – Link kann dann entfallen).
+-->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+/* ===== MaWi Hub · Liquid Glass Simulation Base ===== */
+:root{
+  --bg:#050506; --bg-2:#0b0b0d;
+  --text:#f4f4f6; --muted:#9b9ba6; --faint:#5d5d68;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.16);
+  --glass:rgba(255,255,255,.045); --glass-2:rgba(255,255,255,.075);
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'Space Grotesk',system-ui,-apple-system,sans-serif;
+  --radius:20px;
+  /* Werkzeugpalette – wird pro Seite überschrieben */
+  --a1:#5c9de2; --a2:#9085e9; --a3:#4cc48a; --a4:#e9b949; --a5:#f07a80;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--text);
+  background:
+    radial-gradient(1100px 600px at 85% -10%, color-mix(in srgb,var(--a1) 18%,transparent), transparent 60%),
+    radial-gradient(900px 520px at -10% 30%, color-mix(in srgb,var(--a2) 13%,transparent), transparent 60%),
+    radial-gradient(700px 500px at 50% 110%, color-mix(in srgb,var(--a3) 9%,transparent), transparent 60%),
+    linear-gradient(var(--bg),var(--bg-2));
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{ /* feines Raster */
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse at 50% 0%,#000 30%,transparent 80%);
+}
+.wrap{position:relative;z-index:1;max-width:1380px;margin:0 auto;padding:18px 22px 40px}
+
+/* ---------- Liquid Glass ---------- */
+.glass{
+  position:relative;
+  background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.025) 40%,rgba(255,255,255,.04));
+  backdrop-filter:blur(26px) saturate(170%);
+  -webkit-backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid rgba(255,255,255,.11);
+  border-radius:var(--radius);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.16),
+    inset 0 -1px 0 rgba(255,255,255,.03),
+    0 20px 50px -20px rgba(0,0,0,.7),
+    0 2px 6px rgba(0,0,0,.35);
+}
+.glass::after{ /* Lichtkante */
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 28%,transparent 72%,rgba(255,255,255,.05));
+  mix-blend-mode:screen;opacity:.7;
+}
+
+/* ---------- Header ---------- */
+header.top{display:flex;align-items:center;gap:14px;padding:12px 16px;margin-bottom:14px}
+.logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;
+  background:linear-gradient(140deg,var(--a1),var(--a2));color:#0a0a0b;box-shadow:0 0 22px -4px var(--a1)}
+.titles h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.titles .sub{font-size:12px;color:var(--muted);font-family:var(--mono);margin-top:2px}
+header.top .spacer{flex:1}
+.chip{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:99px;border:1px solid var(--line-strong);color:var(--muted);background:rgba(255,255,255,.03)}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;padding:7px 12px;border-radius:99px;border:1px solid var(--line);transition:.2s}
+a.back:hover{color:var(--text);border-color:var(--line-strong);background:rgba(255,255,255,.05)}
+
+/* ---------- Modus-Leiste ---------- */
+.modebar{display:flex;gap:4px;padding:5px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;position:relative}
+.modebar::-webkit-scrollbar{display:none}
+.modebar button{
+  position:relative;z-index:2;flex:0 0 auto;border:0;background:transparent;color:var(--muted);
+  font:500 13px var(--sans);padding:9px 16px;border-radius:14px;cursor:pointer;transition:color .25s;white-space:nowrap
+}
+.modebar button:hover{color:var(--text)}
+.modebar button.on{color:#fff}
+.modebar .pill{
+  position:absolute;z-index:1;top:5px;bottom:5px;border-radius:14px;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 55%,transparent),color-mix(in srgb,var(--a2) 40%,transparent));
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 22px -6px var(--a1);
+  transition:left .35s cubic-bezier(.3,1.3,.5,1),width .35s cubic-bezier(.3,1.3,.5,1);
+}
+.modebar .num{font-family:var(--mono);font-size:10px;opacity:.55;margin-right:6px}
+
+/* ---------- Layout ---------- */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+@media (max-width:980px){.main{grid-template-columns:1fr}}
+.stage{padding:10px;overflow:hidden}
+.stage canvas{display:block;width:100%;height:min(66vh,620px);border-radius:14px;
+  background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.035),rgba(0,0,0,.25));touch-action:none}
+.stage.tall canvas{height:min(74vh,700px)}
+.readout{display:flex;flex-wrap:wrap;gap:8px;padding:10px 4px 2px}
+.kv{font-family:var(--mono);font-size:12px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted)}
+.kv b{color:var(--text);font-weight:500}
+.kv.hl{border-color:color-mix(in srgb,var(--a1) 60%,transparent);background:color-mix(in srgb,var(--a1) 12%,transparent)}
+.kv.hl b{color:#fff}
+.hint{font-size:12px;color:var(--faint);padding:6px 6px 0}
+
+.side{display:flex;flex-direction:column;gap:14px}
+.panel{padding:16px}
+.panel h3{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:12px;font-family:var(--mono)}
+.ctrl{margin-bottom:14px}
+.ctrl:last-child{margin-bottom:0}
+.ctrl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:7px}
+.ctrl .lab span:last-child{font-family:var(--mono);font-size:12px;color:var(--a1)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+  background:linear-gradient(90deg,var(--a1) var(--p,50%),rgba(255,255,255,.1) var(--p,50%));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff,#d8d8e0);border:0;box-shadow:0 2px 8px rgba(0,0,0,.5),0 0 0 4px color-mix(in srgb,var(--a1) 25%,transparent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f1f1f5;border:0;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+select{width:100%;font:13px var(--sans);color:var(--text);background:rgba(255,255,255,.05);border:1px solid var(--line-strong);border-radius:12px;padding:9px 12px;outline:none;cursor:pointer}
+select option{background:#141416}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button,.btn{font:500 12.5px var(--sans);color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line-strong);
+  border-radius:11px;padding:7px 12px;cursor:pointer;transition:.2s}
+.seg button:hover,.btn:hover{color:var(--text);background:rgba(255,255,255,.08)}
+.seg button.on{color:#fff;border-color:color-mix(in srgb,var(--a1) 70%,transparent);background:color-mix(in srgb,var(--a1) 22%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.primary{color:#0a0a0b;border:0;background:linear-gradient(150deg,var(--a1),color-mix(in srgb,var(--a1) 60%,var(--a2)));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 18px -6px var(--a1)}
+.btn.primary:hover{filter:brightness(1.1);color:#000}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.tog{display:flex;align-items:center;justify-content:space-between;font-size:13px;cursor:pointer;user-select:none}
+.tog input{display:none}
+.tog .sw{width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;transition:.25s;border:1px solid var(--line-strong)}
+.tog .sw::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#e9e9ee;transition:.25s;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.tog input:checked+.sw{background:color-mix(in srgb,var(--a1) 70%,transparent)}
+.tog input:checked+.sw::after{left:18px}
+
+.info{font-size:13.5px;line-height:1.6;color:#d6d6de}
+.info p{margin-bottom:9px}
+.info b{color:#fff;font-weight:600}
+.info .f{display:block;font-family:var(--mono);font-size:12.5px;padding:9px 12px;margin:8px 0;border-radius:12px;
+  background:rgba(0,0,0,.28);border:1px solid var(--line);color:#fff;overflow-x:auto;white-space:nowrap}
+.info .tip{font-size:12.5px;color:var(--muted);border-left:2px solid var(--a1);padding-left:10px;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.colorbar{height:10px;border-radius:99px;margin:6px 0 4px}
+.cbl{display:flex;justify-content:space-between;font:11px var(--mono);color:var(--muted)}
+
+/* Dynamische Listen */
+.listbox h3{margin-top:6px}
+.item{border:1px solid var(--line-strong);border-radius:14px;padding:10px 12px 4px;margin-bottom:10px;background:rgba(255,255,255,.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.item .ctrl{margin-bottom:10px}
+.itemhd{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;margin-bottom:8px}
+.itemhd i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:0;box-shadow:0 0 8px currentColor}
+.itemhd .x{border:0;background:rgba(255,255,255,.06);color:var(--muted);width:24px;height:24px;border-radius:8px;cursor:pointer;font-size:12px}
+.itemhd .x:hover{background:rgba(255,93,93,.25);color:#fff}
+.addrow{display:flex;align-items:center;gap:10px}
+.btn.add{border-style:dashed;flex:1}
+.btn.add:disabled{opacity:.35;cursor:default}
+.cnt{font:11px var(--mono);color:var(--muted)}
+.item.collapsed .ctrl{display:none}
+.item.collapsed{padding-bottom:2px}
+.itemhd span::after{content:" ▾";color:var(--faint);font-weight:400}
+.item.collapsed .itemhd span::after{content:" ▸"}
+@media (min-width:981px){.stage{position:sticky;top:14px}}
+
+:root{--a1:#43f5c8;--a2:#00b2ff;--a3:#ffb02e;--a4:#b9a2ff;--a5:#ff5d5d;}
+</style>
+<!-- Mawi Hub: Handy-Breite und Einbettung (doppelte Kopf-/Modusleiste im Hub ausblenden) -->
+<script>if (window.top !== window.self) document.documentElement.classList.add('eingebettet');</script>
+<style id="mawi-anpassung">
+.main > *, header.top .titles { min-width: 0; }
+@media (max-width: 980px) { .main { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 640px) {
+  header.top { flex-wrap: wrap; gap: 8px 12px; }
+  header.top .spacer { display: none; }
+  header.top .titles { flex: 1 1 60%; }
+  .stage canvas { height: min(58vh, 520px); }
+  .stage.tall canvas { height: min(64vh, 560px); }
+}
+html.eingebettet header.top, html.eingebettet .modebar { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ===== MaWi Hub · Simulations-Kern (H) ===== */
+const H = (() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const fmt = (x, d = 2) => {
+    if (!isFinite(x)) return '–';
+    const a = Math.abs(x);
+    if (a !== 0 && (a < 1e-3 || a >= 1e5)) { const e = Math.floor(Math.log10(a)); return (x / 10 ** e).toFixed(d) + '·10' + sup(e); }
+    return x.toFixed(d).replace('.', ',');
+  };
+  const sub = n => String(n).split('').map(c => '₀₁₂₃₄₅₆₇₈₉'[c] ?? c).join('');
+  const sup = n => String(n).split('').map(c => '⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)] ?? (c === '-' ? '⁻' : c)).join('');
+
+  // ---------- Farben ----------
+  const hex2rgb = h => { h = h.replace('#', ''); return [0, 2, 4].map(i => parseInt(h.substr(i, 2), 16)); };
+  const ramp = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]);
+    return `rgb(${a.map((v, k) => Math.round(lerp(v, b[k], f))).join(',')})`;
+  };
+  const rampRGB = (stops) => t => {
+    t = clamp(t, 0, 1); const n = stops.length - 1; const i = Math.min(n - 1, Math.floor(t * n)); const f = t * n - i;
+    const a = hex2rgb(stops[i]), b = hex2rgb(stops[i + 1]); return a.map((v, k) => lerp(v, b[k], f));
+  };
+  // Spannungsskala: Druck (blau) – 0 (dunkel/neutral) – Zug (rot)
+  const STRESS = ['#2a3cff', '#00b2ff', '#24e08e', '#ffd93b', '#ff3b3b']; // Jet-Skala wie im Mohr-Konstruktor
+  const stress = ramp(STRESS); const stressRGB = rampRGB(STRESS);
+  const heat = ramp(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const heatRGB = rampRGB(['#0b1026', '#2a2a7a', '#7a2f8f', '#d24a5c', '#f7a24a', '#fcf2a8']);
+  const alpha = (c, a) => { if (c.startsWith('#')) { const [r, g, b] = hex2rgb(c); return `rgba(${r},${g},${b},${a})`; } return c.replace('rgb(', 'rgba(').replace(')', `,${a})`); };
+
+  // ---------- Canvas ----------
+  function canvas(cv, onResize) {
+    const ctx = cv.getContext('2d'); const g = { cv, ctx, w: 0, h: 0, dpr: 1 };
+    const fit = () => {
+      const r = cv.getBoundingClientRect(); g.dpr = Math.min(2, window.devicePixelRatio || 1);
+      g.w = r.width; g.h = r.height; cv.width = Math.round(r.width * g.dpr); cv.height = Math.round(r.height * g.dpr);
+      ctx.setTransform(g.dpr, 0, 0, g.dpr, 0, 0); onResize && onResize();
+    };
+    new ResizeObserver(fit).observe(cv); fit(); return g;
+  }
+
+  // Koordinatensystem in Rechteck {x,y,w,h}
+  function plot(ctx, r, o) {
+    const X = x => r.x + (x - o.x0) / (o.x1 - o.x0) * r.w;
+    const Y = y => r.y + r.h - (y - o.y0) / (o.y1 - o.y0) * r.h;
+    const IX = px => o.x0 + (px - r.x) / r.w * (o.x1 - o.x0);
+    const IY = py => o.y0 + (r.y + r.h - py) / r.h * (o.y1 - o.y0);
+    const p = { X, Y, IX, IY, r, o };
+    p.axes = (opt = {}) => {
+      ctx.save(); ctx.font = '11px ' + css('--mono');
+      const tick = (a, b, n) => { const s = niceStep((b - a) / n); const out = []; for (let v = Math.ceil(a / s) * s; v <= b + 1e-9; v += s) out.push(+v.toFixed(10)); return out; };
+      const xt = opt.xticks || tick(o.x0, o.x1, opt.nx || 8), yt = opt.yticks || tick(o.y0, o.y1, opt.ny || 6);
+      ctx.strokeStyle = 'rgba(255,255,255,.055)'; ctx.lineWidth = 1;
+      if (opt.grid !== false) {
+        xt.forEach(v => { ctx.beginPath(); ctx.moveTo(X(v), r.y); ctx.lineTo(X(v), r.y + r.h); ctx.stroke(); });
+        yt.forEach(v => { ctx.beginPath(); ctx.moveTo(r.x, Y(v)); ctx.lineTo(r.x + r.w, Y(v)); ctx.stroke(); });
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      const ax = clamp(0, o.y0, o.y1), ay = clamp(0, o.x0, o.x1);
+      const yAxisX = opt.frame ? r.x : X(ay), xAxisY = opt.frame ? r.y + r.h : Y(ax);
+      ctx.beginPath(); ctx.moveTo(r.x, xAxisY); ctx.lineTo(r.x + r.w, xAxisY); ctx.moveTo(yAxisX, r.y); ctx.lineTo(yAxisX, r.y + r.h); ctx.stroke();
+      ctx.fillStyle = '#7d7d88'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      const fx = opt.fx || (v => fmtTick(v)), fy = opt.fy || (v => fmtTick(v));
+      xt.forEach(v => { if (Math.abs(X(v) - yAxisX) > 3 || opt.frame) ctx.fillText(fx(v), X(v), xAxisY + 5); });
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      yt.forEach(v => { if (Math.abs(Y(v) - xAxisY) > 3 || opt.frame) ctx.fillText(fy(v), yAxisX - 6, Y(v)); });
+      ctx.fillStyle = '#b5b5c0'; ctx.font = '12px ' + css('--sans');
+      // x-Beschriftung: unter den Tick-Zahlen, wenn die Achse unten liegt, sonst rechts über der Achse mit Hintergrund
+      if (opt.xl) { ctx.textAlign = 'right'; if (xAxisY >= r.y + r.h - 2) { ctx.textBaseline = 'top'; ctx.fillText(opt.xl, r.x + r.w, xAxisY + 19); }
+        else { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.xl).width; ctx.fillStyle = 'rgba(6,9,20,.75)'; ctx.fillRect(r.x + r.w - tw - 4, xAxisY - 22, tw + 6, 16); ctx.fillStyle = '#b5b5c0'; ctx.fillText(opt.xl, r.x + r.w, xAxisY - 7); } }
+      // y-Beschriftung: über dem Diagramm, damit sie nie mit Kurven oder Legenden kollidiert
+      if (opt.yl) { ctx.textBaseline = 'bottom'; const tw = ctx.measureText(opt.yl).width; const lx = Math.min(yAxisX - 4, r.x + r.w - tw); ctx.textAlign = 'left'; ctx.fillText(opt.yl, Math.max(2, lx), r.y - 5); }
+      ctx.restore(); return p;
+    };
+    p.line = (f, col, lw = 2, n = 400, dash) => {
+      ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath(); let pen = false;
+      for (let i = 0; i <= n; i++) { const x = o.x0 + (o.x1 - o.x0) * i / n; const y = f(x);
+        if (!isFinite(y) || y > o.y1 + (o.y1 - o.y0) * 3 || y < o.y0 - (o.y1 - o.y0) * 3) { pen = false; continue; }
+        pen ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y)); pen = true; }
+      ctx.stroke(); ctx.restore(); return p;
+    };
+    p.pts = (arr, col, lw = 2, dash) => { ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = lw; if (dash) ctx.setLineDash(dash); ctx.beginPath();
+      arr.forEach(([x, y], i) => i ? ctx.lineTo(X(x), Y(y)) : ctx.moveTo(X(x), Y(y))); ctx.stroke(); ctx.restore(); return p; };
+    p.clip = (fn) => { ctx.save(); ctx.beginPath(); ctx.rect(r.x, r.y, r.w, r.h); ctx.clip(); fn(); ctx.restore(); return p; };
+    return p;
+  }
+  function niceStep(raw) { const e = Math.pow(10, Math.floor(Math.log10(raw))); const f = raw / e; return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * e; }
+  function fmtTick(v) { if (v === 0) return '0'; const a = Math.abs(v); if (a >= 1e4 || a < 1e-2) return v.toExponential(0).replace('e', 'e'); return (+v.toPrecision(4)).toString().replace('.', ','); }
+
+  // ---------- Zeichenhilfen ----------
+  function arrow(ctx, x1, y1, x2, y2, col, lw = 2, head = 9) {
+    const a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1); if (L < 1) return;
+    const hh = Math.min(head, L * .45);
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = lw; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * hh * .8, y2 - Math.sin(a) * hh * .8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - hh * Math.cos(a - .38), y2 - hh * Math.sin(a - .38)); ctx.lineTo(x2 - hh * Math.cos(a + .38), y2 - hh * Math.sin(a + .38)); ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function text(ctx, s, x, y, o = {}) {
+    ctx.save(); ctx.font = `${o.w || 500} ${o.size || 12}px ${o.mono ? css('--mono') : css('--sans')}`; ctx.fillStyle = o.col || '#e6e6ee';
+    ctx.textAlign = o.align || 'left'; ctx.textBaseline = o.base || 'middle';
+    if (o.bg) { const m = ctx.measureText(s); const pw = m.width + 10, ph = (o.size || 12) + 8; let bx = x - (o.align === 'center' ? pw / 2 : o.align === 'right' ? pw - 5 : 5);
+      ctx.fillStyle = o.bg; roundRect(ctx, bx, y - ph / 2, pw, ph, 6); ctx.fill(); ctx.fillStyle = o.col || '#e6e6ee'; }
+    ctx.fillText(s, x, y); ctx.restore();
+  }
+  function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function ball(ctx, x, y, r, col, a = 1) {
+    const g = ctx.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r);
+    g.addColorStop(0, 'rgba(255,255,255,' + (.85 * a) + ')'); g.addColorStop(.25, alpha(col, a)); g.addColorStop(1, alpha(darken(col, .45), a));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  function darken(c, f) { const [r, g, b] = c.startsWith('#') ? hex2rgb(c) : c.match(/\d+/g).map(Number); return `rgb(${Math.round(r * (1 - f))},${Math.round(g * (1 - f))},${Math.round(b * (1 - f))})`; }
+
+  // 3D-Hilfe: Rotation + Perspektive
+  function cam(yaw, pitch, scale, cx, cy, dist = 6) {
+    const cy_ = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    return ([x, y, z]) => {
+      let X = cy_ * x + sy * z, Z = -sy * x + cy_ * z; let Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+      const f = dist / (dist + Z); return { x: cx + X * scale * f, y: cy - Y * scale * f, z: Z, f };
+    };
+  }
+  function orbit(cv, st, redraw) { // Ziehen zum Drehen
+    let d = null;
+    cv.addEventListener('pointerdown', e => { if (!st.orbit) return; d = { x: e.clientX, y: e.clientY, yaw: st.yaw, pitch: st.pitch }; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', e => { if (!d) return; st.yaw = d.yaw + (e.clientX - d.x) * .01; st.pitch = clamp(d.pitch + (e.clientY - d.y) * .01, -1.5, 1.5); redraw(); });
+    cv.addEventListener('pointerup', () => d = null);
+  }
+
+  // ---------- App ----------
+  function app(cfg) {
+    document.title = cfg.title + ' · Mawi Hub';
+    const root = $('#app');
+    root.innerHTML = `
+      <header class="top glass"><div class="logo">${cfg.logo || 'Mw'}</div>
+        <div class="titles"><h1>${cfg.title}</h1><div class="sub">${cfg.sub || ''}</div></div>
+        <div class="spacer"></div><span class="chip">${cfg.course}</span><a class="back" href="${cfg.back || '/lernen'}">← Lernen</a></header>
+      <nav class="modebar glass"><div class="pill"></div></nav>
+      <div class="main"><section class="stage glass ${cfg.tall ? 'tall' : ''}"><canvas></canvas><div class="readout"></div><div class="hint"></div></section>
+        <aside class="side"><div class="panel glass"><h3>Steuerung</h3><div class="ctrls"></div></div>
+          <div class="panel glass"><h3>Was passiert hier?</h3><div class="info"></div></div></aside></div>`;
+    const bar = $('.modebar', root), pill = $('.pill', bar), ctrls = $('.ctrls', root), info = $('.info', root), ro = $('.readout', root), hint = $('.hint', root);
+    const cv = $('canvas', root);
+    const A = { mode: null, S: {}, t: 0, cv, root };
+    const g = canvas(cv, () => A.draw && A.draw());
+    A.g = g;
+    A.readout = (items) => { ro.innerHTML = items.map(([k, v, hl]) => `<span class="kv ${hl ? 'hl' : ''}">${k} <b>${v}</b></span>`).join(''); };
+    A.draw = () => { if (!A.mode) return; const { ctx, w, h } = g; ctx.clearRect(0, 0, w, h); A.mode.draw(ctx, w, h, A.S, A); };
+    const ui = {
+      slider(key, label, min, max, step, val, f = v => fmt(v, 2)) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${label}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min, max, step, value: val });
+        d.append(l, inp); ctrls.append(d); A.S[key] = +val;
+        const upd = () => { A.S[key] = +inp.value; l.lastChild.textContent = f(+inp.value); inp.style.setProperty('--p', ((inp.value - min) / (max - min) * 100) + '%'); };
+        inp.addEventListener('input', () => { upd(); A.mode.change && A.mode.change(key, A.S, A); A.draw(); }); upd();
+        return { set(v) { inp.value = v; upd(); }, el: d };
+      },
+      seg(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); if (label) d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('div', 'seg'); d.append(s); ctrls.append(d); A.S[key] = val;
+        opts.forEach(([v, t]) => { const b = el('button', v === val ? 'on' : '', t); b.onclick = () => { s.querySelectorAll('button').forEach(x => x.classList.remove('on')); b.classList.add('on'); A.S[key] = v; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; s.append(b); });
+        return d;
+      },
+      select(key, label, opts, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${label}</span><span></span>`)); const s = el('select'); opts.forEach(([v, t]) => s.append(new Option(t, v))); s.value = val; d.append(s); ctrls.append(d); A.S[key] = val;
+        s.onchange = () => { A.S[key] = s.value; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return s;
+      },
+      toggle(key, label, val) { if (cfg.keep && A.S[key] != null) val = A.S[key];
+        const d = el('label', 'ctrl tog', `<span>${label}</span><input type="checkbox" ${val ? 'checked' : ''}><span class="sw"></span>`); ctrls.append(d); A.S[key] = val;
+        d.querySelector('input').onchange = e => { A.S[key] = e.target.checked; A.mode.change && A.mode.change(key, A.S, A); A.draw(); }; return d;
+      },
+      buttons(list) { const d = el('div', 'ctrl btnrow'); list.forEach(([t, fn, cls]) => { const b = el('button', 'btn ' + (cls || ''), t); b.onclick = () => { fn(A.S, A); A.draw(); }; d.append(b); }); ctrls.append(d); return d; },
+      html(h) { const d = el('div', 'ctrl', h); ctrls.append(d); return d; },
+      // Dynamische Liste: Einträge mit eigenen Reglern, „＋“ zum Hinzufügen, „✕“ zum Entfernen
+      list(key, o) {
+        const box = el('div', 'ctrl listbox'); ctrls.append(box);
+        if (!(cfg.keep && Array.isArray(A.S[key]))) A.S[key] = (o.init || []).map(x => ({ ...x }));
+        const arr = () => A.S[key];
+        const render = () => {
+          box.innerHTML = o.title ? `<h3>${o.title}</h3>` : '';
+          arr().forEach((it, i) => {
+            const card = el('div', 'item' + ((it._open === false || (it._open == null && i < arr().length - 1 && arr().length > 4)) ? ' collapsed' : '')); const hd = el('div', 'itemhd', `<span><i style="background:${(o.colors || [])[i % ((o.colors || []).length || 1)] || 'var(--a1)'}"></i>${o.label(i, it)}</span>`);
+            if (arr().length > (o.min ?? 0)) { const x = el('button', 'x', '✕'); x.title = 'Entfernen'; x.onclick = () => { arr().splice(i, 1); render(); A.draw(); }; hd.append(x); }
+            hd.firstChild.style.cursor = 'pointer'; hd.firstChild.title = 'Auf-/Zuklappen'; hd.firstChild.onclick = () => { it._open = card.classList.contains('collapsed'); card.classList.toggle('collapsed'); };
+            card.append(hd);
+            o.fields.forEach(([k, lab, mn, mx, st, f]) => { if (mn === 'select') { const d = el('div', 'ctrl'); d.append(el('div', 'lab', `<span>${lab}</span><span></span>`)); const sel = el('select'); mx.forEach(([v, t]) => sel.append(new Option(t, v))); sel.value = it[k]; sel.onchange = () => { it[k] = sel.value; render(); A.draw(); }; d.append(sel); card.append(d); return; } const d = el('div', 'ctrl'); const l = el('div', 'lab', `<span>${lab}</span><span></span>`); const inp = el('input'); inp.type = 'range'; Object.assign(inp, { min: mn, max: mx, step: st, value: it[k] });
+              const upd = () => { it[k] = +inp.value; l.lastChild.textContent = (f || (v => fmt(v, 2)))(+inp.value); inp.style.setProperty('--p', ((inp.value - mn) / (mx - mn) * 100) + '%'); };
+              inp.addEventListener('input', () => { upd(); A.draw(); }); upd(); d.append(l, inp); card.append(d); });
+            box.append(card);
+          });
+          const add = el('button', 'btn add', `＋ ${o.add}`); add.disabled = arr().length >= o.max; add.onclick = () => { arr().push(o.make(arr().length, arr())); render(); A.draw(); };
+          const cnt = el('span', 'cnt', `${arr().length} / ${o.max}`); const row = el('div', 'addrow'); row.append(add, cnt); box.append(row);
+        };
+        render(); return { render };
+      },
+      heading(t) { const d = el('h3', '', t); d.style.marginTop = '18px'; ctrls.append(d); return d; },
+    };
+    A.ui = ui;
+    function setMode(i) {
+      const m = cfg.modes[i]; A.mode = m; if (!cfg.keep) A.S = {}; A.t = 0; ctrls.innerHTML = ''; ro.innerHTML = ''; hint.textContent = m.hint || '';
+      info.innerHTML = m.info || ''; bar.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+      const b = bar.querySelectorAll('button')[i]; pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px';
+      if (!cfg.keep || A.S.yaw == null) { A.S.yaw = .6; A.S.pitch = .35; } A.S.orbit = !!m.orbit;
+      m.setup && m.setup(ui, A.S, A); A.draw();
+      try { history.replaceState(null, '', '#' + m.id); } catch (e) { }
+    }
+    cfg.modes.forEach((m, i) => { const b = el('button', '', `<span class="num">${String(i + 1).padStart(2, '0')}</span>${m.name}${m.link ? ' ↗' : ''}`); b.onclick = () => m.link ? (location.href = m.link) : setMode(i); bar.append(b); });
+    // Zeiger
+    const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    ['pointerdown', 'pointermove', 'pointerup', 'pointerleave'].forEach(t => cv.addEventListener(t, e => { if (A.mode && A.mode.pointer) { const [x, y] = pos(e); if (A.mode.pointer(t.replace('pointer', ''), x, y, A.S, A, e) !== false) A.draw(); } }));
+    orbit(cv, new Proxy({}, { get: (_, k) => A.S[k], set: (_, k, v) => (A.S[k] = v, true) }), () => A.draw());
+    // Animation
+    let last = performance.now();
+    // Safari lässt Animationsframes in Rahmen/Stromsparmodus aus: dann nach 100 ms trotzdem weiter (Mawi Hub)
+    const bild = f => { let ok = false; const id = requestAnimationFrame(t => { ok = true; f(t); }); setTimeout(() => { if (!ok) { cancelAnimationFrame(id); f(performance.now()); } }, 100); };
+    const loop = now => { const dt = Math.min(.05, (now - last) / 1000); last = now; if (A.mode && A.mode.tick && !document.hidden) { if (A.mode.tick(dt, A.S, A) !== false) A.draw(); } bild(loop); };
+    bild(loop);
+    let start = cfg.modes.findIndex(m => '#' + m.id === location.hash && !m.link); if (start < 0) start = cfg.modes.findIndex(m => !m.link);
+    { let los = false; const go = () => { if (!los) { los = true; setMode(start); } }; requestAnimationFrame(go); setTimeout(go, 50); } // Start auch ohne Frame (Safari)
+    window.addEventListener('resize', () => { const b = bar.querySelector('button.on'); if (b) { pill.style.left = b.offsetLeft + 'px'; pill.style.width = b.offsetWidth + 'px'; } });
+    return A;
+  }
+
+  // Zufall mit Seed
+  function rng(seed = 1) { let s = seed >>> 0; return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  const gauss = (r) => { let u = 0, v = 0; while (!u) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  // erf
+  function erf(x) { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + .3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - .284496736) * t + .254829592) * t * Math.exp(-x * x); return s * y; }
+  const erfc = x => 1 - erf(x);
+
+  return { sub, $, el, css, clamp, lerp, fmt, sup, ramp, rampRGB, stress, stressRGB, STRESS, heat, heatRGB, alpha, darken, canvas, plot, arrow, text, roundRect, ball, cam, app, rng, gauss, erf, erfc };
+})();
+
+</script>
+<script>
+/*@ {"title":"Kräfte und Gleichgewicht","course":"Technische Mechanik · Kap. 1–4","route":"/tm/kraefte","palette":{"a1":"#43f5c8","a2":"#00b2ff","a3":"#ffb02e","a4":"#b9a2ff","a5":"#ff5d5d"}} @*/
+const FC = ['#ff5d5d', '#00b2ff', '#ffb02e', '#b9a2ff', '#ffd93b', '#f59ad6', '#7fd1ff', '#9be37a', '#ff9a6b', '#c9d6ff'], RC = '#43f5c8', GY = '#cfd6ea';
+const rad = d => d * Math.PI / 180, deg = r => r * 180 / Math.PI;
+const vec = (F, a) => [F * Math.cos(rad(a)), F * Math.sin(rad(a))];
+function grid(ctx, w, h, o, s) { ctx.strokeStyle = 'rgba(255,255,255,.04)'; ctx.lineWidth = 1; for (let x = o[0] % s; x < w; x += s) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); } for (let y = o[1] % s; y < h; y += s) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); } }
+function setSlider(A, idx, v) { const r = A.root.querySelectorAll('.ctrls input[type=range]')[idx]; if (!r) return; r.value = v; r.dispatchEvent(new Event('input')); }
+
+H.app({
+  title: 'Kräfte und Gleichgewicht', sub: 'Krafteck · zentrales und allgemeines Kraftsystem · Reibung', course: 'Technische Mechanik', logo: 'F',
+  modes: [
+    /* ---------------- Krafteck ---------------- */
+    { id: 'krafteck', name: 'Krafteck',
+      info: `<p>Kräfte mit gemeinsamem Angriffspunkt addiert man vektoriell. Zeichnerisch hängt man sie im <b>Krafteck</b> Spitze an Fuß aneinander. Die Resultierende R schließt das Eck vom Anfang zum Ende.</p>
+        <span class="f">R_x = Σ F_i cos α_i,   R_y = Σ F_i sin α_i</span>
+        <span class="f">R = √(R_x² + R_y²),   tan α_R = R_y / R_x</span>
+        <p class="tip">Die Reihenfolge im Krafteck ist egal, R bleibt gleich (Kommutativität). Zum Ausprobieren unten die Reihenfolge umdrehen.</p>`,
+      hint: 'Pfeilspitzen im Lageplan (links) lassen sich ziehen.',
+      setup(ui, S) { S._lr = ui.list('Fs', { title: 'Kräfte', max: 10, min: 1, add: 'Kraft hinzufügen', colors: FC, label: i => 'F' + H.sub(i + 1), init: [{ F: 30, a: 20 }, { F: 25, a: 110 }, { F: 15, a: 220 }],
+          make: i => ({ F: 15, a: (i * 67) % 360 }), fields: [['F', 'Betrag', 0, 50, .5, v => H.fmt(v, 1) + ' kN'], ['a', 'Winkel α', 0, 360, 1, v => v + '°']] }).render; ui.toggle('rev', 'Reihenfolge umkehren', false); ui.toggle('comp', 'Komponenten zeigen', false); },
+      pointer(t, x, y, S, A) { const { w, h } = A.g; const o = [w * .25, h * .55], k = Math.min(w, h) / 140;
+        if (t === 'down') { S.drag = null; S.Fs.forEach((f, i) => { const [fx, fy] = vec(f.F, f.a); if (Math.hypot(o[0] + fx * k - x, o[1] - fy * k - y) < 16) S.drag = i; }); }
+        if ((t === 'up' || t === 'leave') && S.drag != null) { S.drag = null; S._lr && S._lr(); }
+        if (S.drag != null && t === 'move') { const dx = (x - o[0]) / k, dy = (o[1] - y) / k; const f = S.Fs[S.drag]; f.F = Math.round(Math.min(50, Math.hypot(dx, dy)) * 2) / 2; let a = deg(Math.atan2(dy, dx)); if (a < 0) a += 360; f.a = Math.round(a); } },
+      draw(ctx, w, h, S, A) {
+        const o = [w * .25, h * .55], k = Math.min(w, h) / 140; grid(ctx, w, h, o, 5 * k);
+        const F = S.Fs.map((f, i) => ({ i, v: vec(f.F, f.a), F: f.F })).filter(f => f.F > 0);
+        ctx.strokeStyle = 'rgba(255,255,255,.2)'; ctx.beginPath(); ctx.moveTo(o[0] - 60 * k, o[1]); ctx.lineTo(o[0] + 60 * k, o[1]); ctx.moveTo(o[0], o[1] - 60 * k); ctx.lineTo(o[0], o[1] + 60 * k); ctx.stroke();
+        F.forEach(f => { const [x, y] = f.v; H.arrow(ctx, o[0], o[1], o[0] + x * k, o[1] - y * k, FC[f.i % 10], 3, 12); H.text(ctx, 'F' + H.sub(f.i + 1), o[0] + x * k * 1.08 + 6, o[1] - y * k * 1.08, { col: FC[f.i % 10], w: 700 });
+          if (S.comp) { ctx.setLineDash([3, 4]); ctx.strokeStyle = H.alpha(FC[f.i % 10], .6); ctx.beginPath(); ctx.moveTo(o[0] + x * k, o[1] - y * k); ctx.lineTo(o[0] + x * k, o[1]); ctx.moveTo(o[0] + x * k, o[1] - y * k); ctx.lineTo(o[0], o[1] - y * k); ctx.stroke(); ctx.setLineDash([]); } });
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(o[0], o[1], 4, 0, 7); ctx.fill(); H.text(ctx, 'Lageplan', o[0], 26, { align: 'center', col: '#aaa' });
+        const R = F.reduce((s, f) => [s[0] + f.v[0], s[1] + f.v[1]], [0, 0]);
+        H.arrow(ctx, o[0], o[1], o[0] + R[0] * k, o[1] - R[1] * k, RC, 3, 12); ctx.setLineDash([]);
+        // Krafteck
+        const list = S.rev ? F.slice().reverse() : F; let p = [0, 0]; const pts = [p]; list.forEach(f => { p = [p[0] + f.v[0], p[1] + f.v[1]]; pts.push(p); });
+        const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]); const bw = Math.max(...xs) - Math.min(...xs) || 1, bh = Math.max(...ys) - Math.min(...ys) || 1;
+        const k2 = Math.min(w * .4 / bw, h * .7 / bh, k * 1.4); const o2 = [w * .73 - (Math.min(...xs) + bw / 2) * k2, h * .5 + (Math.min(...ys) + bh / 2) * k2];
+        H.text(ctx, 'Krafteck', w * .73, 26, { align: 'center', col: '#aaa' });
+        list.forEach((f, j) => { const a = pts[j], b = pts[j + 1]; H.arrow(ctx, o2[0] + a[0] * k2, o2[1] - a[1] * k2, o2[0] + b[0] * k2, o2[1] - b[1] * k2, FC[f.i % 10], 3, 12); const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; H.text(ctx, 'F' + H.sub(f.i + 1), o2[0] + m[0] * k2 + 8, o2[1] - m[1] * k2 - 8, { col: FC[f.i % 10], w: 700 }); });
+        H.arrow(ctx, o2[0], o2[1], o2[0] + R[0] * k2, o2[1] - R[1] * k2, RC, 3.5, 13); H.text(ctx, 'R', o2[0] + R[0] * k2 / 2 - 14, o2[1] - R[1] * k2 / 2 + 14, { col: RC, w: 700, size: 15 });
+        const Rm = Math.hypot(...R); let aR = deg(Math.atan2(R[1], R[0])); if (aR < 0) aR += 360;
+        A.readout([['R_x', H.fmt(R[0], 2) + ' kN'], ['R_y', H.fmt(R[1], 2) + ' kN'], ['R', H.fmt(Rm, 2) + ' kN', true], ['α_R', H.fmt(aR, 1) + '°', true], ['Gleichgewicht', Rm < .05 ? 'ja ✓' : 'nein']]);
+      } },
+    /* ---------------- Zentrales System ---------------- */
+    { id: 'zentral', name: 'Zentrales Kraftsystem',
+      info: `<p>Eine Last G hängt an zwei Seilen unter den Winkeln α und β gegen die Horizontale. Gleichgewicht im Knoten:</p>
+        <span class="f">→: −S₁ cos α + S₂ cos β = 0</span>
+        <span class="f">↑:  S₁ sin α + S₂ sin β − G = 0</span>
+        <span class="f">S₁ = G cos β / sin(α+β),   S₂ = G cos α / sin(α+β)</span>
+        <p>Grafisch: Das Krafteck aus G, S₁ und S₂ muss sich <b>schließen</b>.</p>
+        <p class="tip">Werden die Seile flach (α, β → 0), gehen die Seilkräfte gegen unendlich. Deshalb kann man ein Seil nie ganz gerade spannen.</p>`,
+      setup(ui) { ui.slider('G', 'Gewicht G', 1, 100, 1, 40, v => v + ' kN'); ui.slider('al', 'α (Seil 1)', 3, 87, 1, 35, v => v + '°'); ui.slider('be', 'β (Seil 2)', 3, 87, 1, 55, v => v + '°'); },
+      draw(ctx, w, h, S, A) {
+        const a = rad(S.al), b = rad(S.be), sn = Math.sin(a + b); const S1 = S.G * Math.cos(b) / sn, S2 = S.G * Math.cos(a) / sn;
+        const K = [w * .28, h * .52], L = Math.min(w * .22, h * .38); const P1 = [K[0] - L * Math.cos(a), K[1] - L * Math.sin(a)], P2 = [K[0] + L * Math.cos(b), K[1] - L * Math.sin(b)];
+        const top = Math.min(P1[1], P2[1]) - 10; ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.fillRect(P1[0] - 30, top - 14, P2[0] - P1[0] + 60, 14); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.beginPath(); ctx.moveTo(P1[0] - 30, top); ctx.lineTo(P2[0] + 30, top); ctx.stroke();
+        [P1, P2].forEach(P => { ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(P[0], P[1]); ctx.lineTo(P[0], top); ctx.stroke(); ctx.setLineDash([]); });
+        ctx.strokeStyle = GY; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(P1[0], P1[1]); ctx.lineTo(K[0], K[1]); ctx.lineTo(P2[0], P2[1]); ctx.moveTo(K[0], K[1]); ctx.lineTo(K[0], K[1] + 50); ctx.stroke();
+        ctx.fillStyle = 'rgba(255,255,255,.12)'; ctx.strokeStyle = '#fff'; H.roundRect(ctx, K[0] - 26, K[1] + 50, 52, 40, 6); ctx.fill(); ctx.stroke(); H.text(ctx, 'G', K[0], K[1] + 70, { align: 'center', w: 700 });
+        const ks = 130 / Math.max(S1, S2, S.G); H.arrow(ctx, K[0], K[1], K[0] - S1 * ks * Math.cos(a), K[1] - S1 * ks * Math.sin(a), FC[0], 3.5, 11); H.arrow(ctx, K[0], K[1], K[0] + S2 * ks * Math.cos(b), K[1] - S2 * ks * Math.sin(b), FC[1], 3.5, 11);
+        H.text(ctx, 'S₁', K[0] - S1 * ks * Math.cos(a) - 18, K[1] - S1 * ks * Math.sin(a), { col: FC[0], w: 700 }); H.text(ctx, 'S₂', K[0] + S2 * ks * Math.cos(b) + 8, K[1] - S2 * ks * Math.sin(b), { col: FC[1], w: 700 });
+        H.text(ctx, 'α', K[0] - 46, K[1] - 10, { col: '#aaa' }); H.text(ctx, 'β', K[0] + 38, K[1] - 10, { col: '#aaa' });
+        // Krafteck
+        const kk = Math.min(h * .7 / S.G, w * .3 / Math.max(S1 * Math.cos(a), 1e-3) * .9); const o = [w * .75, h * .15];
+        const g1 = [o[0], o[1] + S.G * kk]; const s2end = [g1[0] + S2 * kk * Math.cos(b), g1[1] - S2 * kk * Math.sin(b)];
+        H.arrow(ctx, o[0], o[1], g1[0], g1[1], GY, 3, 11); H.arrow(ctx, g1[0], g1[1], s2end[0], s2end[1], FC[1], 3, 11); H.arrow(ctx, s2end[0], s2end[1], o[0], o[1], FC[0], 3, 11);
+        H.text(ctx, 'G', o[0] - 18, (o[1] + g1[1]) / 2, { col: GY, w: 700 }); H.text(ctx, 'S₂', (g1[0] + s2end[0]) / 2 + 10, (g1[1] + s2end[1]) / 2 + 10, { col: FC[1], w: 700 }); H.text(ctx, 'S₁', (s2end[0] + o[0]) / 2 + 10, (s2end[1] + o[1]) / 2 - 10, { col: FC[0], w: 700 });
+        H.text(ctx, 'geschlossenes Krafteck', w * .78, h * .08, { align: 'center', col: '#aaa' });
+        A.readout([['S₁', H.fmt(S1, 2) + ' kN', true], ['S₂', H.fmt(S2, 2) + ' kN', true], ['S₁/G', H.fmt(S1 / S.G, 2)], ['S₂/G', H.fmt(S2 / S.G, 2)], ['α+β', S.al + S.be + '°']]);
+      } },
+    /* ---------------- Allgemeines System ---------------- */
+    { id: 'allgemein', name: 'Allgemeines Kraftsystem',
+      info: `<p>Greifen Kräfte an <b>verschiedenen Punkten</b> eines starren Körpers an, braucht man neben der Resultierenden auch das <b>Moment</b>:</p>
+        <span class="f">M_O = Σ (x_i F_iy − y_i F_ix)</span>
+        <p>Reduktion auf O: Resultierende R plus Moment M_O. Alternativ gibt es eine <b>Wirkungslinie</b> von R ohne Moment. Ihr Abstand zu O ist</p>
+        <span class="f">d = M_O / R</span>
+        <span class="f">Gleichgewicht: R_x = 0, R_y = 0, M_O = 0</span>
+        <p class="tip">Ist R = 0 und M_O ≠ 0, bleibt ein reines <b>Kräftepaar</b> übrig.</p>`,
+      hint: 'Die Angriffspunkte (weiße Punkte) lassen sich ziehen.',
+      setup(ui, S) { S._lr = ui.list('Fs', { title: 'Kräfte (Angriffspunkte im Bild ziehen)', max: 10, min: 1, add: 'Kraft hinzufügen', colors: FC, label: (i, f) => 'F' + H.sub(i + 1) + ` bei (${H.fmt(f.x, 2)} | ${H.fmt(f.y, 2)}) m`, init: [{ F: 20, a: 90, x: 2, y: 1 }, { F: 15, a: 200, x: -1.5, y: 1.5 }, { F: 12, a: 300, x: 1, y: -1.5 }],
+          make: i => { const r = .7 + (i % 3) * .55, t = i * 2.39996; return { F: 10, a: (i * 73) % 360, x: Math.round(r * 1.15 * Math.cos(t) * 4) / 4, y: Math.round(r * Math.sin(t) * 4) / 4 }; }, fields: [['F', 'Betrag', 0, 40, .5, v => H.fmt(v, 1) + ' kN'], ['a', 'Winkel α', 0, 360, 1, v => v + '°']] }).render; ui.toggle('red', 'Reduktion auf O (R + M_O) zeigen', false);
+      },
+      pointer(t, x, y, S, A) { const { w, h } = A.g; const k = Math.min(w, h) / 9, o = [w / 2, h / 2];
+        if (t === 'down') { S.drag = S.Fs.findIndex(p => Math.hypot(o[0] + p.x * k - x, o[1] - p.y * k - y) < 14); if (S.drag < 0) S.drag = null; }
+        if ((t === 'up' || t === 'leave') && S.drag != null) { S.drag = null; S._lr && S._lr(); } if (S.drag != null && t === 'move') { const f = S.Fs[S.drag]; f.x = Math.round((x - o[0]) / k * 4) / 4; f.y = Math.round((o[1] - y) / k * 4) / 4; } },
+      draw(ctx, w, h, S, A) {
+        const k = Math.min(w, h) / 9, o = [w / 2, h / 2]; grid(ctx, w, h, o, k / 2); const T = p => [o[0] + p[0] * k, o[1] - p[1] * k];
+        ctx.fillStyle = 'rgba(67,245,200,.06)'; ctx.strokeStyle = 'rgba(255,255,255,.4)'; H.roundRect(ctx, o[0] - 2.6 * k, o[1] - 2.2 * k, 5.2 * k, 4.4 * k, 18); ctx.fill(); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.moveTo(o[0] - 4 * k, o[1]); ctx.lineTo(o[0] + 4 * k, o[1]); ctx.moveTo(o[0], o[1] - 4 * k); ctx.lineTo(o[0], o[1] + 4 * k); ctx.stroke(); H.text(ctx, 'O', o[0] + 6, o[1] + 12, { col: '#fff', w: 700 });
+        let R = [0, 0], M = 0; const sc = k / 12;
+        S.Fs.forEach((f, i) => { const p = [f.x, f.y]; const [fx, fy] = vec(f.F, f.a); R = [R[0] + fx, R[1] + fy]; const a = T(p); H.arrow(ctx, a[0], a[1], a[0] + fx * sc, a[1] - fy * sc, FC[i % 10], 3, 11); ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(a[0], a[1], 5, 0, 7); ctx.fill(); H.text(ctx, 'F' + H.sub(i + 1) + ` (${H.fmt(p[0], 2)}|${H.fmt(p[1], 2)})`, a[0] + 8, a[1] + 14, { col: FC[i], size: 11 }); });
+        // korrektes Moment
+        M = S.Fs.reduce((s, f) => { const [fx, fy] = vec(f.F, f.a); return s + f.x * fy - f.y * fx; }, 0);
+        const Rm = Math.hypot(...R);
+        if (Rm > 1e-6) { // Wirkungslinie: Punkte r mit r × R = M
+          const pp = [R[1] / Rm * M / Rm, -R[0] / Rm * M / Rm]; // r × R = M
+          const u = [R[0] / Rm, R[1] / Rm]; const A1 = T([pp[0] - u[0] * 8, pp[1] - u[1] * 8]), B1 = T([pp[0] + u[0] * 8, pp[1] + u[1] * 8]); ctx.setLineDash([8, 6]); ctx.strokeStyle = H.alpha(RC, .7); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(...A1); ctx.lineTo(...B1); ctx.stroke(); ctx.setLineDash([]);
+          if (!S.red) { const q = T(pp); H.arrow(ctx, q[0], q[1], q[0] + R[0] * sc, q[1] - R[1] * sc, RC, 4, 13); H.text(ctx, 'R', q[0] + R[0] * sc + 8, q[1] - R[1] * sc, { col: RC, w: 700, size: 15 });
+            const z = T([0, 0]); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(...z); ctx.lineTo(...q); ctx.stroke(); ctx.setLineDash([]); H.text(ctx, 'd', (z[0] + q[0]) / 2 + 6, (z[1] + q[1]) / 2, { col: '#fff' }); } }
+        if (S.red) { H.arrow(ctx, o[0], o[1], o[0] + R[0] * sc, o[1] - R[1] * sc, RC, 4, 13); H.text(ctx, 'R', o[0] + R[0] * sc + 8, o[1] - R[1] * sc, { col: RC, w: 700, size: 15 });
+          if (Math.abs(M) > 1e-6) { ctx.strokeStyle = '#ffd93b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(o[0], o[1], 34, M > 0 ? 0.3 : -0.3, M > 0 ? 5.6 : -5.6, M < 0); ctx.stroke(); H.text(ctx, 'M_O', o[0] + 38, o[1] - 30, { col: '#ffd93b', w: 700 }); } }
+        A.readout([['R_x', H.fmt(R[0], 2) + ' kN'], ['R_y', H.fmt(R[1], 2) + ' kN'], ['R', H.fmt(Rm, 2) + ' kN', true], ['M_O', H.fmt(M, 2) + ' kN·m (↺ +)', true], ['d = M_O/R', Rm > 1e-6 ? H.fmt(M / Rm, 3) + ' m' : '∞ (Kräftepaar)']]);
+      } },
+    /* ---------------- Haftung / Reibung ---------------- */
+    { id: 'reibung', name: 'Haftung & Reibung',
+      info: `<p>Klotz auf der schiefen Ebene. Senkrecht zur Ebene gilt N = G cos α. Solange der Klotz <b>haftet</b>, ist die Haftkraft H eine Reaktionskraft aus dem Gleichgewicht:</p>
+        <span class="f">Haftbedingung:  |H| ≤ μ₀ · N</span>
+        <p>Ohne Zugkraft haftet er bis zum Grenzwinkel</p>
+        <span class="f">tan α_g = μ₀   (Reibungswinkel ρ₀)</span>
+        <p>Beim <b>Gleiten</b> wirkt die Gleitreibung R = μ·N (Coulomb) entgegen der Bewegung, mit μ &lt; μ₀.</p>`,
+      setup(ui, S) { ui.slider('al', 'Neigung α', 0, 60, .5, 20, v => H.fmt(v, 1) + '°'); ui.slider('m', 'Masse m', 1, 50, 1, 10, v => v + ' kg'); ui.slider('mu0', 'Haftreibungszahl μ₀', 0, 1, .01, .45, v => H.fmt(v, 2)); ui.slider('mu', 'Gleitreibungszahl μ', 0, 1, .01, .3, v => H.fmt(v, 2)); ui.slider('Z', 'Zugkraft Z (hangaufwärts +)', -150, 150, 1, 0, v => v + ' N'); S.s = 0; S.v = 0; },
+      tick(dt, S) { const g = 9.81, a = rad(S.al), N = S.m * g * Math.cos(a), dr = S.m * g * Math.sin(a) - S.Z; // hangabwärts treibend
+        const mu = Math.min(S.mu, S.mu0);
+        if (Math.abs(S.v) < 1e-3) { if (Math.abs(dr) <= S.mu0 * N) { S.v = 0; return false; } S.v = 1e-3 * Math.sign(dr); }
+        const acc = (dr - Math.sign(S.v) * mu * N) / S.m; const nv = S.v + acc * dt; S.v = (Math.sign(nv) !== Math.sign(S.v) && Math.abs(dr) <= S.mu0 * N) ? 0 : nv; S.s += S.v * dt; if (Math.abs(S.s) > 3) { S.s = 0; S.v = 0; } return true; },
+      draw(ctx, w, h, S, A) {
+        const g = 9.81, a = rad(S.al), G = S.m * g, N = G * Math.cos(a), dr = G * Math.sin(a) - S.Z; const haft = Math.abs(dr) <= S.mu0 * N;
+        const base = [w * .1, h * .82], len = w * .62; const top = [base[0] + len * Math.cos(a), base[1] - len * Math.sin(a)];
+        ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.moveTo(...base); ctx.lineTo(top[0], top[1]); ctx.lineTo(top[0], base[1]); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.stroke();
+        H.text(ctx, 'α', base[0] + 48, base[1] - 10, { col: '#aaa' });
+        const pos = .6 - S.s / 4; const c = [base[0] + len * pos * Math.cos(a), base[1] - len * pos * Math.sin(a)]; const bs = 60;
+        ctx.save(); ctx.translate(...c); ctx.rotate(-a); ctx.fillStyle = haft ? 'rgba(67,245,200,.22)' : 'rgba(255,93,93,.25)'; ctx.strokeStyle = '#fff'; H.roundRect(ctx, -bs / 2, -bs, bs, bs, 6); ctx.fill(); ctx.stroke(); ctx.restore();
+        const ctr = [c[0] - Math.sin(a) * bs / 2, c[1] - Math.cos(a) * bs / 2]; const k = 70 / Math.max(G, 1);
+        H.arrow(ctx, ctr[0], ctr[1], ctr[0], ctr[1] + G * k, GY, 3, 10); H.text(ctx, 'G', ctr[0] + 6, ctr[1] + G * k, { col: GY, w: 700 });
+        const nrm = [-Math.sin(a), -Math.cos(a)], tan = [Math.cos(a), -Math.sin(a)];
+        H.arrow(ctx, c[0], c[1], c[0] + nrm[0] * N * k, c[1] + nrm[1] * N * k, FC[1], 3, 10); H.text(ctx, 'N', c[0] + nrm[0] * N * k - 16, c[1] + nrm[1] * N * k, { col: FC[1], w: 700 });
+        const Hf = haft ? dr : Math.sign(S.v || dr) * Math.min(S.mu, S.mu0) * N; // Kraft hangaufwärts auf Klotz
+        H.arrow(ctx, c[0], c[1] + 2, c[0] + tan[0] * Hf * k, c[1] + 2 + tan[1] * Hf * k, FC[2], 3, 10); H.text(ctx, haft ? 'H' : 'R', c[0] + tan[0] * Hf * k + 8, c[1] + tan[1] * Hf * k + 12, { col: FC[2], w: 700 });
+        if (S.Z) { const e = [ctr[0] + tan[0] * (bs / 2 + 4), ctr[1] + tan[1] * (bs / 2 + 4)]; H.arrow(ctx, e[0], e[1], e[0] + tan[0] * S.Z * k, e[1] + tan[1] * S.Z * k, FC[0], 3, 10); H.text(ctx, 'Z', e[0] + tan[0] * S.Z * k + 8, e[1] + tan[1] * S.Z * k - 8, { col: FC[0], w: 700 }); }
+        H.text(ctx, haft ? 'HAFTET' : (dr > 0 ? 'RUTSCHT HINAB' : 'GLEITET HINAUF'), w * .82, h * .2, { align: 'center', size: 20, w: 700, col: haft ? RC : '#ff5d5d' });
+        // Kraft-Diagramm: benötigte Haftkraft vs Grenze
+        const R = { x: w * .72, y: h * .32, w: w * .25, h: h * .4 }; const lim = S.mu0 * N, mx = Math.max(Math.abs(dr), lim) * 1.3 || 1;
+        ctx.fillStyle = 'rgba(67,245,200,.12)'; const Y = v => R.y + R.h / 2 - v / mx * R.h / 2; ctx.fillRect(R.x, Y(lim), R.w, Y(-lim) - Y(lim));
+        ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.strokeRect(R.x, R.y, R.w, R.h); ctx.fillStyle = FC[2]; ctx.fillRect(R.x + R.w * .35, Math.min(Y(0), Y(dr)), R.w * .3, Math.abs(Y(dr) - Y(0)));
+        H.text(ctx, '±μ₀N', R.x + R.w + 4, Y(lim), { size: 11, col: RC }); H.text(ctx, 'benötigt', R.x + R.w / 2, R.y + R.h + 14, { align: 'center', size: 11, col: '#aaa' });
+        A.readout([['G', H.fmt(G, 1) + ' N'], ['N = G cos α', H.fmt(N, 1) + ' N'], ['benötigte Haftkraft', H.fmt(dr, 1) + ' N'], ['μ₀N', H.fmt(lim, 1) + ' N'], ['Grenzwinkel', H.fmt(deg(Math.atan(S.mu0)), 1) + '°', true], ['Zustand', haft ? 'Haften' : 'Gleiten', true]]);
+      } },
+    /* ---------------- Seilreibung ---------------- */
+    { id: 'seilreibung', name: 'Seilreibung',
+      info: `<p>Ein Seil ist um einen festen Zylinder geschlungen (Umschlingungswinkel α). Kurz vor dem Rutschen gilt die <b>Euler-Eytelwein-Formel</b>:</p>
+        <span class="f">S₂ = S₁ · e^(μα)</span>
+        <p>Um eine Last S₁ zu <b>halten</b>, reicht eine viel kleinere Kraft:</p>
+        <span class="f">S_halt = S₁ · e^(−μα)</span>
+        <p>Die Seilkraft wächst längs der Umschlingung exponentiell. Mit 3 Wicklungen (α = 6π) und μ = 0,3 verstärkt sich die Kraft schon etwa um den Faktor 290. So funktionieren Poller.</p>`,
+      setup(ui) { ui.slider('S1', 'Last S₁', 10, 2000, 10, 1000, v => v + ' N'); ui.slider('n', 'Umschlingung α (in π)', .25, 6, .25, 1, v => H.fmt(v, 2) + ' π'); ui.slider('mu', 'Reibungszahl μ', 0, .8, .01, .3, v => H.fmt(v, 2)); ui.seg('dir', 'Fall', [['zieh', 'Last heben'], ['halt', 'Last halten']], 'halt'); },
+      draw(ctx, w, h, S, A) {
+        const al = S.n * Math.PI, f = Math.exp(S.mu * al); const S2 = S.dir === 'zieh' ? S.S1 * f : S.S1 / f;
+        const c = [w * .27, h * .45], r = Math.min(w, h) * .13;
+        const g = ctx.createRadialGradient(c[0] - r * .3, c[1] - r * .3, 2, c[0], c[1], r); g.addColorStop(0, '#5a6172'); g.addColorStop(1, '#262a33'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(...c, r, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.stroke();
+        // Seil als Spirale (Start links, im Uhrzeigersinn über oben), Farbe = Seilkraft
+        const sg = S.dir === 'zieh' ? 1 : -1, Smin = Math.min(S.S1, S2), Smax = Math.max(S.S1, S2), lr = Math.log(Smax / Smin) || 1;
+        const col = Sv => H.stress(Math.log(Sv / Smin) / lr), rad_ = ph => r + 5 + ph / (2 * Math.PI) * 7, pt = ph => [c[0] + rad_(ph) * Math.cos(Math.PI + ph), c[1] + rad_(ph) * Math.sin(Math.PI + ph)];
+        const steps = 240; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        for (let i = 0; i < steps; i++) { const p0 = i / steps * al, p1 = (i + 1) / steps * al; ctx.strokeStyle = col(S.S1 * Math.exp(sg * S.mu * p0)); ctx.beginPath(); ctx.moveTo(...pt(p0)); ctx.lineTo(...pt(p1)); ctx.stroke(); }
+        const s0 = pt(0); ctx.strokeStyle = col(S.S1); ctx.beginPath(); ctx.moveTo(...s0); ctx.lineTo(s0[0], c[1] + h * .3); ctx.stroke(); ctx.lineCap = 'butt';
+        ctx.fillStyle = 'rgba(255,255,255,.15)'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; H.roundRect(ctx, s0[0] - 26, c[1] + h * .3, 52, 40, 6); ctx.fill(); ctx.stroke(); H.text(ctx, 'S₁', s0[0], c[1] + h * .3 + 20, { align: 'center', w: 700 });
+        const pe = pt(al), th = Math.PI + al, td = [-Math.sin(th), Math.cos(th)];
+        H.arrow(ctx, pe[0], pe[1], pe[0] + td[0] * 90, pe[1] + td[1] * 90, col(S2), 4, 12); H.text(ctx, 'S₂', pe[0] + td[0] * 104, pe[1] + td[1] * 104, { w: 700, align: 'center' });
+        const R = { x: w * .55, y: 40, w: w * .41, h: h - 100 }; const ymax = Math.max(S.S1, S2) * 1.1;
+        const p = H.plot(ctx, R, { x0: 0, x1: Math.max(al, .1), y0: 0, y1: ymax }).axes({ xl: 'φ (rad)', yl: 'S(φ) in N', frame: true });
+        p.line(x => S.S1 * Math.exp((S.dir === 'zieh' ? 1 : -1) * S.mu * x), '#ffb02e', 3);
+        A.readout([['α', H.fmt(al, 3) + ' rad'], ['e^(μα)', H.fmt(f, 2)], [S.dir === 'zieh' ? 'S₂ zum Heben' : 'S₂ zum Halten', H.fmt(S2, 1) + ' N', true], ['Verhältnis', '1 : ' + H.fmt(f, 1)]]);
+      } },
+  ]
+});
+
+</script>
+</body>
+</html>

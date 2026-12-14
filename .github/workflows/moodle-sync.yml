@@ -1,0 +1,156 @@
+name: Moodle-Sync
+# Holt außerdem die MaWi-Cloud-Ordner aus Google Drive (scripts/drive-sync.mjs)
+
+on:
+  # Im öffentlichen Code-Repo kein Zeitplan – der echte Sync läuft im privaten Repo.
+  # Zum Wiederaktivieren:  schedule: [{ cron: '17 5-20/3 * * *' }]
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'Was soll passieren?'
+        type: choice
+        default: abgleich
+        options: [abgleich, kurse-auflisten, test-mitteilung, diagnose, tu-fristen, gebaeude, browser-test, login-test]
+      zugaenge:
+        description: 'Nur für login-test: Name:Key,Name:Key (wird im Log maskiert)'
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: moodle-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    # Erster Drive-Abgleich lädt mehrere hundert Dateien
+    timeout-minutes: 45
+    env:
+      MOODLE_TOKEN: ${{ secrets.MOODLE_TOKEN }}
+      SITE_URL: ${{ vars.SITE_URL }}
+      PUSH_ADMIN_TOKEN: ${{ secrets.PUSH_ADMIN_TOKEN }}
+      GDRIVE_SA_KEY: ${{ secrets.GDRIVE_SA_KEY }}
+    steps:
+      - name: Pfad für Mitteilung festlegen
+        run: echo "SUMMARY_FILE=$RUNNER_TEMP/push.json" >> "$GITHUB_ENV"
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Kurse auflisten
+        if: inputs.modus == 'kurse-auflisten'
+        run: node scripts/moodle-sync.mjs --kurse
+
+      - name: Diagnose (nur lesen, ändert nichts)
+        if: inputs.modus == 'diagnose'
+        run: DIAGNOSE_FILE="$RUNNER_TEMP/moodle-diagnose.json" node scripts/moodle-diagnose.mjs
+
+      - name: Diagnose-Bericht hochladen
+        if: inputs.modus == 'diagnose'
+        uses: actions/upload-artifact@v4
+        with:
+          name: moodle-diagnose
+          path: ${{ runner.temp }}/moodle-diagnose.json
+
+      - name: TU-Fristen anzeigen (nur lesen)
+        if: inputs.modus == 'tu-fristen'
+        run: node scripts/tu-fristen.mjs --trocken
+
+      - name: Gebäude- und Raumdaten für den Raumfinder aktualisieren
+        if: inputs.modus == 'gebaeude'
+        run: |
+          # Räume aus der öffentlichen TUCaN-Raumsuche, Gebäude aus TU-Adressliste + OpenStreetMap
+          node scripts/raeume-tucan.mjs || echo "::warning::Raumliste nicht aktualisiert"
+          node scripts/gebaeude.mjs || echo "::warning::Gebäudedaten nicht aktualisiert"
+          git add public/data/gebaeude.json public/data/raeume.json 2>/dev/null || git add public/data/gebaeude.json
+          git diff --cached --quiet && { echo "Keine Änderung."; exit 0; }
+          git config user.name "EddiWiderE"
+          git config user.email "227464102+EddiWiderE@users.noreply.github.com"
+          git commit -m "Raumfinder-Daten aktualisiert (TUCaN-Räume, TU-Adressen, OpenStreetMap)"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Simulationen in Safari, Firefox und Chrome prüfen (nur lesen)
+        if: inputs.modus == 'browser-test'
+        run: |
+          npm ci --silent
+          npm install --no-save --silent playwright@1.64.1
+          npx playwright install --with-deps chromium firefox webkit > /dev/null
+          ACCESS_KEYS="eddi:test" PORT=3130 node scripts/dev-server.mjs > "$RUNNER_TEMP/dev.log" 2>&1 &
+          sleep 2
+          # jeder Browser einzeln mit Zeitlimit, damit ein hängender Browser die anderen nicht blockiert
+          timeout 300 node scripts/browser-fehler.mjs || echo "::warning::Fehlersuche abgebrochen"
+          for b in "WebKit" "iPhone" Firefox Chromium; do timeout 240 node scripts/browser-test.mjs "$b" || echo "::warning::$b: Test abgebrochen (Zeitlimit oder Fehler)"; done
+
+      - name: Zugänge auf der Live-Seite prüfen
+        if: inputs.modus == 'login-test'
+        # Keys nicht als env (würde im Log stehen) – das Skript liest sie aus den Laufdaten und maskiert sie
+        run: node scripts/login-test.mjs
+
+      - name: Test-Mitteilung
+        if: inputs.modus == 'test-mitteilung'
+        run: echo '{"titel":"Mawi Hub","text":"Test-Mitteilung – Push funktioniert ✓","url":"/"}' > "$SUMMARY_FILE"
+
+      - name: Abgleich mit Moodle
+        if: github.event_name == 'schedule' || inputs.modus == 'abgleich'
+        run: |
+          node scripts/moodle-sync.mjs
+          DRIVE_SUMMARY_FILE="$RUNNER_TEMP/drive.json" node scripts/drive-sync.mjs || echo "::warning::Drive-Sync fehlgeschlagen"
+          node scripts/build-index.mjs
+          # Öffentliche TU-Fristen (Rückmeldung, Semestertermine) – ohne Login
+          node scripts/tu-fristen.mjs || echo "::warning::TU-Fristen nicht abrufbar"
+          # Erinnerung 3 Tage vor jeder Abgabe, 10 Tage vor Klausuren und Rückmeldung (Stand in sync/erinnerungen.json, wird mit committet)
+          ERINNERUNG_FILE="$RUNNER_TEMP/erinnerung.json" node scripts/erinnerungen.mjs
+          # Neue Drive-Dateien in die Push-Mitteilung aufnehmen
+          node -e '
+            const fs = require("fs"); const f = process.env.SUMMARY_FILE; const d = process.env.RUNNER_TEMP + "/drive.json";
+            if (!fs.existsSync(d)) process.exit(0);
+            const neu = JSON.parse(fs.readFileSync(d, "utf8")).neu.length; if (!neu) process.exit(0);
+            const p = fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8") || "{}") : {};
+            const zeile = `☁️ ${neu} neue Datei${neu > 1 ? "en" : ""} in der MaWi Cloud`;
+            fs.writeFileSync(f, JSON.stringify(p.titel ? { ...p, text: p.text + "\n" + zeile, kurse: undefined } : { titel: "Neu in der MaWi Cloud", text: zeile, url: "/#cloud" }));
+          '
+
+      - name: Änderungen speichern
+        if: github.event_name == 'schedule' || inputs.modus == 'abgleich'
+        run: |
+          git add -A public sync
+          # Nur Zeitstempel geändert? Dann nicht committen (spart unnötige Deploys)
+          if ! git diff --cached --name-only | grep -qv '\.json$' \
+             && ! git diff --cached -U0 | grep -E '^[+-][^+-]' | grep -qvE '"(aktualisiert|generiert)":'; then
+            echo "Nichts Neues in Moodle."; git reset -q; exit 0
+          fi
+          # Als Repo-Besitzer committen, damit Vercel (Hobby) den Deploy nicht blockiert
+          git config user.name "EddiWiderE"
+          git config user.email "227464102+EddiWiderE@users.noreply.github.com"
+          git commit -m "Moodle-Sync $(date -u +'%Y-%m-%d %H:%M') UTC"
+          git push
+
+      - name: Push-Mitteilung senden
+        # nur vom Hauptzweig – Testläufe auf anderen Branches benachrichtigen niemanden
+        if: always() && github.ref == 'refs/heads/main' && env.SITE_URL != '' && env.PUSH_ADMIN_TOKEN != ''
+        run: |
+          if [ ! -s "$SUMMARY_FILE" ] || [ "$(cat "$SUMMARY_FILE")" = "{}" ]; then echo "Keine Mitteilung nötig."; exit 0; fi
+          # kurz warten, bis Vercel die neue Version ausgeliefert hat
+          [ "${{ inputs.modus }}" = "test-mitteilung" ] || sleep 90
+          status=$(curl -sS -o "$RUNNER_TEMP/antwort.txt" -w '%{http_code}' -X POST "$SITE_URL/api/push-send" \
+            -H "Authorization: Bearer $PUSH_ADMIN_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data @"$SUMMARY_FILE" || echo 000)
+          echo "Antwort ($status): $(cat "$RUNNER_TEMP/antwort.txt" 2>/dev/null)"
+          case "$status" in
+            200) ;;
+            401) echo "::warning::Push abgelehnt: PUSH_ADMIN_TOKEN fehlt in Vercel oder weicht vom GitHub-Secret ab (nach Änderung in Vercel Redeploy nötig)." ;;
+            503) echo "::warning::Push nicht eingerichtet: Upstash Redis oder VAPID-Schlüssel fehlen in Vercel." ;;
+            *)   echo "::warning::Push-Mitteilung fehlgeschlagen (HTTP $status)." ;;
+          esac
+
+      - name: Erinnerungen senden
+        # nur vom Hauptzweig, wie die anderen Mitteilungen
+        if: always() && github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || inputs.modus == 'abgleich')
+        run: ERINNERUNG_FILE="$RUNNER_TEMP/erinnerung.json" node scripts/erinnerungen.mjs --senden

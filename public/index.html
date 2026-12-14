@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mawi Hub</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mawi Hub">
+  <meta name="theme-color" content="#050506">
+  <script>try{var e=JSON.parse(localStorage.getItem('mawi-einstellungen')||'{}');if(e.akzent&&e.akzent!=='schwarzglanz')document.documentElement.dataset.akzent=e.akzent}catch(_){}</script>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <nav class="nav" id="kopf" aria-label="Hauptnavigation"></nav>
+  <script src="/js/kopf.js"></script>
+
+  <header class="hero" id="top">
+    <canvas id="werkstoffe" aria-label="Werkstoff-Rad in 3D – ziehen zum Drehen"></canvas>
+    <div class="readout werkstoff-info" id="readout" aria-live="polite"></div>
+    <div class="wrap hero-content">
+      <div class="eyebrow">Materialwissenschaft · TU Darmstadt</div>
+      <h1>Alles fürs Studium, <span>an einem Ort.</span></h1>
+      <p>Klausuren, Skripte, Hausaufgaben, Termine und News aus der Materialforschung – gepflegt für unseren Jahrgang.</p>
+      <div class="lattice-ui" role="group" aria-label="Werkstoff wählen">
+        <button class="btn icon" id="rad-zurueck" aria-label="Vorheriger Werkstoff">‹</button>
+        <div class="werkstoff-chips" id="strukturen"></div>
+        <button class="btn icon" id="rad-vor" aria-label="Nächster Werkstoff">›</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid stats" id="dashboard"><div class="skelett heute"></div><div class="skelett"></div><div class="skelett"></div></div>
+    <div class="card push-card" id="push-card" hidden></div>
+
+    <section class="block" id="cloud">
+      <div class="section-head">
+        <div><div class="eyebrow">01 · Mawi Cloud</div><h2>Klausuren &amp; Skripte</h2></div>
+        <input class="search" id="suche" type="search" placeholder="Dateien durchsuchen …" aria-label="Dateien durchsuchen">
+      </div>
+      <div class="tabs" id="cloud-tabs" role="tablist" aria-label="Cloud-Bereich"></div>
+      <div class="grid cols-4" id="kurse"></div>
+      <div class="files" id="dateien"></div>
+    </section>
+
+    <section class="block" id="nachrichten">
+      <div class="section-head">
+        <div><div class="eyebrow">02 · Moodle</div><h2>Nachrichten</h2></div>
+        <span class="badge" id="n-stand"></span>
+      </div>
+      <div class="list" id="n-liste"></div>
+    </section>
+
+    <section class="block" id="hausaufgaben">
+      <div class="section-head">
+        <div><div class="eyebrow">03 · Moodle</div><h2>Hausaufgaben</h2></div>
+        <span class="badge" id="ha-stand"></span>
+      </div>
+      <div class="list" id="aufgaben"></div>
+    </section>
+
+    <section class="block" id="kalender">
+      <div class="section-head">
+        <div><div class="eyebrow">04 · Terminplaner</div><h2 id="semester-name">Stundenplan</h2></div>
+        <div class="actions">
+          <button class="btn" data-export="vorlesungen">Vorlesungen .ics</button>
+          <button class="btn" data-export="klausuren">Klausuren .ics</button>
+          <button class="btn primary" data-export="">Alles exportieren</button>
+        </div>
+      </div>
+      <p class="muted mono" id="semester-info" style="margin:-8px 0 16px;font-size:12px"></p>
+      <div class="week-nav">
+        <button class="btn small" id="woche-zurueck" aria-label="Vorherige Woche">←</button>
+        <span id="woche-label"></span>
+        <button class="btn small" id="woche-vor" aria-label="Nächste Woche">→</button>
+        <button class="btn small" id="woche-heute">Diese Woche</button>
+        <span class="muted" style="font-size:12px;margin-left:auto">Gestreift = Übung · roter Rand = Überschneidung</span>
+      </div>
+      <div class="week" id="woche"></div>
+      <div class="grid cols-3" id="stundenplan-hinweise" style="margin-top:16px"></div>
+      <div class="card" style="margin-top:16px">
+        <h3>Kalender abonnieren</h3>
+        <p class="muted" style="margin:0">Einmal in Google, Apple oder Outlook Kalender einfügen – Änderungen kommen dann automatisch an.</p>
+        <div class="subscribe" id="abo"></div>
+      </div>
+      <h3 style="margin:32px 0 12px">Klausuren</h3>
+      <div class="list" id="klausuren"></div>
+      <details class="card planer-box" id="planer-box">
+        <summary><span class="planer-icon" aria-hidden="true">🧭</span><span><b>Klausurplaner</b><small>1. oder 2. Termin? Lernzeit, ähnliche Fächer, Urlaub – der Planer schlägt die beste Kombination vor.</small></span></summary>
+        <div id="planer"></div>
+      </details>
+    </section>
+
+    <section class="block" id="tucan">
+      <div class="section-head">
+        <div><div class="eyebrow">05 · TUCaN</div><h2>Fristen &amp; Hinweise</h2></div>
+        <span class="badge" id="tucan-stand"></span>
+      </div>
+      <div class="grid cols-3" id="tucan-inhalt"></div>
+    </section>
+
+    <section class="block" id="events">
+      <div class="section-head">
+        <div><div class="eyebrow">06 · Community</div><h2>Mawi Events</h2></div>
+        <div class="actions"><button class="btn primary" id="termin-melden">+ Termin melden</button></div>
+      </div>
+      <div class="grid cols-3" id="event-liste"></div>
+    </section>
+
+    <section class="block" id="news">
+      <div class="section-head">
+        <div><div class="eyebrow">07 · Forschung</div><h2>News aus den Materialwissenschaften</h2></div>
+        <div class="actions" id="news-filter"></div>
+      </div>
+      <div class="grid cols-3" id="news-liste"></div>
+    </section>
+  </main>
+
+  <footer class="wrap">Mawi Hub · nur für den internen Gebrauch · keine persönlichen Daten gespeichert</footer>
+
+  <script type="module" src="/js/app.js"></script>
+  <dialog class="einstellungen termin-dialog" id="termin-dialog" aria-labelledby="termin-titel">
+    <form method="dialog" id="termin-form">
+      <div class="einst-kopf">
+        <div><h2 id="termin-titel">Termin melden</h2><span class="speicher-status">erscheint sofort bei allen · alle bekommen eine Mitteilung</span></div>
+        <button class="btn zahnrad" value="abbrechen" formnovalidate aria-label="Schließen">✕</button>
+      </div>
+      <div class="einst-inhalt">
+        <div class="einst-gruppe">
+          <div class="termin-arten" role="radiogroup" aria-label="Art">
+            <label><input type="radio" name="art" value="Event" checked><span class="chip">🎉 Event</span></label>
+            <label><input type="radio" name="art" value="Treffen"><span class="chip">👥 Treffen</span></label>
+            <label><input type="radio" name="art" value="Frist"><span class="chip">⏰ Frist</span></label>
+            <label><input type="radio" name="art" value="Klausur"><span class="chip">📝 Klausur</span></label>
+            <label><input type="radio" name="art" value="Sonstiges"><span class="chip">📌 Sonstiges</span></label>
+          </div>
+        </div>
+        <div class="einst-gruppe termin-felder">
+          <label class="feld voll">Titel<input name="titel" required minlength="3" maxlength="80" placeholder="z. B. Lerngruppe MaWi III vor der Übung"></label>
+          <label class="feld">Datum<input name="datum" type="date" required></label>
+          <label class="feld halb">Von<input name="start" type="time"></label>
+          <label class="feld halb">Bis<input name="ende" type="time"></label>
+          <label class="feld voll">Ort<input name="ort" maxlength="80" placeholder="optional, z. B. L2|01 201 oder Zoom-Link"></label>
+          <label class="feld voll">Beschreibung<textarea name="beschreibung" maxlength="500" rows="3" placeholder="optional – z. B. aus der WhatsApp-Ankündigung kopieren"></textarea></label>
+        </div>
+        <p class="termin-fehler" id="termin-fehler" role="alert"></p>
+        <div class="lern-aktionen"><button class="btn primary" value="melden" id="termin-senden">Termin eintragen</button></div>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="einstellungen" id="einstellungen" aria-labelledby="einst-titel">
+    <div class="einst-kopf">
+      <div><h2 id="einst-titel">Einstellungen</h2><span class="speicher-status" id="einst-status"></span></div>
+      <button class="btn zahnrad" id="einst-zu" aria-label="Schließen">✕</button>
+    </div>
+    <div class="einst-inhalt">
+      <div class="einst-gruppe">
+        <h3>Konto</h3>
+        <div class="einst-karte"><div class="einst-zeile"><div class="text"><b id="einst-name">—</b><small>Deine Einstellungen werden mit deinem Zugang gespeichert und gelten auf all deinen Geräten.</small></div></div></div>
+      </div>
+      <div class="einst-gruppe">
+        <h3>Farbakzent</h3>
+        <div class="akzente" id="einst-akzente" role="radiogroup" aria-label="Farbakzent"></div>
+      </div>
+      <div class="einst-gruppe">
+        <h3>Darstellung</h3>
+        <div class="einst-karte">
+          <label class="einst-zeile"><div class="text">3D-Animationen<small>Werkstoff-Rad dreht sich automatisch weiter</small></div><input type="checkbox" class="schalter" id="einst-animation"></label>
+          <label class="einst-zeile"><div class="text">Schneefall<small>In der Adventszeit schneit es über dem Werkstoff-Rad – wie viel, stellst du am ❄️ neben dem Besen ein</small></div><input type="checkbox" class="schalter" id="einst-schnee"></label>
+          <label class="einst-zeile" id="einst-push-zeile" hidden><div class="text">Mitteilungen auf diesem Gerät<small id="einst-push-info">Neue Dateien, Hausaufgaben und Ankündigungen deiner Kurse</small></div><input type="checkbox" class="schalter" id="einst-push"></label>
+        </div>
+      </div>
+      <div class="einst-gruppe">
+        <h3>Meine Kurse</h3>
+        <div class="einst-karte" id="einst-kurse"></div>
+        <p class="einst-hinweis" id="einst-kurse-hinweis">Ausgeblendete Kurse verschwinden aus Stundenplan, Klausuren, Hausaufgaben, Nachrichten und Kalender-Export – und du bekommst dafür keine Mitteilungen mehr. Die Cloud bleibt für alle vollständig.</p>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

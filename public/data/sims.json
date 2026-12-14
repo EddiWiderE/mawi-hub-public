@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "courses": {
+    "mawi-3": "Materialwissenschaft III",
+    "tm": "Technische Mechanik",
+    "mathe-3": "Mathe III",
+    "methoden-mawi": "Methoden der Materialwissenschaft",
+    "mawi-5": "Materialwissenschaft V"
+  },
+  "simulations": [
+    {
+      "slug": "balken-studio",
+      "title": "Balken-Studio",
+      "course": "tm",
+      "alsoIn": [],
+      "file": "/sims/balken-studio.html",
+      "refs": "Technische Mechanik · Kap. 2, 4, 9, 10 · Lager, Schnittgrößen, Biegung",
+      "modes": [
+        {
+          "id": "schnittgroessen",
+          "name": "Schnittgrößen",
+          "ref": "Kap. 2 & 4",
+          "url": "/sims/balken-studio.html#schnittgroessen"
+        },
+        {
+          "id": "schnitt",
+          "name": "Freischneiden",
+          "ref": "Kap. 4",
+          "url": "/sims/balken-studio.html#schnitt"
+        },
+        {
+          "id": "biegung",
+          "name": "Biegelinie & σ",
+          "ref": "Kap. 9 & 10",
+          "url": "/sims/balken-studio.html#biegung"
+        }
+      ]
+    },
+    {
+      "slug": "dgl-labor",
+      "title": "DGL-Labor",
+      "course": "mathe-3",
+      "alsoIn": [],
+      "file": "/sims/dgl-labor.html",
+      "refs": "Mathe III · Gewöhnliche DGL · Kap. 1–5 · Richtungsfeld, Numerik, Picard",
+      "modes": [
+        {
+          "id": "richtungsfeld",
+          "name": "Richtungsfeld",
+          "ref": "Kap. 1–2",
+          "url": "/sims/dgl-labor.html#richtungsfeld"
+        },
+        {
+          "id": "numerik",
+          "name": "Euler · Heun · RK4",
+          "ref": "Kap. 5 · Numerik",
+          "url": "/sims/dgl-labor.html#numerik"
+        },
+        {
+          "id": "picard",
+          "name": "Picard-Iteration",
+          "ref": "Kap. 3 · Existenz & Eindeutigkeit",
+          "url": "/sims/dgl-labor.html#picard"
+        }
+      ]
+    },
+    {
+      "slug": "diffusions-labor",
+      "title": "Diffusions-Labor",
+      "course": "mawi-5",
+      "alsoIn": [],
+      "file": "/sims/diffusions-labor.html",
+      "refs": "MaWi V · Kap. 1–6 · Ficksche Gesetze · Zufallsbewegung · Mechanismen",
+      "modes": [
+        {
+          "id": "random-walk",
+          "name": "Zufallsbewegung",
+          "ref": "Kap. 5",
+          "url": "/sims/diffusions-labor.html#random-walk"
+        },
+        {
+          "id": "fick1",
+          "name": "1. Ficksches Gesetz",
+          "ref": "Kap. 2",
+          "url": "/sims/diffusions-labor.html#fick1"
+        },
+        {
+          "id": "fick2",
+          "name": "2. Ficksches Gesetz",
+          "ref": "Kap. 2–3 · Planare Quellen",
+          "url": "/sims/diffusions-labor.html#fick2"
+        },
+        {
+          "id": "arrhenius",
+          "name": "Arrhenius",
+          "ref": "Kap. 6",
+          "url": "/sims/diffusions-labor.html#arrhenius"
+        },
+        {
+          "id": "mechanismen",
+          "name": "Mechanismen",
+          "ref": "Kap. 6",
+          "url": "/sims/diffusions-labor.html#mechanismen"
+        },
+        {
+          "id": "2d",
+          "name": "2D-Diffusion",
+          "ref": "Kap. 4 · höhere Dimensionen",
+          "url": "/sims/diffusions-labor.html#2d"
+        }
+      ]
+    },
+    {
+      "slug": "einkristall-plastizitaet",
+      "title": "Einkristall-Plastizität",
+      "course": "mawi-3",
+      "alsoIn": [],
+      "file": "/sims/einkristall-plastizitaet.html",
+      "refs": "MaWi III · VL 9 · Ü 8, Ü 10",
+      "modes": [
+        {
+          "id": "schmid",
+          "name": "Schmid-Faktor",
+          "ref": "Ü 10 A1, A2",
+          "url": "/sims/einkristall-plastizitaet.html#schmid"
+        },
+        {
+          "id": "stereo",
+          "name": "Standarddreieck",
+          "ref": "VL 9 · Einfachgleitung",
+          "url": "/sims/einkristall-plastizitaet.html#stereo"
+        },
+        {
+          "id": "drei-bereiche",
+          "name": "Drei-Bereichs-Kurve",
+          "ref": "VL 9 · Ü 10 A3",
+          "url": "/sims/einkristall-plastizitaet.html#drei-bereiche"
+        },
+        {
+          "id": "orowan",
+          "name": "Orowan-Gleichung",
+          "ref": "Ü 8 A1",
+          "url": "/sims/einkristall-plastizitaet.html#orowan"
+        }
+      ]
+    },
+    {
+      "slug": "elektronen-in-der-probe",
+      "title": "Elektronen in der Probe",
+      "course": "methoden-mawi",
+      "alsoIn": [],
+      "file": "/sims/elektronen-in-der-probe.html",
+      "refs": "Methoden der MaWi · VL 1, 4, 5 · REM · EPMA · Grundlagen",
+      "modes": [
+        {
+          "id": "monte-carlo",
+          "name": "Monte-Carlo-Bahnen",
+          "ref": "VL 4 · REM",
+          "url": "/sims/elektronen-in-der-probe.html#monte-carlo"
+        },
+        {
+          "id": "signale",
+          "name": "Signale & Tiefen",
+          "ref": "VL 1, 4, 6",
+          "url": "/sims/elektronen-in-der-probe.html#signale"
+        },
+        {
+          "id": "optik",
+          "name": "Sondendurchmesser",
+          "ref": "VL 1 · Linsenfehler",
+          "url": "/sims/elektronen-in-der-probe.html#optik"
+        },
+        {
+          "id": "kontrast",
+          "name": "SE- & BSE-Kontrast",
+          "ref": "VL 4 · REM",
+          "url": "/sims/elektronen-in-der-probe.html#kontrast"
+        }
+      ]
+    },
+    {
+      "slug": "festigkeits-baukasten",
+      "title": "Festigkeits-Baukasten",
+      "course": "mawi-3",
+      "alsoIn": [],
+      "file": "/sims/festigkeits-baukasten.html",
+      "refs": "MaWi III · VL 10–12 · Ü 11 · Festigkeitssteigerung",
+      "modes": [
+        {
+          "id": "baukasten",
+          "name": "Baukasten",
+          "ref": "Ü 11 A1",
+          "url": "/sims/festigkeits-baukasten.html#baukasten"
+        },
+        {
+          "id": "teilchen",
+          "name": "Orowan vs. Schneiden",
+          "ref": "VL 11 · Orowan-Gleichung",
+          "url": "/sims/festigkeits-baukasten.html#teilchen"
+        },
+        {
+          "id": "frank-read",
+          "name": "Frank-Read-Quelle",
+          "ref": "Ü 11 A2",
+          "url": "/sims/festigkeits-baukasten.html#frank-read"
+        },
+        {
+          "id": "hall-petch",
+          "name": "Hall-Petch",
+          "ref": "VL 12 · Korngrenzen",
+          "url": "/sims/festigkeits-baukasten.html#hall-petch"
+        },
+        {
+          "id": "temperatur",
+          "name": "Fließspannung über T",
+          "ref": "VL 10 · Ü 11 A3",
+          "url": "/sims/festigkeits-baukasten.html#temperatur"
+        }
+      ]
+    },
+    {
+      "slug": "gefuege-evolution",
+      "title": "Gefüge-Evolution",
+      "course": "mawi-5",
+      "alsoIn": [],
+      "file": "/sims/gefuege-evolution.html",
+      "refs": "MaWi V · Kap. 9–12 · Ostwald-Reifung · Kornwachstum · Sintern · Kriechen",
+      "modes": [
+        {
+          "id": "ostwald",
+          "name": "Ostwald-Reifung",
+          "ref": "Kap. 9 · Gibbs-Thomson",
+          "url": "/sims/gefuege-evolution.html#ostwald"
+        },
+        {
+          "id": "kornwachstum",
+          "name": "Kornwachstum",
+          "ref": "Kap. 10",
+          "url": "/sims/gefuege-evolution.html#kornwachstum"
+        },
+        {
+          "id": "sintern",
+          "name": "Sintern",
+          "ref": "Kap. 11",
+          "url": "/sims/gefuege-evolution.html#sintern"
+        },
+        {
+          "id": "kriechen",
+          "name": "Kriechen",
+          "ref": "Kap. 12",
+          "url": "/sims/gefuege-evolution.html#kriechen"
+        }
+      ]
+    },
+    {
+      "slug": "inhomogene-medien",
+      "title": "Inhomogene Medien",
+      "course": "mawi-5",
+      "alsoIn": [],
+      "file": "/sims/inhomogene-medien.html",
+      "refs": "MaWi V · Kap. 7–8 · Kirkendall · Matano · Korngrenzendiffusion",
+      "modes": [
+        {
+          "id": "kirkendall",
+          "name": "Kirkendall-Effekt",
+          "ref": "Kap. 7",
+          "url": "/sims/inhomogene-medien.html#kirkendall"
+        },
+        {
+          "id": "matano",
+          "name": "Boltzmann-Matano",
+          "ref": "Kap. 7",
+          "url": "/sims/inhomogene-medien.html#matano"
+        },
+        {
+          "id": "korngrenzen",
+          "name": "Korngrenzendiffusion",
+          "ref": "Kap. 8",
+          "url": "/sims/inhomogene-medien.html#korngrenzen"
+        }
+      ]
+    },
+    {
+      "slug": "kraefte-gleichgewicht",
+      "title": "Kräfte & Gleichgewicht",
+      "course": "tm",
+      "alsoIn": [],
+      "file": "/sims/kraefte-gleichgewicht.html",
+      "refs": "Technische Mechanik · Kap. 1–2 · Haftung & Reibung",
+      "modes": [
+        {
+          "id": "zentral",
+          "name": "Zentrales Kraftsystem",
+          "ref": "Kap. 1",
+          "url": "/sims/kraefte-gleichgewicht.html#zentral"
+        },
+        {
+          "id": "momente",
+          "name": "Momente",
+          "ref": "Kap. 2",
+          "url": "/sims/kraefte-gleichgewicht.html#momente"
+        },
+        {
+          "id": "haftung",
+          "name": "Haftung & Reibung",
+          "ref": "Haftung & Reibung",
+          "url": "/sims/kraefte-gleichgewicht.html#haftung"
+        },
+        {
+          "id": "seilreibung",
+          "name": "Seilreibung",
+          "ref": "Haftung & Reibung",
+          "url": "/sims/kraefte-gleichgewicht.html#seilreibung"
+        }
+      ]
+    },
+    {
+      "slug": "kristall-viewer",
+      "title": "Kristall-Viewer 3D",
+      "course": "mawi-3",
+      "alsoIn": [],
+      "file": "/sims/kristall-viewer.html",
+      "refs": "MaWi III · VL 1 · Ü 1 · Perfekte Kristalle",
+      "modes": [
+        {
+          "id": "elementarzellen",
+          "name": "Elementarzellen",
+          "ref": "VL 1 · Ü 1 A1",
+          "url": "/sims/kristall-viewer.html#elementarzellen"
+        },
+        {
+          "id": "luecken",
+          "name": "Zwischengitterlücken",
+          "ref": "VL 1 · Ü 1 A1c",
+          "url": "/sims/kristall-viewer.html#luecken"
+        },
+        {
+          "id": "miller",
+          "name": "Miller-Indizes",
+          "ref": "VL 1 · Ü 1 A2, A3",
+          "url": "/sims/kristall-viewer.html#miller"
+        },
+        {
+          "id": "hexagonal",
+          "name": "Miller-Bravais (hex)",
+          "ref": "VL 1 · Ü 1",
+          "url": "/sims/kristall-viewer.html#hexagonal"
+        }
+      ]
+    },
+    {
+      "slug": "mechanik-labor",
+      "title": "Mechanik-Labor",
+      "course": "mawi-3",
+      "alsoIn": [
+        "tm"
+      ],
+      "file": "/sims/mechanik-labor.html",
+      "refs": "MaWi III · VL 5–6 · Ü 5–6 · TM Kap. 5–6",
+      "modes": [
+        {
+          "id": "zugversuch",
+          "name": "Zugversuch",
+          "ref": "Ü 6 · Kennwerte",
+          "url": "/sims/mechanik-labor.html#zugversuch"
+        },
+        {
+          "id": "wahr",
+          "name": "Technisch ↔ wahr",
+          "ref": "Ü 6 · Technisch vs. wahr",
+          "url": "/sims/mechanik-labor.html#wahr"
+        },
+        {
+          "id": "considere",
+          "name": "Considère",
+          "ref": "Ü 6 · Considère",
+          "url": "/sims/mechanik-labor.html#considere"
+        },
+        {
+          "id": "ludwik",
+          "name": "Ludwik-Fit",
+          "ref": "Ü 6 · A1 Ludwik-Parabel",
+          "url": "/sims/mechanik-labor.html#ludwik"
+        },
+        {
+          "id": "zweistufig",
+          "name": "Zweistufig dehnen",
+          "ref": "Ü 6 · A2",
+          "url": "/sims/mechanik-labor.html#zweistufig"
+        },
+        {
+          "id": "hooke",
+          "name": "Hooke 3D",
+          "ref": "VL 5 · Ü 5 A2",
+          "url": "/sims/mechanik-labor.html#hooke"
+        }
+      ]
+    },
+    {
+      "slug": "phasenportrait",
+      "title": "Phasenportrait",
+      "course": "mathe-3",
+      "alsoIn": [],
+      "file": "/sims/phasenportrait.html",
+      "refs": "Mathe III · Kap. 4 · Lineare DGL-Systeme x′ = A·x",
+      "modes": [
+        {
+          "id": "linear",
+          "name": "Lineares System",
+          "ref": "Kap. 4",
+          "url": "/sims/phasenportrait.html#linear"
+        },
+        {
+          "id": "spur-det",
+          "name": "Spur-Det-Ebene",
+          "ref": "Kap. 4 · Stabilität",
+          "url": "/sims/phasenportrait.html#spur-det"
+        },
+        {
+          "id": "nichtlinear",
+          "name": "Nichtlinear",
+          "ref": "Ausblick",
+          "url": "/sims/phasenportrait.html#nichtlinear"
+        }
+      ]
+    },
+    {
+      "slug": "querschnitt-baukasten",
+      "title": "Querschnitt-Baukasten",
+      "course": "tm",
+      "alsoIn": [],
+      "file": "/sims/querschnitt-baukasten.html",
+      "refs": "Technische Mechanik · Kap. 3 & 9 · Schwerpunkt, Flächenträgheitsmomente",
+      "modes": [
+        {
+          "id": "schwerpunkt",
+          "name": "Schwerpunkt",
+          "ref": "Kap. 3",
+          "url": "/sims/querschnitt-baukasten.html#schwerpunkt"
+        },
+        {
+          "id": "traegheit",
+          "name": "Trägheitsmomente",
+          "ref": "Kap. 9",
+          "url": "/sims/querschnitt-baukasten.html#traegheit"
+        }
+      ]
+    },
+    {
+      "slug": "schwinger",
+      "title": "Schwinger",
+      "course": "mathe-3",
+      "alsoIn": [],
+      "file": "/sims/schwinger.html",
+      "refs": "Mathe III · Lineare DGL 2. Ordnung · charakteristisches Polynom",
+      "modes": [
+        {
+          "id": "frei",
+          "name": "Freie Schwingung",
+          "ref": "Kap. 3 · Konstante Koeffizienten",
+          "url": "/sims/schwinger.html#frei"
+        },
+        {
+          "id": "erzwungen",
+          "name": "Erzwungene Schwingung",
+          "ref": "Kap. 3 · Ansatz vom Typ der rechten Seite",
+          "url": "/sims/schwinger.html#erzwungen"
+        }
+      ]
+    },
+    {
+      "slug": "spektren-labor",
+      "title": "Spektren-Labor",
+      "course": "methoden-mawi",
+      "alsoIn": [],
+      "file": "/sims/spektren-labor.html",
+      "refs": "Methoden der MaWi · VL 2, 3, 5, 6 · XRF · XPS · EDX/WDX · AES",
+      "modes": [
+        {
+          "id": "ionisation",
+          "name": "Ionisation & Relaxation",
+          "ref": "VL 1–3, 5–6",
+          "url": "/sims/spektren-labor.html#ionisation"
+        },
+        {
+          "id": "roentgen",
+          "name": "Röntgenspektrum",
+          "ref": "VL 2 & 5 · XRF, EPMA",
+          "url": "/sims/spektren-labor.html#roentgen"
+        },
+        {
+          "id": "xps",
+          "name": "XPS-Spektrum",
+          "ref": "VL 3 · XPS / ESCA",
+          "url": "/sims/spektren-labor.html#xps"
+        },
+        {
+          "id": "imfp",
+          "name": "Informationstiefe",
+          "ref": "VL 3 & 6",
+          "url": "/sims/spektren-labor.html#imfp"
+        }
+      ]
+    },
+    {
+      "slug": "auger-labor",
+      "title": "Auger-Labor",
+      "course": "methoden-mawi",
+      "alsoIn": [],
+      "file": "/sims/auger-labor.html",
+      "refs": "Methoden der MaWi · VL 6 · Auger-Übergang, CMA, dN/dE, Oberflächenempfindlichkeit, Tiefenprofile",
+      "modes": [
+        {
+          "id": "uebergang",
+          "name": "Auger-Übergang",
+          "ref": "VL 6 · Übung 6 Q1–3",
+          "url": "/sims/auger-labor.html#uebergang"
+        },
+        {
+          "id": "cma",
+          "name": "CMA-Analysator",
+          "ref": "VL 6 · Übung 6 Q4",
+          "url": "/sims/auger-labor.html#cma"
+        },
+        {
+          "id": "spektrum",
+          "name": "N(E) & dN/dE",
+          "ref": "VL 6 · Quantifizierung",
+          "url": "/sims/auger-labor.html#spektrum"
+        },
+        {
+          "id": "partikel",
+          "name": "AES vs. EPMA",
+          "ref": "Übung 6 Q5–6",
+          "url": "/sims/auger-labor.html#partikel"
+        },
+        {
+          "id": "tiefenprofil",
+          "name": "Sputter-Tiefenprofil",
+          "ref": "Übung 6 Q7",
+          "url": "/sims/auger-labor.html#tiefenprofil"
+        }
+      ]
+    },
+    {
+      "slug": "ionenstrahl-labor",
+      "title": "Ionenstrahl-Labor",
+      "course": "methoden-mawi",
+      "alsoIn": [],
+      "file": "/sims/ionenstrahl-labor.html",
+      "refs": "Methoden der MaWi · VL 7–8 · Stoßkaskade, Sputterabtrag, Channeling, SIMS-Matrixeffekt, TOF",
+      "modes": [
+        {
+          "id": "kaskade",
+          "name": "Stoßkaskade & Schaden",
+          "ref": "VL 7 · Übung 7 Q2, Q5",
+          "url": "/sims/ionenstrahl-labor.html#kaskade"
+        },
+        {
+          "id": "abtrag",
+          "name": "Sputterausbeute & Abtrag",
+          "ref": "Übung 7 Q3",
+          "url": "/sims/ionenstrahl-labor.html#abtrag"
+        },
+        {
+          "id": "channeling",
+          "name": "Channeling-Kontrast",
+          "ref": "Übung 7 Q4",
+          "url": "/sims/ionenstrahl-labor.html#channeling"
+        },
+        {
+          "id": "sims-matrix",
+          "name": "SIMS: Matrixeffekt",
+          "ref": "VL 8 · Übung 8 Q4",
+          "url": "/sims/ionenstrahl-labor.html#sims-matrix"
+        },
+        {
+          "id": "tof",
+          "name": "TOF-SIMS",
+          "ref": "VL 8 · Übung 8 Q1, Q6",
+          "url": "/sims/ionenstrahl-labor.html#tof"
+        }
+      ]
+    },
+    {
+      "slug": "statistik-labor",
+      "title": "Statistik-Labor",
+      "course": "mathe-3",
+      "alsoIn": [],
+      "file": "/sims/statistik-labor.html",
+      "refs": "Mathe III · Wahrscheinlichkeit & Statistik · Statistik I",
+      "modes": [
+        {
+          "id": "verteilungen",
+          "name": "Verteilungen",
+          "ref": "Wahrscheinlichkeitstheorie",
+          "url": "/sims/statistik-labor.html#verteilungen"
+        },
+        {
+          "id": "zgws",
+          "name": "Zentraler Grenzwertsatz",
+          "ref": "Grenzwertsätze",
+          "url": "/sims/statistik-labor.html#zgws"
+        },
+        {
+          "id": "konfidenz",
+          "name": "Konfidenzintervalle",
+          "ref": "Schätzen",
+          "url": "/sims/statistik-labor.html#konfidenz"
+        },
+        {
+          "id": "test",
+          "name": "Hypothesentest",
+          "ref": "Testen",
+          "url": "/sims/statistik-labor.html#test"
+        },
+        {
+          "id": "regression",
+          "name": "Regression",
+          "ref": "Beschreibende Statistik",
+          "url": "/sims/statistik-labor.html#regression"
+        }
+      ]
+    },
+    {
+      "slug": "versetzungs-labor",
+      "title": "Versetzungs-Labor",
+      "course": "mawi-3",
+      "alsoIn": [],
+      "file": "/sims/versetzungs-labor.html",
+      "refs": "MaWi III · VL 6–8 · Ü 7–9 · Linienfehler",
+      "modes": [
+        {
+          "id": "burgers",
+          "name": "Burgers-Umlauf",
+          "ref": "VL 6 · Ü 7 A1",
+          "url": "/sims/versetzungs-labor.html#burgers"
+        },
+        {
+          "id": "ring",
+          "name": "Stufe · Schraube · Ring",
+          "ref": "VL 6 · Versetzungstypen",
+          "url": "/sims/versetzungs-labor.html#ring"
+        },
+        {
+          "id": "spannungsfeld",
+          "name": "Spannungsfeld",
+          "ref": "VL 7 · Ü 9",
+          "url": "/sims/versetzungs-labor.html#spannungsfeld"
+        },
+        {
+          "id": "wechselwirkung",
+          "name": "Zwei Stufen",
+          "ref": "VL 8 · Ü 9 A1a",
+          "url": "/sims/versetzungs-labor.html#wechselwirkung"
+        },
+        {
+          "id": "peach-koehler",
+          "name": "Peach-Koehler",
+          "ref": "VL 7 · Ü 8",
+          "url": "/sims/versetzungs-labor.html#peach-koehler"
+        },
+        {
+          "id": "reaktionen",
+          "name": "Reaktionen",
+          "ref": "VL 8 · Ü 9",
+          "url": "/sims/versetzungs-labor.html#reaktionen"
+        },
+        {
+          "id": "schubfestigkeit",
+          "name": "Theor. Schubfestigkeit",
+          "ref": "VL 6 · Ü 6",
+          "url": "/sims/versetzungs-labor.html#schubfestigkeit"
+        }
+      ]
+    },
+    {
+      "slug": "mohrscher-spannungskreis",
+      "title": "Mohrscher Spannungskreis",
+      "course": "mawi-3",
+      "alsoIn": [
+        "tm"
+      ],
+      "file": "/sims/mohrscher-spannungskreis.html",
+      "refs": "MaWi III · VL 5 · TM · Ebener Spannungszustand, Hauptspannungen, Konstruktion",
+      "modes": [
+        {
+          "id": "regler",
+          "name": "Konstruktion",
+          "ref": "Schritt für Schritt",
+          "url": "/sims/mohrscher-spannungskreis.html#regler"
+        },
+        {
+          "id": "matrix",
+          "name": "Matrix eingeben",
+          "ref": "Spannungstensor direkt",
+          "url": "/sims/mohrscher-spannungskreis.html#matrix"
+        }
+      ]
+    },
+    {
+      "slug": "kroeger-vink-labor",
+      "title": "Kröger-Vink-Labor",
+      "course": "mawi-3",
+      "alsoIn": [],
+      "file": "/sims/kroeger-vink-labor.html",
+      "refs": "MaWi III · VL 3 & 4 · Punktdefekte, Defektchemie, Brouwer-Diagramm",
+      "modes": []
+    }
+  ],
+  "kursKuerzel": {
+    "mawi-3": "MW3",
+    "tm": "TM",
+    "mathe-3": "M3",
+    "methoden-mawi": "Me",
+    "mawi-5": "MW5"
+  }
+}

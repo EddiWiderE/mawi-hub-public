@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lernen · Mawi Hub</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Mawi Hub">
+  <meta name="theme-color" content="#050506">
+  <script>try{var e=JSON.parse(localStorage.getItem('mawi-einstellungen')||'{}');if(e.akzent&&e.akzent!=='schwarzglanz')document.documentElement.dataset.akzent=e.akzent}catch(_){}</script>
+  <link rel="preload" href="/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="lernseite">
+  <nav class="nav" id="kopf" aria-label="Hauptnavigation"></nav>
+  <script src="/js/kopf.js"></script>
+
+  <header class="wrap lern-kopf">
+    <div class="fach-leiste">
+      <div class="fach-wahl" role="tablist" aria-label="Fach" id="fach-wahl">
+        <button class="fach on" data-fach="mw3" role="tab"><b>MaWi III</b><small>Karten · Klausur</small></button>
+        <button class="fach" data-fach="am" role="tab"><b>3D-Druck</b><small>158 Karten</small></button>
+        <button class="fach" data-fach="gp2" role="tab"><b>GP II</b><small>6 Quizze</small></button>
+        <button class="fach" data-fach="tm" role="tab"><b>TM</b><small>Simulationen</small></button>
+        <button class="fach" data-fach="m3" role="tab"><b>Mathe III</b><small>Simulationen</small></button>
+        <button class="fach" data-fach="me" role="tab"><b>Methoden</b><small>Simulationen</small></button>
+        <button class="fach" data-fach="mw5" role="tab"><b>MaWi V</b><small>Simulationen</small></button>
+      </div>
+      <div class="sim-suche" role="search" hidden>
+        <input type="search" id="sim-suche" placeholder="Simulation suchen" aria-label="Simulation suchen (alle Fächer)" autocomplete="off" aria-controls="sim-treffer" aria-expanded="false">
+        <div class="sim-treffer" id="sim-treffer" role="listbox" hidden></div>
+      </div>
+    </div>
+    <div class="eyebrow" id="fach-eyebrow">Lernen · Materialwissenschaft III</div>
+    <h1 id="fach-titel">Materialwissenschaft III</h1>
+    <p class="muted" id="fach-text"></p>
+    <div class="lern-stats" id="lern-stats"></div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist" id="lern-tabs">
+      <button class="tab on" data-ansicht="uebersicht" role="tab">Übersicht</button>
+      <button class="tab" data-ansicht="karten" role="tab">Karteikarten</button>
+      <button class="tab" data-ansicht="aufgaben" role="tab">Klausuraufgaben</button>
+      <button class="tab" data-ansicht="quiz" role="tab">Quiz</button>
+      <button class="tab" data-ansicht="uebungen" role="tab">Übungen</button>
+      <button class="tab" data-ansicht="sims" role="tab">Simulationen</button>
+      <button class="tab" data-ansicht="fortschritt" role="tab">Fortschritt</button>
+      <span class="speicher-status lern-status" id="lern-status"></span>
+    </div>
+
+    <section id="ansicht-uebersicht" class="lern-ansicht">
+      <div class="lern-uebersicht" id="uebersicht-bereich"><div class="skelett"></div><div class="skelett"></div><div class="skelett"></div></div>
+    </section>
+
+    <section id="ansicht-karten" class="lern-ansicht" hidden>
+      <div class="lern-filter" id="karten-filter"></div>
+      <div id="karten-bereich"></div>
+    </section>
+
+    <section id="ansicht-aufgaben" class="lern-ansicht" hidden>
+      <div class="lern-filter" id="aufgaben-filter"></div>
+      <div id="aufgaben-bereich"></div>
+    </section>
+
+    <section id="ansicht-quiz" class="lern-ansicht" hidden>
+      <div class="gp2-kacheln" id="gp2-kacheln"></div>
+    </section>
+
+    <section id="ansicht-uebungen" class="lern-ansicht" hidden>
+      <div id="uebungen-bereich"></div>
+    </section>
+
+    <section id="ansicht-sims" class="lern-ansicht" hidden>
+      <div class="sim-kacheln" id="sims-bereich"></div>
+    </section>
+
+    <section id="ansicht-fortschritt" class="lern-ansicht" hidden>
+      <div id="fortschritt-bereich"></div>
+    </section>
+
+    <p class="lern-hinweis muted" id="lern-hinweis"></p>
+  </main>
+
+  <footer class="wrap">Mawi Hub · Lernfortschritt wird je Zugang gespeichert</footer>
+  <script type="module" src="/js/lernen.js"></script>
+</body>
+</html>
